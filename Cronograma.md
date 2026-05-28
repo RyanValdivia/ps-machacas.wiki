@@ -5,7 +5,7 @@ El proyecto se desarrollará utilizando una metodología ágil basada en Scrum, 
 <img width="866" height="268" alt="image" src="https://github.com/user-attachments/assets/515464a7-97b4-4065-89e5-7529fff96f21" />
 
 
-# Sprint 0 — Organización Inicial
+# Sprint 0
 
 <img width="855" height="284" alt="image" src="https://github.com/user-attachments/assets/44966573-1ee3-4daf-9deb-0ceea3147e74" />
 
