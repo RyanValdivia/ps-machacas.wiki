@@ -22,17 +22,13 @@ Cada módulo será evaluado mediante distintos escenarios de prueba para validar
 
 Las pruebas se ejecutarán de manera incremental conforme avance el desarrollo del sistema.
 
-- Pruebas unitarias
-- Pruebas de integración
+- Pruebas unitarias: Las pruebas unitarias estarán orientadas a validar el correcto funcionamiento de componentes individuales del sistema de forma aislada.
+- Pruebas de integración: Las pruebas de integración verificarán la correcta comunicación entre los distintos módulos del sistema. Se evaluará la interacción entre frontend, backend, APIs REST y base de datos PostgreSQL.
 
-## Criterios de entrada
-
-- Migraciones aplicadas
-- Backend en `8000`
-- Frontend en `5173` o app Tauri iniciada
-- Base de datos accesible
 
 ## Criterios de salida
+
+Las pruebas se considerarán finalizadas cuando los módulos críticos del sistema operen de manera estable y sin errores que afecten el funcionamiento principal de la aplicación.
 
 - Sin errores críticos abiertos en flujos de venta/caja
 - Endpoints principales responden correctamente
@@ -55,3 +51,5 @@ El sistema será considerado estable cuando:
 * La aplicación desktop funcione adecuadamente.
 * Las pruebas funcionales sean satisfactorias.
 * Exista una cobertura de al menos 85%
+
+Estos criterios permitirán determinar si el sistema alcanza un nivel aceptable de calidad para continuar con etapas posteriores de despliegue o entrega.
