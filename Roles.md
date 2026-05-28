@@ -11,5 +11,5 @@ Test Design: Diseño detallado de casos de prueba, creación de datos de prueba,
 Se documenta la relación de roles de nuestro equipo, Tabla 1.
 
 <div align="center">
-  <img width="780" height="486" alt="image" src="https://github.com/user-attachments/assets/fbd0bd30-0e7a-4ce3-b807-0c5c91381ab2" />
+  <img width="580" height="286" alt="image" src="https://github.com/user-attachments/assets/fbd0bd30-0e7a-4ce3-b807-0c5c91381ab2" />
 </div>
