@@ -10,7 +10,7 @@ Los objetivos planteados en cada sprint permitirán organizar las actividades de
 
 ***
 
-### Sprint 0
+## Sprint 0
 
 <div align="center">
   <img width="517" height="201" alt="image" src="https://github.com/user-attachments/assets/e03f3358-cd48-4585-9005-e35f7151bec8" />
