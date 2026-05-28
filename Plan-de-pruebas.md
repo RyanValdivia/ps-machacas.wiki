@@ -2,6 +2,8 @@
 
 ## Alcance funcional
 
+El alcance funcional del plan de pruebas comprende los módulos principales del sistema RegistraMe. Las validaciones estarán enfocadas en garantizar el correcto funcionamiento de las operaciones críticas del negocio.
+
 ### Modulos Incluidos
 
 - Usuarios y autenticación
@@ -14,6 +16,7 @@
 - Caja
 - Configuración de óptica
 
+Cada módulo será evaluado mediante distintos escenarios de prueba para validar comportamiento funcional, manejo de errores, persistencia de datos y comunicación entre componentes del sistema.
 
 ## Tipos de prueba
 
