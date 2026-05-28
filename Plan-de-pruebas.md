@@ -1,4 +1,9 @@
 # Plan de pruebas
+![Django](https://img.shields.io/badge/Django-Backend-green)
+![React](https://img.shields.io/badge/React-Frontend-blue)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-blue)
+![Tauri](https://img.shields.io/badge/Tauri-Desktop-orange)
+![Tests](https://img.shields.io/badge/Coverage-85%25-brightgreen)
 
 ## Alcance funcional
 
