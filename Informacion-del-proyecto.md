@@ -1,22 +1,43 @@
-# Informacion del proyecto
+# Información del proyecto
 
-## Datos generales
+## Nombre
 
-- **Proyecto analizado:** Healthchecks
-- **Repositorio fuente:** https://github.com/healthchecks/healthchecks
-- **Curso:** Pruebas de Software
-- **Equipo QA:** La Machaca
-- **Universidad:** UNSA
+**RegistraMe**
 
-## Descripcion breve
+## Objetivo
 
-Healthchecks es un sistema de monitoreo para tareas programadas (cron jobs). Recibe pings HTTP o por correo y dispara alertas cuando no llegan en el tiempo esperado.
+Centralizar la operación de una óptica: usuarios, clientes, productos, ventas, caja, proveedores y configuración óptica.
 
-## Objetivo del trabajo
+## Arquitectura
 
-Aplicar una estrategia de aseguramiento de calidad agil sobre un proyecto real, con enfoque en:
+- `backend/`: API REST en Django
+- `frontend/`: SPA en React + TypeScript
+- `frontend/src-tauri/`: contenedor desktop con Tauri para Windows
 
-- pruebas unitarias e integracion,
-- automatizacion de validaciones,
-- trazabilidad entre historias, casos y defectos,
-- evidencia tecnica por sprint.
+## Módulos principales backend
+
+- `users`
+- `clients`
+- `products`
+- `categories`
+- `suppliers`
+- `sales`
+- `cash`
+- `opticalCenter`
+- `external_services`
+- `sequences`
+
+## Endpoints base
+
+Bajo prefijo `/api/`:
+
+- `/categories/`
+- `/products/`
+- `/clients/`
+- `/user/`
+- `/sales/`
+- `/suppliers/`
+- `/cash/`
+- `/proxy/`
+- `/opticalcenter/`
+- `/lunas/`

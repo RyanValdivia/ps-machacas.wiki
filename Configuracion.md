@@ -1,27 +1,25 @@
-# Configuracion
+# Configuración
 
-Healthchecks soporta configuracion por variables de entorno y por archivo `hc/local_settings.py`.
+## Variables backend
 
-## Orden de prioridad
+`backend/registrame/settings.py` usa estas variables (con defaults):
 
-Si una configuracion existe en ambos, **prevalece `local_settings.py`**.
+- `DB_ENGINE=django.db.backends.postgresql`
+- `DB_NAME=registrame_db`
+- `DB_USER=postgres`
+- `DB_PASSWORD=`
+- `DB_HOST=127.0.0.1`
+- `DB_PORT=5433`
 
-## Pasos recomendados
+También existe `backend/.env.development` como referencia de desarrollo.
 
-1. Copiar `hc/local_settings.py.example` a `hc/local_settings.py`.
-2. Definir valores base (`DEBUG`, `ALLOWED_HOSTS`, correo SMTP, etc.).
-3. Guardar secretos fuera del repositorio.
+## Variables frontend
 
-## Parametros importantes
+- `VITE_API_URL` (default: `http://localhost:8000/api`)
+- `VITE_ENVIRONMENT` (default: `development`)
 
-- Correo saliente (`EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`)
-- Sitio raiz (`SITE_ROOT`)
-- Seguridad (`DEBUG=False` en produccion, `ALLOWED_HOSTS` correcto)
+## Puertos por defecto
 
-## Panel de administracion
-
-Para acceder al panel:
-
-1. Crear superusuario (`python manage.py createsuperuser`)
-2. Iniciar sesion en la web
-3. Abrir `Account -> Site Administration`
+- Backend Django: `8000`
+- Frontend Vite: `5173`
+- PostgreSQL: `5433`

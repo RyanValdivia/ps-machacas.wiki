@@ -1,30 +1,28 @@
 # Pruebas
 
-## Suite de pruebas
+## Backend
 
-Ejecutar pruebas del proyecto:
-
-```bash
+```powershell
+cd backend
+.\.venv\Scripts\Activate.ps1
 python manage.py test
 ```
 
-## Flujo QA recomendado
+## Frontend
 
-1. Actualizar rama de trabajo y dependencias.
-2. Ejecutar pruebas locales antes de push.
-3. Abrir PR hacia rama `qa`.
-4. Validar resultados de pipeline en GitHub Actions.
-5. Aprobar merge solo si todas las pruebas pasan.
+Actualmente el proyecto expone lint/build:
 
-## Cobertura
+```powershell
+cd frontend
+npm run lint
+npm run build:check
+```
 
-El objetivo de cobertura del equipo se mantiene en **85%** como meta de control en los sprints de QA.
+## Validaciones recomendadas
 
-## Evidencias
-
-Registrar por sprint:
-
-- logs de ejecucion,
-- capturas del pipeline,
-- defectos encontrados y estado,
-- modulos cubiertos por pruebas.
+- Login y refresh JWT
+- CRUD de usuarios
+- Flujo de ventas y detalle
+- Apertura/cierre de caja
+- Carga de imágenes/media
+- Integración frontend con API (`VITE_API_URL`)

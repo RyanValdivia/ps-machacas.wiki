@@ -1,30 +1,21 @@
 # Roles
 
-## Estructura de roles QA
+## Roles funcionales del sistema
 
-### Test Lead
+Los roles se gestionan desde el módulo de usuarios y controlan accesos por nivel.
 
-Responsable de planificacion, seguimiento de sprints, gestion de riesgos y aprobacion de entregables.
+Roles observados en frontend:
 
-- Valdivia Segovia, Ryan Fabian
-- Ajra Huacso, Jeans Anthony
+- Gerente
+- Cajero
+- Vendedor
+- Logística
+- Optómetra
 
-### Test Analyst
+## Responsabilidades generales
 
-Responsable de analisis de requisitos, criterios de aceptacion, ejecucion manual y seguimiento de defectos.
-
-- Luque Condori, Luis Guillermo
-
-### Test Architect
-
-Responsable de estrategia tecnica, arquitectura de pruebas, estandares y automatizacion CI/CD.
-
-- Garambel Marin, Fernando Miguel
-- Hancco Mullisaca, Sergio Danilo
-
-### Test Designer
-
-Responsable de casos de prueba, datos de prueba, scripts y documentacion tecnica de ejecucion.
-
-- Huacani Jara, Denise Andrea
-- Pacheco Palo, Fabiana Francinet
+- Gerente: administración y configuración global
+- Cajero: apertura/cierre de caja y cobros
+- Vendedor: ventas y atención comercial
+- Logística: inventario y soporte operativo
+- Optómetra: registro/seguimiento de recetas

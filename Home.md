@@ -1,20 +1,23 @@
-# Wiki del Proyecto - Healthchecks QA (La Machaca)
+# RegistraMe Wiki
 
-Bienvenido a la wiki del proyecto de **Pruebas de Software** del equipo **La Machaca**.
-Aqui documentamos como instalar, ejecutar, probar y desplegar Healthchecks, ademas del plan de QA del curso.
+Bienvenido a la wiki técnica del proyecto **RegistraMe**.
 
-## Navegacion
+## Navegación
 
-- [Informacion del proyecto](./Informacion-del-proyecto)
-- [Requisitos e instalacion](./Requisitos-e-instalacion)
-- [Ejecucion local](./Ejecucion-local)
-- [Pruebas](./Pruebas)
-- [Configuracion](./Configuracion)
-- [Despliegue](./Despliegue)
-- [Plan de pruebas](./Plan-de-pruebas)
-- [Roles](./Roles)
-- [Cronograma](./Cronograma)
+- [Información del proyecto](Informacion-del-proyecto)
+- [Requisitos e instalación](Requisitos-e-instalacion)
+- [Configuración](Configuracion)
+- [Ejecución local](Ejecucion-local)
+- [Despliegue desktop (Tauri)](Despliegue)
+- [Pruebas](Pruebas)
+- [Plan de pruebas](Plan-de-pruebas)
+- [Roles](Roles)
+- [Cronograma](Cronograma)
 
-## Alcance de esta wiki
+## Resumen rápido
 
-La base tecnica se toma de la documentacion oficial del repositorio `healthchecks/healthchecks`, adaptada al flujo de trabajo del equipo para DEV y QA.
+RegistraMe es un sistema de gestión para óptica con:
+
+- Backend Django REST (`backend/`)
+- Frontend React + Vite (`frontend/`)
+- Aplicación desktop Tauri (`frontend/src-tauri/`)

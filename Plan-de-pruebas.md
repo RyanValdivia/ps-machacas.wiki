@@ -1,43 +1,41 @@
 # Plan de pruebas
 
-## Objetivo
+## Alcance funcional
 
-Definir y ejecutar una estrategia de pruebas que garantice estabilidad funcional y deteccion temprana de defectos en Healthchecks.
-
-## Alcance
-
-- Autenticacion y cuentas
-- Checks y pings
-- Alertas e integraciones
-- API y flujos principales de administracion
+- Autenticación y autorización (`/api/user/`)
+- Gestión de clientes y recetas (`/api/clients/`)
+- Gestión de productos/categorías/lunas (`/api/products/`, `/api/categories/`, `/api/lunas/`)
+- Ventas e impresión (`/api/sales/`)
+- Caja (`/api/cash/`)
+- Proveedores (`/api/suppliers/`)
+- Configuración de óptica (`/api/opticalcenter/`)
 
 ## Tipos de prueba
 
-- Unitarias
-- Integracion
-- Regresion en funcionalidades criticas
-
-## Estrategia
-
-1. Priorizar modulos criticos por impacto.
-2. Disenar casos por criterios de aceptacion.
-3. Automatizar ejecucion en CI.
-4. Medir cobertura y defectos por sprint.
+- Unitarias backend por app
+- Integración API + frontend
+- Regresión sobre flujos críticos
+- Smoke en app desktop Tauri
 
 ## Criterios de entrada
 
-- Entorno DEV operativo
-- Dependencias instaladas
-- Datos de prueba minimos definidos
+- Migraciones aplicadas
+- Backend en `8000`
+- Frontend en `5173` o app Tauri iniciada
+- Base de datos accesible
 
 ## Criterios de salida
 
-- Suite sin fallos bloqueantes
-- Defectos criticos cerrados o mitigados
-- Evidencias y metricas documentadas
+- Sin errores críticos abiertos en flujos de venta/caja
+- Endpoints principales responden correctamente
+- Login, token refresh y permisos validados
+- Sin regresiones visibles en frontend
 
-## Estado
+## Casos críticos mínimos
 
-- `WIP`: casos de prueba detallados por modulo
-- `WIP`: matriz de trazabilidad completa
-- `WIP`: reporte consolidado de cobertura
+- Login válido/inválido
+- Registro/edición/eliminación de usuario
+- Registro de cliente
+- Creación de venta con detalles
+- Apertura y cierre de caja
+- Consulta de reportes/tableros principales

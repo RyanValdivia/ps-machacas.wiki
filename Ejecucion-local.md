@@ -1,38 +1,33 @@
-# Ejecucion local
+# Ejecución local
 
-## Levantar el sistema
+## Modo web (backend + frontend)
 
-```bash
-python manage.py runserver
+### 1) Backend
+
+```powershell
+cd backend
+.\.venv\Scripts\Activate.ps1
+python manage.py migrate
+python manage.py runserver 127.0.0.1:8000
 ```
 
-Aplicacion disponible en:
+### 2) Frontend
 
-- `http://localhost:8000`
-- Admin Django: `http://localhost:8000/admin/`
+En otra terminal:
 
-## Comandos utiles de operacion
-
-Enviar alertas en modo local:
-
-```bash
-python manage.py sendalerts
+```powershell
+cd frontend
+npm run dev
 ```
 
-Enviar reportes pendientes una vez:
+### 3) Acceso
 
-```bash
-python manage.py sendreports
-```
+- Frontend: `http://localhost:5173`
+- API: `http://localhost:8000/api`
 
-Modo continuo de reportes:
+## Administración Django
 
-```bash
-python manage.py sendreports --loop
-```
-
-SMTP listener para pings por correo:
-
-```bash
-python manage.py smtpd --port 2525
+```powershell
+cd backend
+python manage.py createsuperuser
 ```

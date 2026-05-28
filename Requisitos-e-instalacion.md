@@ -1,44 +1,32 @@
-# Requisitos e instalacion
+# Requisitos e instalación
 
-## Requisitos base
+## Requisitos
 
-- Python 3.12+
-- Django 6.0 (se instala con requirements)
-- PostgreSQL, MySQL/MariaDB o SQLite (dev)
-- Git
+- Python 3.11+
+- Node.js 20+
+- npm 10+
+- PostgreSQL (modo web)
+- Rust toolchain (solo para Tauri)
 
-## Instalacion (entorno local)
-
-```bash
-git clone https://github.com/healthchecks/healthchecks.git
-cd healthchecks
-python -m venv .venv
-```
-
-Activar entorno virtual:
-
-- Linux/macOS:
-
-```bash
-source .venv/bin/activate
-```
-
-- Windows (PowerShell):
+## Clonar repositorio
 
 ```powershell
+git clone <url-del-repo>
+cd ps-machacas
+```
+
+## Instalar backend
+
+```powershell
+cd backend
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 ```
 
-Instalar dependencias:
+## Instalar frontend
 
-```bash
-pip install wheel
-pip install -r requirements.txt -r requirements-dev.txt
-```
-
-Inicializar base de datos y usuario admin:
-
-```bash
-python manage.py migrate
-python manage.py createsuperuser
+```powershell
+cd frontend
+npm install
 ```
