@@ -34,6 +34,14 @@ Las pruebas se ejecutarán de manera incremental conforme avance el desarrollo d
 - Pruebas de integración: Las pruebas de integración verificarán la correcta comunicación entre los distintos módulos del sistema. Se evaluará la interacción entre frontend, backend, APIs REST y base de datos PostgreSQL.
 
 
+## Formato de Pruebas
+
+| ID | Módulo | Prueba | Entrada | Resultado Esperado | Estado |
+|---|---|---|---|---|---|
+| CP-001 | Login | Inicio de sesión correcto | Usuario y contraseña válidos | El sistema permite ingresar | PASS |
+| CP-002 | Clientes | Registrar cliente | Datos completos | Cliente registrado correctamente | PASS |
+| CP-003 | Inventario | Registrar producto sin stock | Stock = 0 | El sistema muestra advertencia | FAIL |
+
 ## Criterios de salida
 
 Las pruebas se considerarán finalizadas cuando los módulos críticos del sistema operen de manera estable y sin errores que afecten el funcionamiento principal de la aplicación.
