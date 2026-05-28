@@ -7,9 +7,20 @@ El presente proyecto se desarrollará utilizando una metodología ágil basada e
 
 Los objetivos planteados en cada sprint permitirán organizar las actividades del equipo, gestionar el progreso del proyecto y garantizar una correcta implementación de pruebas y procesos de validación del sistema.
 
-# Sprint 0
+### Sprint 0
 
 <div align="center">
   <img width="517" height="201" alt="image" src="https://github.com/user-attachments/assets/e03f3358-cd48-4585-9005-e35f7151bec8" />
 </div>
 
+## Objetivos
+ 
+- Configurar repositorio y ramas del proyecto
+- Configurar entorno de desarrollo local
+- Organizar el equipo de trabajo y definir roles QA
+- Crear documentación inicial del proyecto
+- Configurar GitHub Wiki y plan de pruebas
+- Configurar GitHub Pages
+- Definir cronograma y planificar Sprint 1
+- Analizar pruebas y automatización existente en el proyecto
+- Documentar evidencias del proyecto
