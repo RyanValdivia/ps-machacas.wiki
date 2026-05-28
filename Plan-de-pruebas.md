@@ -2,20 +2,25 @@
 
 ## Alcance funcional
 
-- Autenticación y autorización (`/api/user/`)
-- Gestión de clientes y recetas (`/api/clients/`)
-- Gestión de productos/categorías/lunas (`/api/products/`, `/api/categories/`, `/api/lunas/`)
-- Ventas e impresión (`/api/sales/`)
-- Caja (`/api/cash/`)
-- Proveedores (`/api/suppliers/`)
-- Configuración de óptica (`/api/opticalcenter/`)
+### Modulos Incluidos
+
+- Usuarios y autenticación
+- Dashboard principal
+- Punto de venta
+- Inventario
+- Clientes y recetas
+- Categorías
+- Proveedores
+- Caja
+- Configuración de óptica
+
 
 ## Tipos de prueba
 
-- Unitarias backend por app
-- Integración API + frontend
-- Regresión sobre flujos críticos
-- Smoke en app desktop Tauri
+Las pruebas se ejecutarán de manera incremental conforme avance el desarrollo del sistema.
+
+- Pruebas unitarias
+- Pruebas de integración
 
 ## Criterios de entrada
 
@@ -31,11 +36,19 @@
 - Login, token refresh y permisos validados
 - Sin regresiones visibles en frontend
 
-## Casos críticos mínimos
+## Entorno de Pruebas
 
-- Login válido/inválido
-- Registro/edición/eliminación de usuario
-- Registro de cliente
-- Creación de venta con detalles
-- Apertura y cierre de caja
-- Consulta de reportes/tableros principales
+### Hardware
+- PC con Windows 10/11
+- 8 GB RAM mínimo
+
+
+## Criterios de Aceptación
+
+El sistema será considerado estable cuando:
+
+* Las funcionalidades críticas operen correctamente.
+* No existan errores críticos.
+* La aplicación desktop funcione adecuadamente.
+* Las pruebas funcionales sean satisfactorias.
+* Exista una cobertura de al menos 85%
