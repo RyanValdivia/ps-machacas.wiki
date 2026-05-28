@@ -1,11 +1,20 @@
-<div align="center">
-  <img width="485" height="255" alt="image" src="https://github.com/user-attachments/assets/476730cb-bb3d-4c47-9499-c6a7bc50670f" />
-</div>
+# Wiki del Proyecto - Healthchecks QA (La Machaca)
 
-Este espacio reúne toda la documentación generada por nuestro equipo a lo largo del proyecto de aseguramiento de calidad aplicado sobre Healthchecks, un sistema open source de monitoreo de tareas programadas. A través de esta wiki podrás seguir el avance de cada sprint, conocer las decisiones que fuimos tomando como equipo, revisar el plan de pruebas y consultar las evidencias del trabajo realizado.
+Bienvenido a la wiki del proyecto de **Pruebas de Software** del equipo **La Machaca**.
+Aqui documentamos como instalar, ejecutar, probar y desplegar Healthchecks, ademas del plan de QA del curso.
 
-## Contenido de la wiki
+## Navegacion
 
-- [Cronograma](./Cronograma)
+- [Informacion del proyecto](./Informacion-del-proyecto)
+- [Requisitos e instalacion](./Requisitos-e-instalacion)
+- [Ejecucion local](./Ejecucion-local)
+- [Pruebas](./Pruebas)
+- [Configuracion](./Configuracion)
+- [Despliegue](./Despliegue)
 - [Plan de pruebas](./Plan-de-pruebas)
 - [Roles](./Roles)
+- [Cronograma](./Cronograma)
+
+## Alcance de esta wiki
+
+La base tecnica se toma de la documentacion oficial del repositorio `healthchecks/healthchecks`, adaptada al flujo de trabajo del equipo para DEV y QA.

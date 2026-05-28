@@ -1,15 +1,30 @@
-Considerando las siguientes responsabilidades por rol:
+# Roles
 
-Test Lead: Liderazgo, coordinación del equipo de pruebas, planificación y supervisión de actividades de testing. Comunicación con stakeholders, gestión de riesgos y escalaciones, aprobación de entregables de prueba.
+## Estructura de roles QA
 
-Test Analyst: Análisis de requisitos para pruebas, diseño y ejecución de casos de prueba, reporte y seguimiento de defectos, pruebas manuales y exploratorias, validación de criterios de aceptación.
+### Test Lead
 
-Test Architect :Definición de la arquitectura de pruebas, diseño de estrategias de testing, selección de herramientas y frameworks, establecimiento de estándares y mejores prácticas, supervisión técnica del proceso.
+Responsable de planificacion, seguimiento de sprints, gestion de riesgos y aprobacion de entregables.
 
-Test Design: Diseño detallado de casos de prueba, creación de datos de prueba, desarrollo de scripts de automatización, diseño de ambientes de testing, documentación técnica de pruebas.
+- Valdivia Segovia, Ryan Fabian
+- Ajra Huacso, Jeans Anthony
 
-Se documenta la relación de roles de nuestro equipo, Tabla 1.
+### Test Analyst
 
-<div align="center">
-  <img width="580" height="346" alt="image" src="https://github.com/user-attachments/assets/fbd0bd30-0e7a-4ce3-b807-0c5c91381ab2" />
-</div>
+Responsable de analisis de requisitos, criterios de aceptacion, ejecucion manual y seguimiento de defectos.
+
+- Luque Condori, Luis Guillermo
+
+### Test Architect
+
+Responsable de estrategia tecnica, arquitectura de pruebas, estandares y automatizacion CI/CD.
+
+- Garambel Marin, Fernando Miguel
+- Hancco Mullisaca, Sergio Danilo
+
+### Test Designer
+
+Responsable de casos de prueba, datos de prueba, scripts y documentacion tecnica de ejecucion.
+
+- Huacani Jara, Denise Andrea
+- Pacheco Palo, Fabiana Francinet
