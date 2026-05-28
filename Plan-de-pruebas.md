@@ -35,12 +35,6 @@ Las pruebas se considerarán finalizadas cuando los módulos críticos del siste
 - Login, token refresh y permisos validados
 - Sin regresiones visibles en frontend
 
-## Entorno de Pruebas
-
-### Hardware
-- PC con Windows 10/11
-- 8 GB RAM mínimo
-
 
 ## Criterios de Aceptación
 
