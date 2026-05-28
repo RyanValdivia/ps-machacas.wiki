@@ -7,7 +7,7 @@ El proyecto se desarrollará utilizando una metodología ágil basada en Scrum, 
 
 # Sprint 0
 
-<img width="8021" height="212" alt="image" src="https://github.com/user-attachments/assets/137c2801-129a-451c-9836-2eb18a45dd15" />
+<img width="1021" height="612" alt="image" src="https://github.com/user-attachments/assets/bfb94e4d-c008-4f6b-9f11-9dfdd8ea39a0" />
 
 ## Objetivos
 * Seleccionar el proyecto open source
