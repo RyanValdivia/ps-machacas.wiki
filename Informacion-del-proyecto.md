@@ -18,6 +18,8 @@ Centralizar la operación de una óptica: usuarios, clientes, productos, ventas,
 
 ![Dashboard principal](images/Dashboard_Principal.png)
 ![Punto de venta](images/Punto_Venta.png)
+![Clientes](images/Clientes.png)
+![Reportes](images/Reportes.png)
 
 ## Módulos principales backend
 

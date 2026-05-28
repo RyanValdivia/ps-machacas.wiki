@@ -9,6 +9,8 @@ Bienvenido a la wiki técnica del proyecto **RegistraMe**.
 ![Dashboard principal](images/Dashboard_Principal.png)
 ![Punto de venta](images/Punto_Venta.png)
 ![Inventario](images/Inventario.png)
+![Clientes](images/Clientes.png)
+![Reportes](images/Reportes.png)
 
 ## Navegación
 
