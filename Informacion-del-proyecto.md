@@ -16,8 +16,8 @@ Centralizar la operación de una óptica: usuarios, clientes, productos, ventas,
 
 ## Capturas puntuales
 
-![Dashboard principal](../ps-machacas/docs/Dashboard_Principal.png)
-![Punto de venta](../ps-machacas/docs/Punto_Venta.png)
+![Dashboard principal](images/Dashboard_Principal.png)
+![Punto de venta](images/Punto_Venta.png)
 
 ## Módulos principales backend
 

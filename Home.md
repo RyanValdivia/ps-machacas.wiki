@@ -2,13 +2,13 @@
 
 Bienvenido a la wiki técnica del proyecto **RegistraMe**.
 
-![Logo RegistraMe](../ps-machacas/docs/logo_machaca.png)
+![Logo RegistraMe](images/logo_machaca.png)
 
 ## Vistas clave
 
-![Dashboard principal](../ps-machacas/docs/Dashboard_Principal.png)
-![Punto de venta](../ps-machacas/docs/Punto_Venta.png)
-![Inventario](../ps-machacas/docs/Inventario.png)
+![Dashboard principal](images/Dashboard_Principal.png)
+![Punto de venta](images/Punto_Venta.png)
+![Inventario](images/Inventario.png)
 
 ## Navegación
 
