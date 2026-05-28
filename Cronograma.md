@@ -41,4 +41,9 @@ El Sprint 0 representa la etapa de arranque del proyecto. Su objetivo no es entr
 7. Documentar evidencias del proyecto
 8. Definir cronograma y Sprint 1
 9. Definir roles del equipo QA
+
+
+## Sprint 1
+
+En planificación
  
