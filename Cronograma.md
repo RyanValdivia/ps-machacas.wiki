@@ -29,3 +29,19 @@ Los objetivos planteados en cada sprint permitirán organizar las actividades de
 - Definir cronograma y planificar Sprint 1
 - Analizar pruebas y automatización existente en el proyecto
 - Documentar evidencias del proyecto
+
+
+### Tareas del Sprint 0
+
+| # | Tarea |
+|---|---|
+| #1 | Configurar repositorio y ramas del proyecto |
+| #2 | Configurar entorno DEV local |
+| #3 | Crear documentación inicial del proyecto |
+| #4 | Configurar GitHub Wiki y plan de pruebas |
+| #5 | Configurar GitHub Pages |
+| #6 | Analizar pruebas y automatización existente |
+| #7 | Documentar evidencias del proyecto |
+| #8 | Definir cronograma y Sprint 1 |
+| #9 | Definir roles del equipo QA |
+ 
