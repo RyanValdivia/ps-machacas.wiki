@@ -12,6 +12,8 @@ Los objetivos planteados en cada sprint permitirán organizar las actividades de
 
 ## Sprint 0
 
+El Sprint 0 representa la etapa de arranque del proyecto. Su objetivo no es entregar funcionalidad, sino asegurar que el equipo cuente con las herramientas, acuerdos y conocimientos necesarios para trabajar de forma organizada. Se configuran los repositorios, se analizan las tecnologías del sistema Healthchecks y se establece la base documental del proyecto.
+
 <div align="center">
   <img width="517" height="201" alt="image" src="https://github.com/user-attachments/assets/e03f3358-cd48-4585-9005-e35f7151bec8" />
 </div>
