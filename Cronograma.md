@@ -1,5 +1,7 @@
 El presente proyecto se desarrollará utilizando una metodología ágil basada en Scrum, organizada en sprints de 2 semanas. Cada sprint contará con objetivos, tareas asignadas y entregables específicos relacionados al sistema Healthchecks.
  
+Los objetivos planteados en cada sprint permitirán organizar las actividades del equipo, gestionar el progreso del proyecto y garantizar una correcta implementación de pruebas y procesos de validación del sistema.
+
 
 <div align="center">
   <img width="632" height="146" alt="image" src="https://github.com/user-attachments/assets/10ba8359-0bc6-4e2f-a483-d91f2d3deb6d" />
@@ -7,9 +9,6 @@ El presente proyecto se desarrollará utilizando una metodología ágil basada e
 
 
 ***
-
-
-Los objetivos planteados en cada sprint permitirán organizar las actividades del equipo, gestionar el progreso del proyecto y garantizar una correcta implementación de pruebas y procesos de validación del sistema.
 
 ### Sprint 0
 
