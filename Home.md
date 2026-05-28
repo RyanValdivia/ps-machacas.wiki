@@ -9,4 +9,3 @@ Este espacio reúne toda la documentación generada por nuestro equipo a lo larg
 - [Cronograma](./Cronograma)
 - [Plan de pruebas](./Plan-de-pruebas)
 - [Roles](./Roles)
-- [Sprint 0](./Sprint-0)
