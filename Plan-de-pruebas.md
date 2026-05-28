@@ -1,5 +1,13 @@
 # Plan de pruebas
 
+## Índice
+
+- [Alcance funcional](#alcance-funcional)
+- [Módulos Incluidos](#modulos-incluidos)
+- [Tipos de prueba](#tipos-de-prueba)
+- [Criterios de salida](#criterios-de-salida)
+- [Criterios de aceptación](#criterios-de-aceptación)
+
 ## Alcance funcional
 
 El alcance funcional del plan de pruebas comprende los módulos principales del sistema RegistraMe. Las validaciones estarán enfocadas en garantizar el correcto funcionamiento de las operaciones críticas del negocio.
