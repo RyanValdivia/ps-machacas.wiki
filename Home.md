@@ -2,6 +2,14 @@
 
 Bienvenido a la wiki técnica del proyecto **RegistraMe**.
 
+![Logo RegistraMe](../ps-machacas/docs/logo_machaca.png)
+
+## Vistas clave
+
+![Dashboard principal](../ps-machacas/docs/Dashboard_Principal.png)
+![Punto de venta](../ps-machacas/docs/Punto_Venta.png)
+![Inventario](../ps-machacas/docs/Inventario.png)
+
 ## Navegación
 
 - [Información del proyecto](Informacion-del-proyecto)
@@ -13,11 +21,3 @@ Bienvenido a la wiki técnica del proyecto **RegistraMe**.
 - [Plan de pruebas](Plan-de-pruebas)
 - [Roles](Roles)
 - [Cronograma](Cronograma)
-
-## Resumen rápido
-
-RegistraMe es un sistema de gestión para óptica con:
-
-- Backend Django REST (`backend/`)
-- Frontend React + Vite (`frontend/`)
-- Aplicación desktop Tauri (`frontend/src-tauri/`)

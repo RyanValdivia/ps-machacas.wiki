@@ -14,6 +14,11 @@ Centralizar la operación de una óptica: usuarios, clientes, productos, ventas,
 - `frontend/`: SPA en React + TypeScript
 - `frontend/src-tauri/`: contenedor desktop con Tauri para Windows
 
+## Capturas puntuales
+
+![Dashboard principal](../ps-machacas/docs/Dashboard_Principal.png)
+![Punto de venta](../ps-machacas/docs/Punto_Venta.png)
+
 ## Módulos principales backend
 
 - `users`
