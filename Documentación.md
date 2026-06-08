@@ -47,7 +47,6 @@
 | :--- | :--- |
 | **Proyecto** | Registra-me V. Óptica |
 | **Fecha de preparación** | 28/02/2026 |
-| **Cliente** | Cristina Palo Peña |
 | **Patrocinador principal** | Centro Óptico Visión Ideal |
 | **Gerente / Líder de Proyecto** | Sergio Danilo Hancco Mullisaca |
 | **Gerente / Líder de Análisis de negocio y requerimientos** | Fabiana Francinet Pacheco Palo |
