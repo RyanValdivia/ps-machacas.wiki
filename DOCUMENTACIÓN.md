@@ -90,7 +90,7 @@ Estos objetivos están alineados con los objetivos corporativos de modernizació
 ## 3. Arquitectura
 
 <p align="center">
-  <img width="647" height="738" alt="image" src="https://github.com/user-attachments/assets/ee7ae20b-9080-4168-a830-1697825a45d4" />
+    <img width="752" height="737" alt="image" src="https://github.com/user-attachments/assets/8294e2ad-712a-4aa0-84f5-9ef956727862" />
 </p>
 
 
