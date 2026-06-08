@@ -91,7 +91,7 @@ Estos objetivos están alineados con los objetivos corporativos de modernizació
 El sistema REGISTRA-ME está diseñado con una separación en tres capas principales: frontend, backend y base de datos, lo que permite modularidad, escalabilidad y mantenimiento sencillo.
 
 * El frontend gestiona la interfaz de usuario y la autenticación mediante JWT, enviando solicitudes HTTP al backend.
-* El backend concentra la lógica de negocio, la gestión de los módulos del sistema (ventas, inventario, clientes, etc.) y actúa como intermediario con servicios externos como RENIEC/SUNAT y dispositivos como impresoras térmicas.
+* El backend concentra la lógica de negocio, la gestión de los módulos del sistema (ventas, inventario, clientes, etc.) y actúa como intermediario con servicios externos como RENIEC y dispositivos como impresoras térmicas.
 * La base de datos PostgreSQL almacena toda la información del sistema (clientes, ventas, productos y más), garantizando persistencia y consistencia de los datos.
 
 Además, el sistema se integra con servicios externos para validación de datos y operaciones físicas como impresión de comprobantes, permitiendo una operación completa dentro de una óptica.
