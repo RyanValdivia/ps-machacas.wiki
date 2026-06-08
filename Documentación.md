@@ -88,9 +88,16 @@ El sistema tiene como objetivos principales:
 Estos objetivos están alineados con los objetivos corporativos de modernización de procesos, mejora de la fidelización de clientes y optimización del tiempo utilizado en el cumplimiento tributario, apoyando directamente la toma de decisiones de la gerencia mediante reportes de inventario, ventas y rentabilidad. Este alcance se define en mayor detalle en el Product Backlog y en el EDT.
 
 ## 3. Arquitectura
+El sistema REGISTRA-ME está diseñado con una separación en tres capas principales: frontend, backend y base de datos, lo que permite modularidad, escalabilidad y mantenimiento sencillo.
+
+* El frontend gestiona la interfaz de usuario y la autenticación mediante JWT, enviando solicitudes HTTP al backend.
+* El backend concentra la lógica de negocio, la gestión de los módulos del sistema (ventas, inventario, clientes, etc.) y actúa como intermediario con servicios externos como RENIEC/SUNAT y dispositivos como impresoras térmicas.
+* La base de datos PostgreSQL almacena toda la información del sistema (clientes, ventas, productos y más), garantizando persistencia y consistencia de los datos.
+
+Además, el sistema se integra con servicios externos para validación de datos y operaciones físicas como impresión de comprobantes, permitiendo una operación completa dentro de una óptica.
 
 <p align="center">
-    <img width="752" height="737" alt="image" src="https://github.com/user-attachments/assets/8294e2ad-712a-4aa0-84f5-9ef956727862" />
+     <img width="796" height="772" alt="image" src="https://github.com/user-attachments/assets/69e0e90e-40a8-43a9-a09d-cce1a36971d0" />
 </p>
 
 
