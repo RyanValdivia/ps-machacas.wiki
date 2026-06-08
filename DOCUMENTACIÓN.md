@@ -89,7 +89,10 @@ Estos objetivos están alineados con los objetivos corporativos de modernizació
 
 ## 3. Arquitectura
 
-*(Sección pendiente de definición en el documento original)*
+<p align="center">
+  <img width="647" height="738" alt="image" src="https://github.com/user-attachments/assets/ee7ae20b-9080-4168-a830-1697825a45d4" />
+</p>
+
 
 ## 4. Funcionalidades del producto
 
