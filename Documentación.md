@@ -56,7 +56,7 @@
 
 ## 1. Propósito
 
-La versión 1 del proyecto “REGISTRA-ME” tiene como propósito automatizar los principales procesos de gestión en una óptica orientado a un local, principalmente la emisión de orden de ventas, la gestión de inventario, control de ventas, gestión de clientes y recetas.
+La versión 3 del proyecto “REGISTRA-ME” tiene como propósito automatizar los principales procesos de gestión en una óptica orientado a un local, principalmente la emisión de orden de ventas, la gestión de inventario, control de ventas, gestión de clientes y recetas.
 
 En esta versión no se considerarán procesos relacionados con sueldos u otros sistemas complementarios. Tampoco se incluye el servicio de migración de datos históricos de recetas médicas, la página web de la óptica u otras funcionalidades externas. El sistema se plantea como una plataforma de escritorio local de gestión.
 
