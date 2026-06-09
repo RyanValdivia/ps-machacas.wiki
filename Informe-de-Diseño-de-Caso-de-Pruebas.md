@@ -63,7 +63,7 @@ Transición de Estados (TE)
 - No se incluyen pruebas de caja blanca, pruebas de rendimiento ni validaciones internas del código fuente
 
 ### 1.3. Referencias
-> Documento de Requisitos de Software (v3.0) (Documentación)[Documentación]
+> (Documento de Requisitos de Software (v3.0))[Documentación]
 > Documento de Arquitectura de Software DOC. ARQUITECTURA DE SOFTWARE
 > Documento de Plan de Pruebas (v1.0) DOC. PLAN DE PRUEBAS GITHUB PAGES
 ### 1.4. Glosario
