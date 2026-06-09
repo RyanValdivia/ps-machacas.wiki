@@ -380,55 +380,18 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 
 ## 5. Matriz de Trazabilidad
 
-> 📝 *Relaciona cada requisito funcional con los casos de prueba diseñados para validarlo. Permite verificar que ningún requisito quedó sin cobertura y facilita el impacto análisis cuando un requisito cambia. Eliminar esta nota al completar.*
-
-| ID Requisito | Descripción del Requisito | IDs de Casos de Prueba | Total CPs | Cobertura |
-|:------------:|--------------------------|----------------------|:---------:|:---------:|
-| RF-001 | | CP-RF001-01, CP-RF001-02, CP-RF001-03 | 3 | ✅ Cubierto |
-| RF-002 | | CP-RF002-01 | 1 | ✅ Cubierto |
-| RF-003 | | — | 0 | ❌ Sin cubrir |
-
 ---
 
 ## 6. Resumen de Resultados
 
-> 📝 *Esta sección se completa una vez que se ejecutan los casos de prueba. Durante el diseño puede dejarse en blanco o con valores estimados. Eliminar esta nota al completar.*
-
 ### 6.1. Estadísticas Generales
 
-| Métrica | Valor |
-|---------|:-----:|
-| Total de casos diseñados | |
-| Casos ejecutados | |
-| Casos que pasan ✅ | |
-| Casos que fallan ❌ | |
-| Casos bloqueados ⏸️ | |
-| Casos pendientes ⬜ | |
-| % de éxito | |
-
 ### 6.2. Cobertura de Requisitos
-
-| Métrica | Valor |
-|---------|:-----:|
-| Total de requisitos a cubrir | |
-| Requisitos con al menos 1 CP | |
-| Requisitos sin cobertura | |
-| % de cobertura de requisitos | |
 
 ---
 
 ## 7. Conclusiones
 
-> 📝 *Síntesis del trabajo realizado: qué se cubrió, qué hallazgos relevantes surgieron, cuál es el nivel de calidad observado y qué recomendaciones se hacen para las siguientes iteraciones o para la etapa de ejecución. Eliminar esta nota al completar.*
-
 ---
 
 ## 8. Anexos
-
-> 📝 *Material de soporte referenciado en el documento: diagramas de estados, mockups, capturas de pantalla, tablas de decisión extendidas, exportaciones de herramientas, etc. Numerar cada anexo. Eliminar esta nota al completar.*
-
-### Anexo A — *[Título]*
-
-### Anexo B — *[Título]*
-
----
