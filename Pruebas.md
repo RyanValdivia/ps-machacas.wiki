@@ -109,15 +109,6 @@ Las actividades de prueba cubrirán los siguientes módulos:
 - Parámetros generales del sistema
 - Personalización del negocio
 
-# Documentos Relacionados
-
-| Documento | Descripción |
-|------------|------------|
-| Plan de Pruebas Unitarias | Estrategia para pruebas unitarias |
-| Plan de Pruebas de Integración | Estrategia para pruebas de integración |
-| Diseño de Pruebas Funcionales | Casos de prueba definidos |
-| Informe de Pruebas Funcionales | Resultados de ejecución |
-
 # Ambiente de Pruebas
 
 ## Frontend
