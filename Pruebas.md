@@ -20,7 +20,6 @@
 
 El presente Plan de Pruebas establece la estrategia general para verificar la calidad del sistema **RegistraMe**. Su propósito es definir los lineamientos, alcance, tipos de pruebas, ambientes, herramientas y criterios que serán utilizados para validar el correcto funcionamiento del software durante su desarrollo.
 
----
 
 # Alcance
 
@@ -34,8 +33,6 @@ Las pruebas estarán orientadas a garantizar:
 - Cumplimiento de requisitos funcionales.
 - Estabilidad del sistema.
 
----
-
 # Estrategia General de Pruebas
 
 La estrategia de validación se desarrollará de manera incremental durante los distintos hitos del proyecto.
@@ -46,28 +43,23 @@ Las pruebas se ejecutarán en tres niveles:
 
 Validan el comportamiento de componentes individuales de manera aislada.
 
-➡ Ver documento:
-
-- [[Plan de Pruebas Unitarias]]
+Ver documento: [[Plan de Pruebas Unitarias]]
 
 ## Pruebas de Integración
 
 Verifican la interacción entre frontend, backend y base de datos.
 
-➡ Ver documento:
-
-- [[Plan de Pruebas de Integración]]
+Ver documento: [[Plan de Pruebas de Integración]]
 
 ## Pruebas Funcionales
 
 Validan que el sistema cumpla los requisitos definidos por el cliente y los casos de uso establecidos.
 
-➡ Ver documentos:
+Ver documentos:
 
 - [[Diseño de Pruebas Funcionales]]
 - [[Informe de Pruebas Funcionales]]
 
----
 
 # Módulos del Sistema
 
@@ -117,8 +109,6 @@ Las actividades de prueba cubrirán los siguientes módulos:
 - Parámetros generales del sistema
 - Personalización del negocio
 
----
-
 # Documentos Relacionados
 
 | Documento | Descripción |
@@ -127,15 +117,6 @@ Las actividades de prueba cubrirán los siguientes módulos:
 | Plan de Pruebas de Integración | Estrategia para pruebas de integración |
 | Diseño de Pruebas Funcionales | Casos de prueba definidos |
 | Informe de Pruebas Funcionales | Resultados de ejecución |
-
-### Accesos rápidos
-
-- [[Plan de Pruebas Unitarias]]
-- [[Plan de Pruebas de Integración]]
-- [[Diseño de Pruebas Funcionales]]
-- [[Informe de Pruebas Funcionales]]
-
----
 
 # Ambiente de Pruebas
 
@@ -153,42 +134,6 @@ Las actividades de prueba cubrirán los siguientes módulos:
 
 - PostgreSQL
 
-## Control de Versiones
-
-- Git
-- GitHub
-
----
-
-# Herramientas Utilizadas
-
-Dependiendo del nivel de prueba podrán utilizarse las siguientes herramientas:
-
-| Herramienta | Propósito |
-|------------|------------|
-| JUnit | Pruebas unitarias backend |
-| Mockito | Simulación de dependencias |
-| Vitest | Pruebas unitarias frontend |
-| Postman | Validación de APIs |
-| Swagger | Documentación y pruebas de endpoints |
-| GitHub Issues | Seguimiento de defectos |
-| GitHub Projects | Gestión de actividades |
-
----
-
-# Cronograma General
-
-| Fase | Estado |
-|--------|--------|
-| Elaboración del plan de pruebas | Completado |
-| Diseño de casos de prueba | En desarrollo |
-| Pruebas unitarias | Pendiente |
-| Pruebas de integración | Pendiente |
-| Pruebas funcionales | Pendiente |
-| Elaboración de informes | Pendiente |
-
----
-
 # Criterios de Entrada
 
 Antes de iniciar las pruebas deberá cumplirse lo siguiente:
@@ -200,7 +145,6 @@ Antes de iniciar las pruebas deberá cumplirse lo siguiente:
 - Casos de prueba definidos.
 - Módulos desarrollados y desplegados en ambiente de pruebas.
 
----
 
 # Criterios de Salida
 
@@ -212,8 +156,6 @@ La fase de pruebas se considerará concluida cuando:
 - Se hayan generado los informes correspondientes.
 - No existan errores bloqueantes pendientes.
 
----
-
 # Criterios de Aceptación
 
 El sistema será considerado apto para avanzar a etapas posteriores cuando:
@@ -224,14 +166,3 @@ El sistema será considerado apto para avanzar a etapas posteriores cuando:
 - La comunicación entre módulos funcione adecuadamente.
 - Los resultados de las pruebas sean satisfactorios.
 - Se alcance una cobertura mínima del 85%.
-
----
-
-# Navegación
-
-### Documentación de Pruebas
-
-- [[Plan de Pruebas Unitarias]]
-- [[Plan de Pruebas de Integración]]
-- [[Diseño de Pruebas Funcionales]]
-- [[Informe de Pruebas Funcionales]]
