@@ -60,54 +60,22 @@ Ver documentos:
 - [[Diseño de Pruebas Funcionales]]
 - [[Informe de Pruebas Funcionales]]
 
-
 # Módulos del Sistema
 
-Las actividades de prueba cubrirán los siguientes módulos:
+Las actividades de prueba cubrirán los principales módulos funcionales del sistema RegistraMe.
 
-## Usuarios y Autenticación
+| Módulo | Funcionalidades Principales |
+|---------|---------|
+| Usuarios y Autenticación | Inicio de sesión, gestión de usuarios y control de permisos |
+| Dashboard | Visualización de indicadores y accesos rápidos |
+| Punto de Venta | Registro de ventas y emisión de comprobantes |
+| Inventario | Gestión de productos y control de stock |
+| Clientes y Recetas | Registro de clientes y administración de recetas ópticas |
+| Categorías | Administración de categorías de productos |
+| Proveedores | Gestión y mantenimiento de proveedores |
+| Caja | Apertura, cierre y control de movimientos financieros |
+| Configuración de Óptica | Parámetros generales y personalización del negocio |
 
-- Inicio de sesión
-- Gestión de usuarios
-- Control de permisos
-
-## Dashboard
-
-- Visualización de indicadores
-- Accesos rápidos
-
-## Punto de Venta
-
-- Registro de ventas
-- Emisión de comprobantes
-
-## Inventario
-
-- Gestión de productos
-- Control de stock
-
-## Clientes y Recetas
-
-- Registro de clientes
-- Gestión de recetas ópticas
-
-## Categorías
-
-- Administración de categorías
-
-## Proveedores
-
-- Gestión de proveedores
-
-## Caja
-
-- Apertura y cierre de caja
-- Movimientos financieros
-
-## Configuración de Óptica
-
-- Parámetros generales del sistema
-- Personalización del negocio
 
 # Ambiente de Pruebas
 
