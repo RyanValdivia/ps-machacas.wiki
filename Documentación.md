@@ -24,14 +24,15 @@
     - [7.5. Generación de reportes y Estadísticas (SU-0000-0001, SU-0000-0002, SU-0000-0004, SU-0000-0005)](#75-generación-de-reportes-y-estadísticas-su-0000-0001-su-0000-0002-su-0000-0004-su-0000-0005)
     - [7.6. Control de usuarios, permisos y seguridad en general](#76-control-de-usuarios-permisos-y-seguridad-en-general)
     - [7.7. Dashboard](#77-dashboard)
-  - [8. Reglas de negocio](#8-reglas-de-negocio)
+  - [8. Reglas de Negocio](#8-reglas-de-negocio)
     - [8.1. Reglas Generales del Sistema](#81-reglas-generales-del-sistema)
     - [8.2. Reglas por Módulo](#82-reglas-por-módulo)
-      - [8.2.1. Gestión de Cajas](#821-gestión-de-cajas)
-      - [8.2.2. Gestión de Ventas](#822-gestión-de-ventas)
-      - [8.2.3. Gestión de Óptica / Recetas](#823-gestión-de-óptica--recetas)
-      - [8.2.4. Reportes y Estadísticas](#824-reportes-y-estadísticas)
-      - [8.2.5. Gestión de Logística e Inventario](#825-gestión-de-logística-e-inventario)
+    - [8.2.1. Gestión de Cajas](#821-gestión-de-cajas)
+    - [8.2.2. Gestión de Ventas](#822-gestión-de-ventas)
+    - [8.2.3. Gestión de Óptica / Recetas](#823-gestión-de-óptica--recetas)
+    - [8.2.4. Reportes y Estadísticas](#824-reportes-y-estadísticas)
+    - [8.2.5. Gestión de Logística e Inventario](#825-gestión-de-logística-e-inventario)
+    - [8.2.6. Gestión de Categorías](#826-gestión-de-categorías)
   - [9. Requerimientos de interfaces externas](#9-requerimientos-de-interfaces-externas)
     - [9.1. Interfaces de usuario](#91-interfaces-de-usuario)
     - [9.2. Interfaces de hardware](#92-interfaces-de-hardware)
@@ -265,92 +266,181 @@ El entorno operativo contempla los siguientes aspectos:
 - **REQ-27:** El sistema debe mostrar en el dashboard el resumen de movimientos de caja abierta (aperturas, ingresos, egresos, saldo actual).
 - **REQ-28:** El sistema debe controlar la información visible en el dashboard según el rol del usuario: ganancias solo visibles para el Gerente, movimientos de caja visibles para Cajero y Gerente, pedidos pendientes visibles para todos los roles autorizados.
 
-## 8. Reglas de negocio
+## 8. Reglas de Negocio
+
+Este documento presenta el mapa de reglas de negocio implementadas en el sistema **RegistraMe**, organizadas por módulo.
+
+Se incluyen únicamente las reglas que constituyen políticas de negocio esenciales, descartando aquellas que corresponden más a requerimientos funcionales o validaciones.
 
 ### 8.1. Reglas Generales del Sistema
 
-- **RN-001: Control de Acceso por Roles**
-  El sistema opera bajo control de acceso basado en roles (RBAC):
-  - **Administrador:** Acceso total al sistema.
-  - **Supervisor:** Reportes, gestión de usuarios y configuración.
-  - **Cajero/Vendedor:** Punto de venta y registro de ventas.
-  - **Logística:** Inventario, compras y proveedores.
-  - **Optómetra:** Gestión de recetas y clientes.
+#### RN-001: Control de Acceso por Roles
 
-- **RN-002: Trazabilidad de Operaciones**
-  Toda operación crítica debe registrar: usuario, fecha/hora, tipo de operación, datos modificados y dispositivo. Incluye: ventas, apertura/cierre de caja, modificación de precios, ajustes de inventario, y anulación de comprobantes.
+El sistema opera bajo control de acceso basado en roles (RBAC).
+
+**Roles definidos:**
+- **Administrador:** Acceso total al sistema.
+- **Supervisor:** Reportes, gestión de usuarios y configuración.
+- **Cajero/Vendedor:** Punto de venta y registro de ventas.
+- **Logística:** Inventario, compras y proveedores.
+- **Optómetra:** Gestión de recetas y clientes.
+
+**Código asociado:**
+- `views.py:28` → Gerentes ven todas las cajas.
+- `views.py:32` → Cajeros/Vendedores solo ven sus cajas asignadas.
+- `views.py:67` → Validación de apertura por cajero.
+
+---
 
 ### 8.2. Reglas por Módulo
 
 #### 8.2.1. Gestión de Cajas
-- **RN-CA-001: Asociación de Ventas**
-  - Toda venta debe estar asociada a un vendedor/cajero autenticado.
-  - No se permiten ventas anónimas.
-- **RN-CA-002: Estado de Caja Obligatorio**
-  - Solo se registran ventas con caja abierta y activa.
-  - Una caja abierta por usuario simultáneamente.
-  - Flujo obligatorio: Iniciar sesión → Apertura de caja → Ventas → Cierre de caja → Cerrar sesión.
-- **RN-CA-004: Registro de Métodos de Pago**
-  - Métodos soportados: Efectivo, Tarjeta Crédito/Débito, Transferencia, Yape.
-  - Se permite pago mixto (múltiples métodos).
-  - La suma de todos los métodos debe igualar el total de la venta.
-  - Para efectivo: registrar monto recibido y vuelto.
-- **RN-CA-005: Cierre de Caja Automático**
-  Sistema calcula automáticamente totales esperados y compara con arqueo físico declarado:
-  - **Cuadre perfecto:** Total contado = Total esperado.
-  - **Sobrante/Faltante:** Requiere justificación por escrito.
-  - Diferencias >S/ 10.00 requieren aprobación de Supervisor.
+
+##### RN-CA-001: Asociación de Ventas
+
+- Toda venta debe estar asociada a un vendedor o cajero autenticado.
+- No se permiten ventas anónimas.
+- Solo se asignan ventas a una caja desde la cuenta del cajero asignado.
+- Si el usuario es **Gerente**, puede visualizar todas las cajas.
+- Si el usuario es **Cajero, Vendedor o Supervisor**, solo puede visualizar sus cajas asignadas.
+
+##### RN-CA-002: Estado de Caja Obligatorio
+
+- Solo se registran ventas con caja abierta y activa.
+- Un usuario solo puede tener una caja abierta simultáneamente.
+- Flujo obligatorio:
+  
+  `Iniciar sesión → Apertura de caja → Ventas → Cierre de caja → Cerrar sesión`
+
+**Código asociado:**
+- `views.py:72` → Verifica apertura existente de caja.
+- `views.py:77` → Error de apertura duplicada por caja.
+- `views.py:81` → Verifica apertura del usuario.
+- `views.py:86` → Error de apertura duplicada por usuario.
+
+##### RN-CA-004: Registro de Métodos de Pago
+
+- Métodos soportados:
+  - Efectivo
+  - Tarjeta de Crédito/Débito
+  - Transferencia
+  - Yape
+- Se permite pago mixto mediante múltiples métodos.
+- La suma de todos los métodos debe coincidir con el total de la venta.
+- Para pagos en efectivo, la caja gestiona automáticamente el cuadre.
+
+##### RN-CA-005: Cierre de Caja Automático
+
+El sistema calcula automáticamente los totales esperados y los compara con el arqueo físico declarado.
+
+- **Cuadre perfecto:** Total contado = Total esperado.
+- **Sobrante/Faltante:** Requiere justificación por escrito.
+- En caso de sobrantes o préstamos, se debe especificar la razón en observaciones.
+
+**Código asociado:**
+- `views.py:103` → Suma total de ventas no anuladas.
+- `views.py:108` → Cálculo de monto esperado.
+- `views.py:109` → Cálculo de diferencia.
+- `views.py:115` → Cambio de estado a cerrada.
+
+---
 
 #### 8.2.2. Gestión de Ventas
-- **RN-VE-001: Validación de Stock**
-  - No se completa venta sin stock suficiente.
-  - Validación en tiempo real al agregar al carrito.
-- **RN-VE-002: Búsqueda de Productos**
-  - Filtros disponibles: código, nombre, categoría, rango de precio, stock disponible, proveedor. Búsqueda rápida (<1 segundo).
-- **RN-VE-003: Historial de Ventas**
-  - **Cajero:** Solo sus ventas.
-  - **Supervisor:** Ventas de su sucursal.
-  - **Administrador:** Todas las ventas.
-- **RN-VE-004: Aplicación de Descuentos**
-  - **Cajero:** Hasta 10% sin autorización.
-  - **Supervisor:** Hasta 30%.
-  - **Administrador:** Sin límite.
-  - Descuentos mayores requieren autorización en tiempo real.
+
+##### RN-VE-001: Validación de Stock
+
+- No se completa una venta sin stock suficiente.
+- La validación se realiza en tiempo real al agregar productos al carrito.
+
+##### RN-VE-002: Historial de Ventas
+
+- Se visualizan todas las ventas registradas.
+- Esto permite gestionar correctamente el recojo de compras que pueden encontrarse asociadas a diferentes cajas o aperturas de caja.
+
+---
 
 #### 8.2.3. Gestión de Óptica / Recetas
-- **RN-OP-001: Recetas Asociadas a Cliente**
-  - Toda receta debe estar asociada a un cliente registrado. El cliente puede tener múltiples recetas (historial clínico).
-- **RN-OP-002: Datos Esenciales de Receta**
-  - Campos obligatorios: fecha, cliente, graduación OD/OI (esfera, cilindro, eje), distancia pupilar, tipo de lente.
-- **RN-OP-003: Historial Clínico**
-  - Sistema mantiene historial cronológico completo. Solo Optómetra/Supervisor/Administrador pueden ver datos clínicos detallados.
-- **RN-OP-004: Vinculación Receta-Venta**
-  - Al vender producto óptico, debe asociarse a receta existente del cliente para trazabilidad.
+
+##### RN-OP-001: Recetas Asociadas a Cliente
+
+- Toda receta debe estar asociada a un cliente registrado.
+- Un cliente puede tener múltiples recetas almacenadas como historial.
+
+##### RN-OP-002: Datos Esenciales de Receta
+
+Toda receta debe contener como mínimo:
+
+- Fecha.
+- Cliente.
+- Graduación OD/OI (esfera, cilindro y eje).
+- Distancia pupilar.
+- Tipo de lente.
+
+##### RN-OP-003: Historia de Recetas
+
+- El sistema mantiene un historial cronológico completo de recetas.
+- Solo los usuarios con rol **Optómetra** o **Gerente** pueden visualizar la información detallada.
+
+---
 
 #### 8.2.4. Reportes y Estadísticas
-- **RN-RE-001: Alcance de Reportes por Rol**
-  - **Cajero:** Solo ventas propias.
-  - **Supervisor:** Ventas e inventario de su sucursal.
-  - **Administrador:** Reportes globales de todas las sucursales.
-- **RN-RE-002: Reportes de Ventas**
-  - Periodos: hoy, ayer, semana, mes, rango personalizado. Agrupación: por vendedor, método de pago, sucursal, categoría, turno.
-- **RN-RE-003: Alertas de Stock Bajo**
-  - Sistema genera alertas automáticas cuando stock ≤ stock mínimo configurado. Notificaciones a Logística/Supervisor/Administrador.
-- **RN-RE-004: Estadísticas de Productos**
-  - Métricas: productos más/menos vendidos, margen de utilidad, rotación de inventario. Comparativas entre sucursales y periodos.
+
+##### RN-RE-001: Alcance de Reportes por Rol
+
+- Los reportes solo pueden ser visualizados por usuarios con rol de gerencia.
+
+##### RN-RE-002: Alertas de Stock Bajo
+
+- El sistema genera alertas automáticas cuando:
+
+  `Stock ≤ Stock mínimo configurado`
+
+- Las alertas se muestran en las tarjetas principales del módulo de inventario.
+
+---
 
 #### 8.2.5. Gestión de Logística e Inventario
-- **RN-LO-001: Costo de Inversión Obligatorio**
-  - Todo producto debe tener costo de inversión registrado. Sistema calcula costo promedio ponderado al registrar compras.
-- **RN-LO-002: Compras y Actualización de Inventario**
-  - Al registrar compra: actualiza stock automáticamente, actualiza costo promedio, genera cuenta por pagar (si es a crédito).
-- **RN-LO-003: Gestión de Proveedores**
-  - Proveedores deben estar registrados antes de compras. RUC obligatorio y único.
-- **RN-LO-004: Ajustes de Inventario**
-  - Ajustes manuales requieren justificación. Ajustes >10% del stock o >S/ 500 requieren autorización de Administrador.
-- **RN-LO-005: Stock Negativo**
-  - Por defecto no se permite stock negativo. Administrador puede habilitar excepción temporal para productos específicos.
 
+##### RN-LO-001: Costo de Inversión Obligatorio
+
+- Todo producto debe tener registrado su costo de inversión.
+
+##### RN-LO-002: Compras y Actualización de Inventario
+
+- Al registrar un producto se actualiza automáticamente:
+  - El stock disponible.
+  - La ganancia utilizada para futuras ventas.
+
+##### RN-LO-003: Gestión de Proveedores
+
+- Los proveedores deben estar registrados antes de realizar compras.
+- El RUC debe ser único.
+
+##### RN-LO-004: Stock Negativo
+
+- Por defecto no se permite registrar stock negativo.
+
+---
+
+#### 8.2.6. Gestión de Categorías
+
+##### RN-CAT-001: Control de Inventario por Categoría
+
+- Cada categoría define si requiere control de inventario.
+- Los productos personalizados (por ejemplo, lunas) pueden configurarse para no consumir stock.
+
+**Código asociado:**
+- `models.py:20` → Flag de control de inventario.
+
+##### RN-CAT-002: Normalización de Datos de Categoría
+
+El sistema normaliza automáticamente los datos de categoría:
+
+- Nombre en formato título.
+- Código en letras mayúsculas.
+
+**Código asociado:**
+- `models.py:27` → Normalización de datos en el método `save()`.
 ## 9. Requerimientos de interfaces externas
 
 ### 9.1. Interfaces de usuario
