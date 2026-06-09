@@ -44,26 +44,21 @@
 
 ### 1.2. Alcance
 
-> El presente documento se limita al diseño de
-
-**Dentro del alcance:**
-- Diseño de casos de prueba aplicados a los requerimientos funcionales identificados. Para ello, se emplearán exclusivamente técnicas de prueba de caja negra, enfocadas en la validación de entradas, salidas y comportamiento del sistema sin considerar su implementación interna.
+El presente documento se limita al diseño devamente técnicas de prueba de caja negra, enfocadas en la validación de entradas, salidas y comportamiento del sistema sin considerar su implementación interna.
 
 Se contemplan únicamente cuatro tipos de pruebas:
 
-Partición de Equivalencia (PE)
-
-Análisis de Valores Límite (AVL)
-
-Tablas de Decisión (TD)
-
-Transición de Estados (TE)
+- Partición de Equivalencia (PE)
+- Análisis de Valores Límite (AVL)
+- Tablas de Decisión (TD)
+- Transición de Estados (TE)
 
 **Fuera del alcance:**
 - No se incluyen pruebas de caja blanca, pruebas de rendimiento ni validaciones internas del código fuente
 
 ### 1.3. Referencias
-> (Documento de Requisitos de Software (v3.0))[Documentación]
+
+> Documento de Requisitos de Software (v2.0) REQUISITOS DE SOFTWARE
 > Documento de Arquitectura de Software DOC. ARQUITECTURA DE SOFTWARE
 > Documento de Plan de Pruebas (v1.0) DOC. PLAN DE PRUEBAS GITHUB PAGES
 ### 1.4. Glosario
@@ -120,7 +115,7 @@ Transición de Estados (TE)
 
 | Funcionalidad | Motivo de exclusión |
 |---------------|---------------------|
-| API externa de validación DNI| | Funcionamiento fuera del alcance del código |
+| API externa de validación DNI| Funcionamiento fuera del alcance del código |
 
 ---
 
@@ -200,7 +195,7 @@ Se utiliza en funcionalidades donde existen **reglas de negocio con múltiples c
   - Combinación en el ingreso de datos al enlazar una receta al cliente: sin observaciones, sin optometra, sin fecha.
 
 - **Gestión de Punto de Venta – Caja**
-  - Combinación en la venta aplicación de descuentos según tipo de producto, cliente:  Sin cliente, sin adelanto, sin medio de pago, sin caja, sin DNI, DNI registrado con diferentes nombres.
+  - Combinación en la venta aplicación de descuentos según tipo de producto, cliente:  Sin cliente, sin adelanto, sin medio de pago, sin caja, sin dni, dni registrado con diferentes nombres.
   - Combinaciones en Registro de ingresos y egresos con clasificación por concepto: Sin concepto, sin numero de dinero.
   - Combinaciones en acciones de cierre de caja según diferencias detectadas (sobrante, faltante, cuadrado): Sin dinero, con decimales no existentes en efectivo, sobrando, faltando.
 
@@ -262,13 +257,11 @@ Se aplica principalmente en módulos donde existen flujos secuenciales o dependi
 
 ### 3.2. Criterios de Priorización
 
-### 3.2. Criterios de Priorización
-
 La priorización de los casos de prueba se realizó considerando la **criticidad del requisito**, la **frecuencia de uso en el sistema**, el **riesgo de fallo** y el **impacto en la operación del negocio**. 
 De esta manera, se asegura que las funcionalidades más críticas y sensibles tengan mayor cobertura y atención durante el proceso de pruebas.
 
-| Nivel | Criterio |
-|:-----:|----------|
+|   Nivel   | Criterio                                                                                                                            |
+|:---------:|----------|
 | **Alta** | Flujos críticos de negocio (ventas, caja, clientes), manejo de datos sensibles (DNI, pagos), funcionalidades de acceso y seguridad. |
 | **Media** | Funcionalidades de uso frecuente con impacto moderado en la operación (reportes, inventario, consultas). |
 | **Baja** | Casos borde, funcionalidades auxiliares o de bajo riesgo (visualizaciones secundarias, validaciones menores, filtros adicionales). |
@@ -280,7 +273,6 @@ De esta manera, se asegura que las funcionalidades más críticas y sensibles te
 
 ### 3.3. Convenciones de Nomenclatura
 
-> *ID de cada caso de prueba*
 
 Los casos de prueba siguen el formato:
 MODULO
@@ -330,12 +322,5 @@ Cada caso de prueba contiene los siguientes campos:
 | **Estado** |  Pasa /  Falla / Bloqueado / Pendiente |
 | **Prioridad** | Nivel de importancia del caso (Alta, Media, Baja) según impacto y probabilidad. |
 | **Observaciones** | Notas adicionales o defectos encontrados |
-
----
-
-### 4.2. Desarrollo de los Casos de Prueba
-
-En esta sección se documentarán los casos de prueba específicos organizados por módulo, empleando la estructura definida. Cada conjunto de pruebas utilizará la técnica de caja negra más apropiada según la naturaleza del módulo y sus funcionalidades:
->*CATALOGO DE PRUEBAS: [Link](https://docs.google.com/spreadsheets/d/1HXnoMWt0sbGWXl5WDc8nUDHpvwH671bN-JVde19SBXQ/edit?usp=sharing)*
 
 ---
