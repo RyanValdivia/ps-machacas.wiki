@@ -365,7 +365,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 
 #### 4.2.2. Funcionalidad 2 — *[Nombre]*
 
-> 📝 *Duplicar este bloque para cada funcionalidad adicional. Eliminar esta nota al completar.*
+> *Duplicar este bloque para cada funcionalidad adicional. Eliminar esta nota al completar.*
 
 **Requisito(s) asociado(s):** RF-XXX  
 **Técnicas aplicadas:** PE / AVL / TD / TE
