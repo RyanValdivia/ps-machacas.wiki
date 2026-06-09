@@ -6,7 +6,6 @@
 - [Alcance](#alcance)
 - [Estrategia General de Pruebas](#estrategia-general-de-pruebas)
 - [Módulos del Sistema](#módulos-del-sistema)
-- [Ambiente de Pruebas](#ambiente-de-pruebas)
 - [Criterios de Entrada](#criterios-de-entrada)
 - [Criterios de Salida](#criterios-de-salida)
 - [Criterios de Aceptación](#criterios-de-aceptación)
@@ -73,22 +72,6 @@ Las actividades de prueba cubrirán los principales módulos funcionales del sis
 | Caja | Apertura, cierre y control de movimientos financieros |
 | Configuración de Óptica | Parámetros generales y personalización del negocio |
 
-
-# Ambiente de Pruebas
-
-## Frontend
-
-- React
-- TypeScript
-
-## Backend
-
-- Spring Boot
-- Java 21
-
-## Base de Datos
-
-- PostgreSQL
 
 # Criterios de Entrada
 
