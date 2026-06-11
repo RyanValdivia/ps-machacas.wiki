@@ -1,34 +1,25 @@
-# 📚 Índice
+# 📖 Wiki del Proyecto
 
-## Información General
-- [[Inicio]]
-- [[Integrantes]]
-- [[Objetivos]]
+## 1. Introducción
+- [[Home]]
+- [[Información del Proyecto]]
+- [[Roles]]
 
-## Análisis
-- [[Requerimientos]]
-- [[Casos de Uso]]
-- [[Diagrama de Clases]]
+## 2. Gestión del Proyecto
+- [[Cronograma]]
 
-## Estructuras de Datos
-- [[Lista Doblemente Enlazada]]
-- [[Tabla Hash]]
-- [[Árbol AVL]]
+## 3. Instalación y Despliegue
+- [[Requisitos e Instalación]]
+- [[Configuración]]
+- [[Ejecución Local]]
+- [[Despliegue]]
 
-## Funcionalidades
-- [[Agregar Canción]]
-- [[Eliminar Canción]]
-- [[Cambiar Orden]]
-- [[Reproducción Aleatoria]]
+## 4. Documentación Técnica
+- [[Documentación]]
 
-## Implementación
-- [[Lectura de CSV]]
-- [[Interfaz Gráfica]]
-- [[Persistencia de Datos]]
-
-## Pruebas
-- [[Casos de Prueba]]
-- [[Resultados]]
-
-## Referencias
-- [[Bibliografía]]
+## 5. Pruebas de Software
+- [[Pruebas]]
+- [[Diseño de Pruebas Funcionales]]
+- [[Plan de Pruebas Unitarias]]
+- [[Plan de Pruebas de Integración]]
+- [[Informe de Pruebas Funcionales]]
