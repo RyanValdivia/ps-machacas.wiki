@@ -4,30 +4,41 @@
 
 # Índice
 
-1. Introducción
-   - 1.1 Alcance
-   - 1.2 Referencias
-   - 1.3 Glosario
-2. Contexto de las Pruebas de Integración
-   - 2.1 Proyecto / Interfaces bajo prueba
-   - 2.2 Elementos de Prueba
-   - 2.3 Alcance de la Prueba
-   - 2.4 Suposiciones y Restricciones
-   - 2.5 Partes Interesadas
-3. Comunicación de las Pruebas
-4. Registro de Riesgos
-5. Estrategia de Prueba
-   - 5.1 Enfoque de Integración
-   - 5.2 Entregables de Prueba
-   - 5.3 Técnicas de Diseño de Prueba
-   - 5.4 Criterios de Finalización
-   - 5.5 Métricas
-   - 5.6 Requisitos del Entorno de Pruebas
-   - 5.7 Re-testing y Regresión
-   - 5.8 Criterios de Suspensión y Reanudación
-6. Actividades y Estimados de Prueba
-7. Personal
-8. Cronograma
+1. [Introducción](#1-introducción)
+   - [1.1 Alcance](#11-alcance)
+   - [1.2 Referencias](#12-referencias)
+   - [1.3 Glosario](#13-glosario)
+
+2. [Contexto de las Pruebas de Integración](#2-contexto-de-las-pruebas-de-integración)
+   - [2.1 Proyecto / Interfaces bajo prueba](#21-proyecto--interfaces-bajo-prueba)
+   - [2.2 Elementos de Prueba](#22-elementos-de-prueba)
+   - [2.3 Alcance de la Prueba](#23-alcance-de-la-prueba)
+   - [2.4 Suposiciones y Restricciones](#24-suposiciones-y-restricciones)
+   - [2.5 Partes Interesadas](#25-partes-interesadas)
+
+3. [Comunicación de las Pruebas](#3-comunicación-de-las-pruebas)
+
+4. [Registro de Riesgos](#4-registro-de-riesgos)
+
+5. [Estrategia de Prueba](#5-estrategia-de-prueba)
+   - [5.1 Enfoque de Integración](#51-enfoque-de-integración)
+   - [5.2 Entregables de Prueba](#52-entregables-de-prueba)
+   - [5.3 Técnicas de Diseño de Prueba](#53-técnicas-de-diseño-de-prueba)
+   - [5.4 Criterios de Finalización](#54-criterios-de-finalización)
+   - [5.5 Métricas](#55-métricas)
+   - [5.6 Requisitos del Entorno de Pruebas](#56-requisitos-del-entorno-de-pruebas)
+   - [5.7 Re-testing y Regresión](#57-re-testing-y-regresión)
+   - [5.8 Criterios de Suspensión y Reanudación](#58-criterios-de-suspensión-y-reanudación)
+
+6. [Actividades y Estimados de Prueba](#6-actividades-y-estimados-de-prueba)
+   - [6.1 Definición de la Estructura General de Pruebas](#61-definición-de-la-estructura-general-de-pruebas)
+
+7. [Personal](#7-personal)
+   - [7.1 Roles, Actividades y Responsabilidades](#71-roles-actividades-y-responsabilidades)
+   - [7.2 Necesidades de Contratación](#72-necesidades-de-contratación)
+   - [7.3 Necesidades de Entrenamiento](#73-necesidades-de-entrenamiento)
+
+8. [Cronograma](#8-cronograma)
 
 ---
 
@@ -317,7 +328,6 @@ El equipo debe conocer:
 | Diseño de pruebas | X | |
 | Preparación de entorno | X | |
 | Ejecución de pruebas | | X |
-| Corrección de defectos | | X |
 | Informe final | | X |
 
 ---
