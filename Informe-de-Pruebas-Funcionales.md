@@ -19,7 +19,7 @@
      - 3.1.2. [Gestión de Punto de Venta (VCA)](#312-gestión-de-punto-de-venta-vca)
      - 3.1.3. [Gestión de Ventas (VE)](#313-gestión-de-ventas-ve)
      - 3.1.4. [Gestión de Logística, Inventario y Proveedores (LO)](#314-gestión-de-logística-inventario-y-proveedores-lo)
-     - 3.1.5. [Dashboard (DB)](#315-dashboard-db)
+     - 3.1.5. [Dashboard](#315-dashboard)
      - 3.1.6. [Generación de Reportes y Estadísticas (SU)](#316-generación-de-reportes-y-estadísticas-su)
      - 3.1.7. [Control de Usuarios, Permisos y Seguridad (US)](#317-control-de-usuarios-permisos-y-seguridad-us)
 4. [Cobertura](#4-cobertura)
