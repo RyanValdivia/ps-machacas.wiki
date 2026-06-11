@@ -9,9 +9,9 @@
 - [[Cronograma]]
 
 ## 3. Instalación y Despliegue
-- [[Requisitos e Instalación]]
+- [[Requisitos e instalacion]]
 - [[Configuracion]]
-- [[Ejecución Local]]
+- [[Ejecucion local]]
 - [[Despliegue]]
 
 ## 4. Documentación Técnica
