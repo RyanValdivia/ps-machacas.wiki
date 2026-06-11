@@ -2,7 +2,7 @@
 
 ## 1. Introducción
 - [[Home]]
-- [[Información del Proyecto]]
+- [[Información del proyecto]]
 - [[Roles]]
 
 ## 2. Gestión del Proyecto
