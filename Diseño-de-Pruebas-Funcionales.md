@@ -22,7 +22,7 @@
    - 4.1. [Estructura de Casos de Prueba](#41-estructura-de-casos-de-prueba)
    - 4.2. [Desarrollo de los Casos de Prueba](#42-desarrollo-de-los-casos-de-prueba)
      - 4.2.1. [Funcionalidad 1 — *[Nombre]*](#421-funcionalidad-1--nombre)
-     - 4.2.2. [Funcionalidad 2 — *[Nombre]*](#422-funcionalidad-2--nombre
+     - 4.2.2. [Funcionalidad 2 — *[Nombre]*](#422-funcionalidad-2--nombre)
 
 ---
 
