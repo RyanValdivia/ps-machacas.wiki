@@ -282,23 +282,23 @@ Este bloque cubre la ejecución física de pruebas relacionadas con la visualiza
 * **DB-FN26.CP1: Visualizar pedidos pendientes cuando existen pedidos**
   ![Evidencia DB-FN26.CP1](https://url-de-tu-captura.com/db_cp1.png)
 
+* **DB-FN26.CP1: Visualizar pedidos pendientes cuando existen pedidos**
+![image](https://hackmd.io/_uploads/SkhakHuZzl.png)
+
 * **DB-FN26.CP2: Visualizar dashboard sin pedidos pendientes**
-  ![Evidencia DB-FN26.CP2](https://url-de-tu-captura.com/db_cp2.png)
+![image](https://hackmd.io/_uploads/r1LGlSd-Gg.png)
 
-* **DB-FN27.CP1: Mostrar movimientos de caja abierta**
-  ![Evidencia DB-FN27.CP1](https://url-de-tu-captura.com/db_cp3.png)
-
-* **DB-FN27.CP2: Visualización de caja sin movimientos**
-  ![Evidencia DB-FN27.CP2](https://url-de-tu-captura.com/db_cp4.png)
 
 * **DB-FN28.CP1: Visualización de ganancias para Gerente**
-  ![Evidencia DB-FN28.CP1](https://url-de-tu-captura.com/db_cp5.png)
+  ![image](https://hackmd.io/_uploads/Bk0OlBdZze.png)
+
 
 * **DB-FN28.CP2: Ocultar ganancias para Cajero**
-  ![Evidencia DB-FN28.CP2](https://url-de-tu-captura.com/db_cp6.png)
+  ![image](https://hackmd.io/_uploads/HJuU-r_Zzx.png)
+
 
 * **DB-FN28.CP3: Cambio de visualización al cambiar de rol**
-  ![Evidencia DB-FN28.CP3](https://url-de-tu-captura.com/db_cp7.png)
+  ![image](https://hackmd.io/_uploads/BkkOZB_bfg.png)
 
 
 ---
