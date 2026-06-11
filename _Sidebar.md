@@ -1,23 +1,20 @@
-# 📖 Wiki del Proyecto
+# 📖 Wiki Machacas
 
 ## 1. Introducción
 - [[Home]]
 - [[Informacion del proyecto]]
 - [[Roles]]
 
-## 2. Gestión del Proyecto
-- [[Cronograma]]
-
-## 3. Instalación y Despliegue
+## 2. Instalación y Despliegue
 - [[Requisitos e instalacion]]
 - [[Configuracion]]
 - [[Ejecucion local]]
 - [[Despliegue]]
 
-## 4. Documentación Técnica
+## 3. Documentación Técnica
 - [[Documentación]]
 
-## 5. Pruebas de Software
+## 4. Pruebas de Software
 - [[Pruebas]]
 - [[Diseño de Pruebas Funcionales]]
 - [[Plan de Pruebas Unitarias]]
