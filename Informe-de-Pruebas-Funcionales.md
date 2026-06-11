@@ -267,15 +267,17 @@ Este bloque cubre la ejecución física de pruebas relacionadas con la visualiza
 **Requisito(s) asociado(s):** RF-026, RF-027, RF-028  
 **Rol de usuario:** Gerente / Cajero / Administrador
 
+
 | ID CP | Nombre | Precondiciones | Datos de entrada | Resultado esperado | Resultado obtenido | Estado | ID Defecto | Ejecutado por | Fecha |
 |:-----:|--------|----------------|-----------------|-------------------|-------------------|:------:|:----------:|:-------------:|:-----:|
-| **DB-FN26.CP1** | Visualizar pedidos pendientes cuando existen pedidos | Existen pedidos en estado Pendiente, No Listo o Pendiente de Pago. | Pedido pendiente registrado. | El dashboard muestra los pedidos pendientes y permite acceder a su detalle. | [Ingresar lo observado en la pantalla] | ⬜ | [N/A] | Fernando | 11/06/2026 |
-| **DB-FN26.CP2** | Visualizar dashboard sin pedidos pendientes | No existen pedidos pendientes en el sistema. | Ninguno. | El sistema muestra el mensaje "No hay ventas listas" o equivalente. | [Ingresar lo observado en la pantalla] | ⬜ | [N/A] | Fernando | 11/06/2026 |
-| **DB-FN27.CP1** | Mostrar movimientos de caja abierta | Existe una caja abierta con movimientos registrados. | Apertura, ingreso y egreso registrados. | El dashboard muestra apertura, ingresos, egresos y saldo actual de la caja. | [Ingresar lo observado en la pantalla] | ⬜ | [N/A] | Fernando | 11/06/2026 |
-| **DB-FN27.CP2** | Visualización de caja sin movimientos | Existe una caja abierta sin ingresos ni egresos registrados. | Monto inicial S/0.00. | El sistema muestra saldo S/0.00 y no presenta movimientos adicionales. | [Ingresar lo observado en la pantalla] | ⬜ | [N/A] | Fernando | 11/06/2026 |
-| **DB-FN28.CP1** | Visualización de ganancias para Gerente | Usuario autenticado con rol GERENTE. | Credenciales de gerente. | Se visualiza la sección de ganancias dentro del Dashboard. | [Ingresar lo observado en la pantalla] | ⬜ | [N/A] | Fernando | 11/06/2026 |
-| **DB-FN28.CP2** | Ocultar ganancias para Cajero | Usuario autenticado con rol CAJERO. | Credenciales de cajero. | La sección de ganancias no se muestra dentro del Dashboard. | [Ingresar lo observado en la pantalla] | ⬜ | [N/A] | Fernando | 11/06/2026 |
-| **DB-FN28.CP3** | Cambio de visualización al cambiar de rol | Existen usuarios registrados con roles Gerente y Cajero. | Credenciales de ambos usuarios. | La información mostrada en el Dashboard cambia según el rol autenticado. | [Ingresar lo observado en la pantalla] | ⬜ | [N/A] | Fernando | 11/06/2026 |
+| **DB-FN26.CP1** | Visualizar pedidos pendientes cuando existen pedidos | Existen pedidos en estado Pendiente, No Listo o Pendiente de Pago. | Pedido pendiente registrado. | El dashboard muestra los pedidos pendientes y permite acceder a su detalle. | [Ingresar lo observado en la pantalla] | ✅ | [N/A] | Sergio | 09/06/2026 |
+| **DB-FN26.CP2** | Visualizar dashboard sin pedidos pendientes | No existen pedidos pendientes en el sistema. | Ninguno. | El sistema muestra el mensaje "No hay ventas listas" o equivalente. | [Ingresar lo observado en la pantalla] | ✅ | [N/A] | Sergio | 09/06/2026 |
+| **DB-FN27.CP1** | Mostrar movimientos de caja abierta | Existe una caja abierta con movimientos registrados. | Apertura, ingreso y egreso registrados. | El dashboard muestra apertura, ingresos, egresos y saldo actual de la caja. | [Ingresar lo observado en la pantalla] | ❌ | [N/A] | Sergio | 10/06/2026 |
+| **DB-FN27.CP2** | Visualización de caja sin movimientos | Existe una caja abierta sin ingresos ni egresos registrados. | Monto inicial S/0.00. | El sistema muestra saldo S/0.00 y no presenta movimientos adicionales. | [Ingresar lo observado en la pantalla] | ❌ | [N/A] | Sergio | 10/06/2026 |
+| **DB-FN28.CP1** | Visualización de ganancias para Gerente | Usuario autenticado con rol GERENTE. | Credenciales de gerente. | Se visualiza la sección de ganancias dentro del Dashboard. | [Ingresar lo observado en la pantalla] | ✅ | [N/A] | Sergio | 10/06/2026 |
+| **DB-FN28.CP2** | Ocultar ganancias para Cajero | Usuario autenticado con rol CAJERO. | Credenciales de cajero. | La sección de ganancias no se muestra dentro del Dashboard. | [Ingresar lo observado en la pantalla] | ✅ | [N/A] | Sergio | 10/06/2026 |
+| **DB-FN28.CP3** | Cambio de visualización al cambiar de rol | Existen usuarios registrados con roles Gerente y Cajero. | Credenciales de ambos usuarios. | La información mostrada en el Dashboard cambia según el rol autenticado. | [Ingresar lo observado en la pantalla] | ✅ | [N/A] | Sergio | 10/06/2026 |
+
 
 ##### Evidencias de Ejecución Fotográfica — Módulo DB
 
