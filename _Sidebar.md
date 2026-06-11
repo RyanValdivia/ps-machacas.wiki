@@ -4,6 +4,7 @@
 - [[Home]]
 - [[Informacion del proyecto]]
 - [[Roles]]
+- [[Cronograma]]
 
 ## 2. Instalación y Despliegue
 - [[Requisitos e instalacion]]
