@@ -32,12 +32,7 @@
 6. [Actividades y Estimados de Prueba](#6-actividades-y-estimados-de-prueba)
    - [6.1 Definición de la Estructura General de Pruebas](#61-definición-de-la-estructura-general-de-pruebas)
 
-7. [Personal](#7-personal)
-   - [7.1 Roles, Actividades y Responsabilidades](#71-roles-actividades-y-responsabilidades)
-   - [7.2 Necesidades de Contratación](#72-necesidades-de-contratación)
-   - [7.3 Necesidades de Entrenamiento](#73-necesidades-de-entrenamiento)
-
-8. [Cronograma](#8-cronograma)
+7. [Cronograma](#8-cronograma)
 
 ---
 
@@ -287,33 +282,7 @@ Las pruebas continuarán cuando:
 
 ---
 
-# 7. Personal
-
-## 7.1 Roles, Actividades y Responsabilidades
-
-| Rol | Responsabilidad |
-|------|----------------|
-| Tester | Diseñar y ejecutar pruebas |
-| Desarrollador | Corregir defectos |
-| Product Owner | Validar resultados |
-| Docente | Evaluación académica |
-
-## 7.2 Necesidades de Contratación
-
-No aplica para el contexto académico del proyecto.
-
-## 7.3 Necesidades de Entrenamiento
-
-El equipo debe conocer:
-
-- Flujo funcional del sistema.
-- Uso de GitHub.
-- Uso de Postman.
-- Gestión de incidencias.
-
----
-
-# 8. Cronograma
+# 7. Cronograma
 
 | Actividad | Semana 1 | Semana 2 |
 |------------|----------|----------|
