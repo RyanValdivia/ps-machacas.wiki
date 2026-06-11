@@ -6,8 +6,7 @@
 1. [Introducción](#1-introducción)
    - 1.1. [Propósito](#11-propósito)
    - 1.2. [Alcance](#12-alcance)
-   - 1.3. [Referencias](#13-referencias)
-   - 1.4. [Glosario](#14-glosario)
+   - 1.3. [Glosario](#14-glosario)
 2. [Requisitos Funcionales a Cubrir](#2-requisitos-funcionales-a-cubrir)
    - 2.1. [Lista de Requisitos](#21-lista-de-requisitos)
    - 2.2. [Funcionalidades Fuera del Alcance](#22-funcionalidades-fuera-del-alcance)
@@ -55,12 +54,7 @@ Se contemplan únicamente cuatro tipos de pruebas:
 **Fuera del alcance:**
 - No se incluyen pruebas de caja blanca, pruebas de rendimiento ni validaciones internas del código fuente
 
-### 1.3. Referencias
-
-> Documento de Requisitos de Software (v2.0) REQUISITOS DE SOFTWARE
-> Documento de Arquitectura de Software DOC. ARQUITECTURA DE SOFTWARE
-> Documento de Plan de Pruebas (v1.0) DOC. PLAN DE PRUEBAS GITHUB PAGES
-### 1.4. Glosario
+### 1.3. Glosario
 
 
 | Término | Definición |
