@@ -15,7 +15,7 @@
 - [[Documentación]]
 
 ## 4. Pruebas de Software
-- [[Pruebas]]
+- [[Plan de pruebas]]
 - [[Diseño de Pruebas Funcionales]]
 - [[Plan de Pruebas Unitarias]]
 - [[Plan de Pruebas de Integración]]
