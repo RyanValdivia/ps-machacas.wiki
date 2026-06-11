@@ -10,7 +10,7 @@
 
 ## 3. Instalación y Despliegue
 - [[Requisitos e Instalación]]
-- [[Configuración]]
+- [[Configuracion]]
 - [[Ejecución Local]]
 - [[Despliegue]]
 
