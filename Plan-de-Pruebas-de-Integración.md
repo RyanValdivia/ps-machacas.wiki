@@ -1,294 +1,142 @@
-# Plan de Pruebas de Integración
+# Planificación y Recursos para las Pruebas de Integración
+
+## 1. Objetivo
+
+Definir los recursos, actividades, lineamientos y cronograma necesarios para la ejecución de las pruebas de integración en los hitos del proyecto **REGISTRA-ME** (Sprint 2 / Integración), garantizando la correcta comunicación y flujo de información entre el Backend (Django REST Framework), Frontend (React + Vite), Base de Datos (PostgreSQL), la aplicación Desktop (Tauri) y el servicio proxy externo de consulta DNI (RENIEC) y RUC (SUNAT).
 
 ---
 
-# Índice
+## 2. Estrategia de Integración
 
-1. [Introducción](#1-introducción)
-   - [1.1 Alcance](#11-alcance)
-   - [1.2 Glosario](#13-glosario)
+Se adoptará una estrategia de integración incremental de tipo **Bottom-Up** (de abajo hacia arriba), iniciando desde los componentes de menor nivel hasta llegar a la integración de la UI y los servicios de terceros.
 
-2. [Contexto de las Pruebas de Integración](#2-contexto-de-las-pruebas-de-integración)
-   - [2.1 Proyecto / Interfaces bajo prueba](#21-proyecto--interfaces-bajo-prueba)
-   - [2.2 Elementos de Prueba](#22-elementos-de-prueba)
-   - [2.3 Alcance de la Prueba](#23-alcance-de-la-prueba)
-   - [2.4 Suposiciones y Restricciones](#24-suposiciones-y-restricciones)
-   - [2.5 Partes Interesadas](#25-partes-interesadas)
+El orden de integración establecido es:
 
-3. [Comunicación de las Pruebas](#3-comunicación-de-las-pruebas)
+```mermaid
+graph TD
+    A[1. Base de Datos PostgreSQL + Backend Django ORM] --> B[2. API REST DRF + Módulos de Negocio]
+    B --> C[3. Frontend React + API REST DRF Client]
+    C --> D[4. Aplicación Desktop Tauri + Frontend React]
+    D --> E[5. Proxy de Servicios Externos RENIEC / SUNAT]
+    E --> F[6. Integración Completa End-to-End]
+```
 
-4. [Registro de Riesgos](#4-registro-de-riesgos)
-
-5. [Estrategia de Prueba](#5-estrategia-de-prueba)
-   - [5.1 Enfoque de Integración](#51-enfoque-de-integración)
-   - [5.2 Entregables de Prueba](#52-entregables-de-prueba)
-   - [5.3 Técnicas de Diseño de Prueba](#53-técnicas-de-diseño-de-prueba)
-   - [5.4 Criterios de Finalización](#54-criterios-de-finalización)
-   - [5.5 Métricas](#55-métricas)
-   - [5.6 Requisitos del Entorno de Pruebas](#56-requisitos-del-entorno-de-pruebas)
-   - [5.7 Re-testing y Regresión](#57-re-testing-y-regresión)
-   - [5.8 Criterios de Suspensión y Reanudación](#58-criterios-de-suspensión-y-reanudación)
-
-6. [Actividades y Estimados de Prueba](#6-actividades-y-estimados-de-prueba)
-   - [6.1 Definición de la Estructura General de Pruebas](#61-definición-de-la-estructura-general-de-pruebas)
-
-7. [Cronograma](#8-cronograma)
+1.  **Base de Datos + Backend Django**: Validación del esquema relacional, migraciones, restricciones de integridad y rendimiento de consultas ORM.
+2.  **API REST + Módulos de Negocio**: Comprobación del correcto flujo y lógica de negocio cruzada (ej. Ventas afectando stock en Productos e ingresando efectivo a Aperturas de Cajas).
+3.  **Frontend React + API REST**: Comunicación de la UI Web hacia los endpoints de la API, serialización y procesamiento de payloads.
+4.  **Aplicación Desktop (Tauri) + Frontend**: Validación de que el runtime de Tauri empaquete el frontend de React correctamente y permita acceso a APIs nativas de escritorio.
+5.  **Servicios Externos (RENIEC / SUNAT)**: Integración con la API externa de `api.apis.net.pe` para la resolución de documentos (DNI/RUC) en tiempo real.
+6.  **Integración completa End-to-End**: Pruebas de flujos de negocio completos desde la interfaz del usuario final.
 
 ---
 
-# 1. Introducción
+## 3. Entorno de Pruebas de Integración
 
-El presente documento define la planificación de las Pruebas de Integración para el sistema REGISTRAME. Estas pruebas tienen como finalidad verificar la correcta interacción entre los distintos módulos del sistema, asegurando que el intercambio de información y los flujos de negocio funcionen adecuadamente antes de realizar las pruebas funcionales completas y la liberación del producto.
+Las pruebas se ejecutarán en un entorno de staging controlado, independiente del desarrollo diario.
 
-## 1.1 Alcance
+### Backend
+*   **Framework**: Django v6.0.4 + Django REST Framework v3.15.2.
+*   **Lenguaje**: Python 3.13.2.
+*   **Servidor**: Localhost de integración (`127.0.0.1:8000`) y servidor de staging controlado.
 
-Las pruebas de integración cubrirán las interacciones entre los módulos principales del sistema:
+### Frontend
+*   **Framework**: React + Vite.
+*   **Navegadores soportados**: Google Chrome (v120+), Microsoft Edge (v120+).
 
-- Gestión de Clientes
-- Punto de Venta y Caja
-- Gestión de Ventas
-- Logística e Inventario
-- Reportes y Estadísticas
-- Control de Usuarios y Seguridad
-- Dashboard
+### Base de Datos
+*   **Motor**: PostgreSQL.
+*   **Base de datos**: Exclusiva de pruebas de integración con carga inicial de datos semilla (`database_seed.sql`).
 
-No se consideran pruebas unitarias ni pruebas de rendimiento.
+### Desktop
+*   **Framework**: Tauri (Rust runtime backend).
+*   **Sistema Operativo**: Windows 10 y Windows 11.
 
-## 1.2 Glosario
-
-| Término | Definición |
-|----------|------------|
-| PI | Prueba de Integración |
-| RF | Requisito Funcional |
-| QA | Quality Assurance |
-| API | Interfaz de Programación de Aplicaciones |
-| BD | Base de Datos |
+### Servicios Externos
+*   **Servicios**: API de consulta de documentos `api.apis.net.pe/v1/` para DNI y RUC.
+*   **Mocks**: Mocks de conexión HTTP (`requests.get`) activos en la suite automatizada para prevenir la dependencia de la caída del servicio externo en el pipeline.
 
 ---
 
-# 2. Contexto de las Pruebas de Integración
+## 4. Recursos Necesarios
 
-## 2.1 Proyecto / Interfaces bajo prueba
+### Recursos Humanos (Asignación y Responsabilidades)
 
-### Descripción general del sistema
+De acuerdo al cronograma del Sprint 2 y la distribución del equipo, los recursos asignados son:
 
-REGISTRAME es una plataforma de gestión para ópticas que permite administrar clientes, ventas, inventario, caja, usuarios, reportes y dashboard administrativo.
+| Rol | Integrantes | Responsabilidades en la Integración |
+|:---|:---|:---|
+| **QA Lead** | RyanValdivia | Planificación general, supervisión de la estrategia de integración (TSK-25) y aprobación final. |
+| **Analistas QA / Testers** | Choflis, FabbPP | Diseño y redacción del plan de integración (TSK-26), diseño y ejecución de casos complejos (RENIEC, POS) y elaboración de informes. |
+| **Backend Developers** | DeniseHuacani, AjraHuacsoAnthony, FernandoGarambelM | Soporte técnico en la API REST, configuración del servidor de staging, y resolución de defectos en modelos/serializers. |
+| **Frontend Developers** | Choflis, shanccom | Corrección de incidencias de UI, comunicación de peticiones Axios/Fetch y validación del empaquetado Tauri. |
+| **Scrum Master** | RyanValdivia | Seguimiento diario de incidencias en GitHub Projects y coordinación de revalidaciones. |
 
-Las pruebas se enfocarán en validar la comunicación e intercambio de datos entre estos módulos.
-
-## 2.2 Elementos de Prueba
-
-Se probarán las siguientes integraciones:
-
-| Integración | Descripción |
-|------------|-------------|
-| Cliente ↔ Venta | Asociación automática de clientes a ventas |
-| Venta ↔ Caja | Registro de movimientos económicos |
-| Venta ↔ Inventario | Descuento automático de stock |
-| Inventario ↔ Reportes | Actualización de estadísticas |
-| Venta ↔ Dashboard | Actualización de pedidos pendientes |
-| Usuarios ↔ Dashboard | Visualización según permisos |
-| Caja ↔ Reportes | Generación de métricas financieras |
-
-## 2.3 Alcance de la Prueba
-
-Se validarán:
-
-- Flujo correcto de información entre módulos.
-- Persistencia de datos en la base de datos.
-- Actualización automática de información relacionada.
-- Consistencia de estados y saldos.
-
-No se validará:
-
-- Diseño visual.
-- Rendimiento.
-- Pruebas de seguridad avanzadas.
-
-## 2.4 Suposiciones y Restricciones
-
-### Suposiciones
-
-- La base de datos se encuentra operativa.
-- Los módulos individuales ya pasaron pruebas unitarias.
-- Los usuarios de prueba se encuentran creados.
-
-### Restricciones
-
-- Las pruebas se ejecutarán en ambiente QA.
-- Se utilizarán datos de prueba controlados.
-
-## 2.5 Partes Interesadas
-
-| Rol | Responsabilidad |
-|------|-----------------|
-| Equipo de Desarrollo | Corrección de defectos |
-| Equipo QA | Ejecución de pruebas |
-| Product Owner | Validación funcional |
-| Docente | Supervisión y evaluación |
+### Recursos de Software
+*   **Control de versiones e Incidencias**: GitHub & GitHub Issues.
+*   **Planificación**: GitHub Projects (tablero Kanban de control de estados).
+*   **Pruebas Manuales de API**: Postman (colección de endpoints parametrizados).
+*   **Framework de Pruebas Backend**: Django Test Framework (`pytest-django`).
+*   **Framework de Pruebas Frontend**: Vitest / React Testing Library.
+*   **Empaquetado**: Tauri CLI.
+*   **Servicio de Datos**: Docker (para contenedorización local del motor PostgreSQL si fuese necesario).
 
 ---
 
-# 3. Comunicación de las Pruebas
+## 5. Planificación de las Pruebas de Integración
 
-Los resultados de ejecución serán registrados en la documentación del proyecto y compartidos con el equipo mediante GitHub.
+El desarrollo de las pruebas de integración está calendarizado para ejecutarse en las siguientes fechas (según hitos H01 a H08):
 
-### Reporte de estado
-
-Cada reporte incluirá:
-
-- Casos ejecutados
-- Casos aprobados
-- Casos fallidos
-- Defectos encontrados
-- Estado general de la integración
-
-### Gestión de defectos
-
-Los defectos encontrados serán registrados mediante Issues de GitHub indicando:
-
-- Descripción
-- Severidad
-- Módulo afectado
-- Evidencia
-- Estado
+| Fase | Actividad / Hito | Rango de Fechas | Descripción / Responsables |
+| :---: | :--- | :---: | :--- |
+| **Fase 1** | Integración BD + Backend | 12/06/2026 - 15/06/2026 | Validación de constraints, llaves foráneas y consistencia tras migración en PostgreSQL. <br>**Responsables**: DeniseHuacani, AjraHuacsoAnthony |
+| **Fase 2** | Integración API REST + Módulos | 16/06/2026 - 18/06/2026 | Comprobación de que la lógica de negocio (Sales, Cash, Products) opere transaccionalmente. <br>**Responsables**: DeniseHuacani, AjraHuacsoAnthony |
+| **Fase 3** | Integración Frontend + Backend | 19/06/2026 - 20/06/2026 | Consumo de endpoints DRF desde React, manejo de CORS y cabeceras JWT. <br>**Responsables**: Choflis, shanccom |
+| **Fase 4** | Integración Desktop + Frontend | 21/06/2026 - 22/06/2026 | Verificación de renderizado en la ventana de Tauri y acceso nativo a disco/procesos. <br>**Responsables**: Choflis, RyanValdivia |
+| **Fase 5** | Integración con Servicios Externos | 23/06/2026 - 24/06/2026 | Validación de consultas reales a RENIEC y SUNAT a través del proxy del backend. <br>**Responsables**: Choflis, DeniseHuacani |
+| **Fase 6** | Pruebas End-to-End (E2E) | 25/06/2026 - 27/06/2026 | Simulación manual y automática de flujos comerciales completos (Venta -> Caja -> Inventario). <br>**Responsables**: Choflis, FabbPP |
+| **Fase 7** | Corrección y Revalidación | 28/06/2026 - 30/06/2026 | Ciclos de re-testing de incidencias críticas reportadas en GitHub antes de la liberación. <br>**Responsables**: Equipo de Desarrollo + QA |
 
 ---
 
-# 4. Registro de Riesgos
+## 6. Casos de Integración Prioritarios
 
-| Riesgo | Impacto | Mitigación |
-|----------|---------|------------|
-| Datos inconsistentes entre módulos | Alto | Validación previa de BD |
-| Cambios de requisitos | Medio | Actualización continua de pruebas |
-| Errores de integración API | Alto | Verificación temprana |
-| Datos de prueba insuficientes | Medio | Preparación de escenarios previos |
+A continuación se detallan los casos de prueba que combinan múltiples módulos de la aplicación:
 
----
+### A. Autenticación y Control de Accesos (Autenticación JWT)
+*   **Caso INT-AUTH-01 (Login Exitoso)**: Enviar credenciales válidas desde el Frontend, verificar retorno de tokens Access/Refresh y almacenamiento seguro en cliente.
+*   **Caso INT-AUTH-02 (Permisos por Nivel)**: Intentar acceder a endpoints de rango superior (ej. Gerente, Nivel 1) con un token de vendedor (Nivel 3). Validar retorno de `HTTP 403 Forbidden`.
+*   **Caso INT-AUTH-03 (Renovación de Token)**: Simular la expiración del Access Token y comprobar que el Frontend use automáticamente el Refresh Token para obtener uno nuevo sin interrumpir la sesión del usuario.
 
-# 5. Estrategia de Prueba
+### B. Gestión de Clientes y Servicio Externo RENIEC/SUNAT
+*   **Caso INT-CLI-01 (Autocompletado DNI)**: Ingresar un DNI de 8 dígitos en la ficha del cliente, gatillar consulta a `/api/proxy/dni?numero=XXXXXXXX` y verificar que el nombre completo sea autocompletado en el formulario del Frontend con datos de la API real.
+*   **Caso INT-CLI-02 (Autocompletado RUC)**: Ingresar un RUC de 11 dígitos, gatillar consulta a `/api/proxy/ruc?numero=XXXXXXXXXXX` y autocompletar la Razón Social y dirección de la empresa.
+*   **Caso INT-CLI-03 (Tolerancia a Fallos RENIEC)**: Desconectar el servicio externo simulando timeout/caída del servicio de `api.apis.net.pe` y validar que el backend retorne `HTTP 503 Service Unavailable` o `HTTP 504 Timeout` de forma controlada y la UI muestre un mensaje amigable permitiendo el registro manual.
 
-## 5.1 Enfoque de Integración
-
-**Estrategia seleccionada: Incremental Ascendente (Bottom-Up)**
-
-Se validarán primero los módulos base que interactúan directamente con la base de datos y posteriormente los módulos que consumen dicha información.
-
-Orden de integración:
-
-1. Clientes
-2. Inventario
-3. Ventas
-4. Caja
-5. Reportes
-6. Dashboard
-7. Seguridad y Usuarios
-
-## 5.2 Entregables de Prueba
-
-- Plan de Pruebas de Integración
-- Casos de Prueba de Integración
-- Evidencias de ejecución
-- Registro de defectos
-- Informe Final de Pruebas
-
-## 5.3 Técnicas de Diseño de Prueba
-
-Se emplearán:
-
-- Casos basados en flujos de negocio.
-- Integración de interfaces.
-- Pruebas de intercambio de datos.
-- Validación de estados compartidos.
-
-## 5.4 Criterios de Finalización
-
-Las pruebas concluirán cuando:
-
-- El 100% de los casos planificados hayan sido ejecutados.
-- No existan defectos críticos abiertos.
-- Los flujos principales funcionen correctamente.
-
-## 5.5 Métricas
-
-Se registrarán:
-
-- Casos ejecutados.
-- Casos aprobados.
-- Casos fallidos.
-- Porcentaje de éxito.
-- Defectos encontrados.
-- Defectos corregidos.
-
-## 5.6 Requisitos del Entorno de Pruebas
-
-### 5.6.1 Ambiente de pruebas
-
-| Elemento | Descripción |
-|-----------|------------|
-| Frontend | Angular |
-| Backend | Django |
-| Base de Datos | PostgreSQL |
-| Ambiente | QA |
-
-### 5.6.2 Herramientas de Pruebas
-
-- GitHub
-- Postman
-- Navegador Web
-- pgAdmin
-
-## 5.7 Re-testing y Regresión
-
-Cuando un defecto sea corregido:
-
-1. Se ejecutará nuevamente el caso afectado.
-2. Se verificará que la corrección no genere errores adicionales.
-3. Se realizarán pruebas de regresión sobre los módulos relacionados.
-
-## 5.8 Criterios de Suspensión y Reanudación
-
-### 5.8.1 Criterios de suspensión
-
-Las pruebas podrán suspenderse cuando:
-
-- El entorno de pruebas no esté disponible.
-- Existan defectos críticos bloqueantes.
-- La base de datos presente fallas.
-
-### 5.8.2 Criterios de reanudación
-
-Las pruebas continuarán cuando:
-
-- El entorno esté operativo.
-- Los defectos bloqueantes hayan sido corregidos.
-- Los datos de prueba estén disponibles.
+### C. Transacción Comercial Completa (POS -> Inventario -> Cajas)
+*   **Caso INT-SALE-01 (Flujo de Venta Parcial)**:
+    1.  Agregar una montura y una luna personalizada al carrito de venta.
+    2.  Registrar un pago parcial (Adelanto) seleccionando un cliente.
+    3.  Validar que el stock del producto montura disminuya en el Inventario.
+    4.  Validar que el monto inicial + adelanto se refleje en el saldo de la caja actual abierta en el módulo `Cash`.
+    5.  Validar que el estado de la venta cambie a `PENDIENTE` con el saldo deudor correcto.
 
 ---
 
-# 6. Actividades y Estimados de Prueba
+## 7. Lineamientos de Ejecución
 
-## 6.1 Definición de la Estructura General de Pruebas
-
-| Actividad | Responsable |
-|------------|------------|
-| Diseño de casos de integración | QA |
-| Preparación de datos | QA / Desarrollo |
-| Ejecución de pruebas | QA |
-| Registro de defectos | QA |
-| Corrección de defectos | Desarrollo |
-| Re-ejecución | QA |
-| Informe final | QA |
+*   **Entorno de Integración**: Bajo ninguna circunstancia se realizarán pruebas de integración contra la base de datos de producción.
+*   **Registro de Errores**: Todo defecto de integración encontrado deberá ser reportado en **GitHub Issues** con etiquetas específicas (ej. `bug`, `integration`, `high-priority`) detallando:
+    *   Pasos para reproducir.
+    *   Payload enviado y recibido (JSON).
+    *   Severidad e impacto.
+*   **Evidencias de Aprobación**: Los analistas de QA deben adjuntar capturas de pantalla de la UI, logs del backend y capturas de solicitudes de red (Chrome DevTools) para validar la corrección funcional.
+*   **Aislamiento de Ramas**: No se integrará código de ramas secundarias directamente en `main`/`develop` para pruebas; primero se realizarán pull requests y builds previos de integración.
 
 ---
 
-# 7. Cronograma
+## 8. Criterios de Éxito
 
-| Actividad | Semana 1 | Semana 2 |
-|------------|----------|----------|
-| Diseño de pruebas | X | |
-| Preparación de entorno | X | |
-| Ejecución de pruebas | | X |
-| Informe final | | X |
-
----
+*   **Interoperabilidad DRF-React-Tauri**: Cero errores CORS o problemas de parseo de JSON en la comunicación web/escritorio.
+*   **Consistencia de Datos Cruzados**: Confirmación de que todas las ventas realizadas descuenten stock correctamente de la base de datos y sumen los cobros a la sesión de caja sin duplicidades.
+*   **Sin Errores Críticos (Severity Block/Critical)**: El proyecto no podrá liberarse a producción con incidencias abiertas que impidan la autenticación, la venta o la consulta de documentos.
+*   **Manejo Elegante de Excepciones**: Cero caídas catastróficas del sistema (HTTP 500) ante la caída o lentitud de la API externa de RENIEC/SUNAT.
