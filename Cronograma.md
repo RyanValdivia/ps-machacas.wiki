@@ -19,7 +19,7 @@ Desarrollar la documentación de pruebas del proyecto REGISTRA-ME, ejecutar prue
 | 08/06/26 | Ejecución QA - Clientes | TSK-20 | Diseño y ejecución de pruebas funcionales para la gestión de clientes. Validación de CRUD y reglas de negocio. |
 | 09/06/26 | Ejecución QA - Reportes y Usuarios | TSK-21 | Diseño y ejecución de pruebas funcionales para reportes, usuarios y permisos del sistema. |
 | 10/06/26 | Informe de Resultados | TSK-17 | Consolidación de resultados, evidencias, incidencias detectadas y elaboración del informe de ejecución de pruebas funcionales. |
-| 11/06/26 | Planificación de Integración | TSK-25, TSK-26 | Definición de estrategia, entorno, recursos, planificación y lineamientos para las futuras pruebas de integración. |
+| 11/06/26 | Planificación de Integración | TSK-25, TSK-26 | Definición de estrategia, entorno, recursos, planificación para futuro. |
 
 ---
 
