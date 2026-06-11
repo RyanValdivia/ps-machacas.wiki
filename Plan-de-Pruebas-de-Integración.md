@@ -6,8 +6,7 @@
 
 1. [Introducción](#1-introducción)
    - [1.1 Alcance](#11-alcance)
-   - [1.2 Referencias](#12-referencias)
-   - [1.3 Glosario](#13-glosario)
+   - [1.2 Glosario](#13-glosario)
 
 2. [Contexto de las Pruebas de Integración](#2-contexto-de-las-pruebas-de-integración)
    - [2.1 Proyecto / Interfaces bajo prueba](#21-proyecto--interfaces-bajo-prueba)
@@ -60,14 +59,7 @@ Las pruebas de integración cubrirán las interacciones entre los módulos princ
 
 No se consideran pruebas unitarias ni pruebas de rendimiento.
 
-## 1.2 Referencias
-
-- Documento de Requisitos Funcionales.
-- Diseño de Pruebas Funcionales.
-- Manual de Usuario.
-- Wiki del Proyecto.
-
-## 1.3 Glosario
+## 1.2 Glosario
 
 | Término | Definición |
 |----------|------------|
