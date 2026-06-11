@@ -1,5 +1,4 @@
 # Informe de Diseño de Casos de Prueba Funcionales
-
 ---
 
 ## Índice
@@ -273,125 +272,31 @@ De esta manera, se asegura que las funcionalidades más críticas y sensibles te
 
 ### 3.3. Convenciones de Nomenclatura
 
-
-Los casos de prueba siguen el formato:
-MODULO
-
-- **CPF** → Identificador de Caso de Prueba Funcional.  
-- **[ID_MOD]** → Código del módulo.  
-- **[ID_REQ]** → Código del requisito funcional (RF-XXX).  
-- **[NÚMERO_SECUENCIAL]** → Número incremental del caso de prueba para ese requisito.  
-
-**Ejemplo:**  
-`CPF-CL-RF001-01` → Primer caso de prueba del requisito RF-001 en el módulo de Gestión de Clientes.  
-`CPF-CA-RF005-02` → Segundo caso de prueba del requisito RF-005 en el módulo de Punto de Venta – Caja.  
-
----
-
 #### Identificadores de Módulo
 
 | ID Módulo | Nombre del Módulo |
 |:---------:|-------------------|
 | CL | Gestión de Clientes (Recetas, compras) |
 | CA | Gestión de Punto de Venta – Cajas |
-| VE | Gestión de Ventas y preferencias del cliente |
+| VE | Gestión de Ventas |
 | LO | Gestión de Logística, Inventario y Proveedores |
 | SU | Generación de Reportes y Estadísticas |
 | US | Control de Usuarios, Permisos y Seguridad |
 | DB | Dashboard |
 
----
+#### Identificadores 
+- FN : Funcionalidad
+- CP : Caso Prueba
+- RF : Requerimiento Funcional
 
-## 4. Casos de Prueba
+Los casos de prueba siguen el formato:
 
-### 4.1. Estructura de Casos de Prueba
+- **[ID_MOD]** → Código del módulo.
+- **[ID_FUN]** → Código del Funcionalidad 
+- **CP[NÚMERO_SECUENCIAL]** → Número incremental del caso de prueba para ese requisito.
 
-Cada caso de prueba contiene los siguientes campos:
-
-| Campo | Descripción |
-|-------|-------------|
-| **ID** | Identificador único del caso de prueba |
-| **Requisito** | ID del requisito funcional que valida |
-| **Nombre** | Breve título que indique el propósito de la prueba. |
-| **Técnica** | Técnica de caja negra utilizada para diseñar el caso. |
-| **Precondiciones** | Condiciones que deben cumplirse antes de ejecutar la prueba (estado del sistema, usuario autenticado, datos necesarios, etc.). |
-| **Datos de entrada** | Valores o acciones que se ingresan |
-| **Pasos** |Secuencia detallada de acciones que debe seguir el evaluador para llevar a cabo la prueba. |
-| **Resultado esperado** | Comportamiento correcto del sistema |
-| **Resultado obtenido** | Comportamiento real (se completa al ejecutar) |
-| **Estado** |  Pasa /  Falla / Bloqueado / Pendiente |
-| **Prioridad** | Nivel de importancia del caso (Alta, Media, Baja) según impacto y probabilidad. |
-| **Observaciones** | Notas adicionales o defectos encontrados |
+**Ejemplo:** 
+`CL-FN01.CP1` → Primer caso de prueba de funcionalidad en el módulo de Gestión de Clientes. 
 
 ---
 
-### 4.2. Desarrollo de los Casos de Prueba
-
-En esta sección se documentarán los casos de prueba específicos organizados por módulo, empleando la estructura definida. Cada conjunto de pruebas utilizará la técnica de caja negra más apropiada según la naturaleza del módulo y sus funcionalidades:
->*CATALOGO DE PRUEBAS: [Link](https://docs.google.com/spreadsheets/d/1HXnoMWt0sbGWXl5WDc8nUDHpvwH671bN-JVde19SBXQ/edit?usp=sharing)*
-
----
-
-#### 4.2.1. Funcionalidad 1 — *[Nombre]*
-
-> 📝 *Describe brevemente qué hace esta funcionalidad, cuál es su flujo principal y qué requisito(s) cubre. Eliminar esta nota al completar.*
-
-**Requisito(s) asociado(s):** RF-XXX  
-**Técnicas aplicadas:** PE / AVL / TD / TE
-
-##### Partición de Equivalencia
-
-> 📝 *Tabla de clases de equivalencia identificadas para esta funcionalidad. Eliminar esta nota al completar.*
-
-| Campo | Clase Válida | Clase Inválida |
-|-------|-------------|----------------|
-| | | |
-
-##### Análisis de Valores Límite *(si aplica)*
-
-| Campo | Valor mínimo | Mínimo + 1 | Máximo - 1 | Valor máximo | Fuera de rango |
-|-------|:------------:|:----------:|:----------:|:------------:|:--------------:|
-| | | | | | |
-
-##### Casos de Prueba
-
-| ID | Nombre del caso | Técnica | Precondiciones | Datos de entrada | Pasos | Resultado esperado | Resultado obtenido | Estado | Prioridad |
-|:--:|-----------------|:-------:|----------------|-----------------|-------|-------------------|-------------------|:------:|:---------:|
-| CP-RF001-01 | | PE | | | 1.<br>2.<br>3. | | | ⬜ | Alta |
-| CP-RF001-02 | | PE | | | 1.<br>2.<br>3. | | | ⬜ | Alta |
-| CP-RF001-03 | | AVL | | | 1.<br>2.<br>3. | | | ⬜ | Media |
-
----
-
-#### 4.2.2. Funcionalidad 2 — *[Nombre]*
-
-> *Duplicar este bloque para cada funcionalidad adicional. Eliminar esta nota al completar.*
-
-**Requisito(s) asociado(s):** RF-XXX  
-**Técnicas aplicadas:** PE / AVL / TD / TE
-
-##### Casos de Prueba
-
-| ID | Nombre del caso | Técnica | Precondiciones | Datos de entrada | Pasos | Resultado esperado | Resultado obtenido | Estado | Prioridad |
-|:--:|-----------------|:-------:|----------------|-----------------|-------|-------------------|-------------------|:------:|:---------:|
-| CP-RF002-01 | | | | | 1.<br>2.<br>3. | | | ⬜ | |
-
----
-
-## 5. Matriz de Trazabilidad
-
----
-
-## 6. Resumen de Resultados
-
-### 6.1. Estadísticas Generales
-
-### 6.2. Cobertura de Requisitos
-
----
-
-## 7. Conclusiones
-
----
-
-## 8. Anexos
