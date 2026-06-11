@@ -1,27 +1,16 @@
-### 📅 Cronograma General de Pruebas - Proyecto REGISTRA-ME
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Cronograma General de Pruebas - Proyecto REGISTRA-ME</h1><h2>Objetivo</h2><p>Garantizar la calidad funcional y técnica del sistema REGISTRA-ME mediante la planificación, ejecución y documentación de pruebas unitarias, funcionales y de integración documental.</p><hr><h2>Fases del Proyecto</h2>
+Fase | Objetivo
+-- | --
+Fase 1 | Planificación de pruebas
+Fase 2 | Preparación del entorno de pruebas
+Fase 3 | Ejecución de pruebas unitarias
+Fase 4 | Cobertura y estabilización
+Fase 5 | Pruebas funcionales (Caja Negra)
+Fase 6 | Validación Desktop (Tauri)
+Fase 7 | Cierre y documentación
 
-| Fecha | Fase de Pruebas | Tickets (Kanban) | Descripción de Actividades y Entregables |
-| :--- | :--- | :--- | :--- |
-| **28/05/26 - 29/05/26** | **1. Planificación y Entorno** | TSK-01, TSK-03 | Elaboración del Plan de Pruebas Unitarias (Fase Inicial) y configuración del entorno de pruebas (Python/Django, React, base de datos y Pytest). |
-| **30/05/26 - 02/06/26** | **2. Ejecución de Pruebas Unitarias (Caja Blanca)** | TSK-04, TSK-05, TSK-06, TSK-07, TSK-08 | Desarrollo de scripts de pruebas. Validación de código para módulos de Autenticación JWT, Usuarios, Categorías, Inventario, Lunas y Clientes. |
-| **03/06/26 - 05/06/26** | **3. Finalización PU y Cobertura** | TSK-09, TSK-10, TSK-11, TSK-12, TSK-13, TSK-02 | PU para Proveedores, Ventas, Caja y consultas RENIEC. Refactorización de código para cumplir la métrica de **Optimización de Cobertura ≥ 85%**. Entrega del Plan PU (Fase Final). |
-| **06/06/26 - 08/06/26** | **4. Ejecución QA Funcional (Caja Negra)** | TSK-14, TSK-15, TSK-16, TSK-17 | Pruebas de interfaz y usabilidad. Validación estricta de Roles, Inventario, Flujo de Ventas, Consulta RENIEC y generación de comprobantes. |
-| **09/06/26 - 10/06/26** | **5. QA Extendido y Multiplataforma** | TSK-18, TSK-19 | Pruebas funcionales del módulo de Caja. Validación del empaquetado y correcto funcionamiento de la aplicación en su versión **Desktop y Tauri** (Windows). |
-| **10/06/26 - 11/06/26** | **6. Integración y Cierre** | TSK-20, TSK-21 | Elaboración del Plan de Integración (Fase Inicial y Final) validando la comunicación entre el Backend (Django) y el Frontend/Desktop. Cierre formal del ciclo de pruebas. |
-
-## Fases sugeridas para el proyecto
-
-1. Setup técnico (entorno, DB, ejecución local)
-2. Estabilización backend (auth, módulos críticos, migraciones)
-3. Integración frontend + API
-4. Validación desktop Tauri
-5. Pruebas funcionales y regresión
-6. Cierre de incidencias y documentación
-
-## Entregables por fase
-
-- Guías de instalación/ejecución actualizadas
-- Evidencias de pruebas de endpoints críticos
-- Validación de flujos de venta y caja
-- Build desktop verificable
-- Wiki y README alineados
+<hr><h2>Entregables por Fase</h2><h3>Fase 1 - Planificación</h3><ul><li><p>Plan de Pruebas Unitarias (Secciones 1-4)</p></li><li><p>Plan de Pruebas de Integración (Secciones 1-4)</p></li><li><p>Registro de Riesgos</p></li><li><p>Estrategia General de Pruebas</p></li></ul><h3>Fase 2 - Preparación del Entorno</h3><ul><li><p>Entorno de pruebas configurado</p></li><li><p>Frameworks de testing operativos</p></li><li><p>Scripts automatizados de ejecución</p></li></ul><h3>Fase 3 - Pruebas Unitarias</h3><ul><li><p>Casos de prueba implementados</p></li><li><p>Evidencias de ejecución</p></li><li><p>Resultados por módulo</p></li></ul><h3>Fase 4 - Cobertura y Estabilización</h3><ul><li><p>Reportes de cobertura Backend</p></li><li><p>Reportes de cobertura Frontend</p></li><li><p>Corrección de defectos detectados</p></li></ul><h3>Fase 5 - Pruebas Funcionales</h3><ul><li><p>Casos de prueba de Caja Negra</p></li><li><p>Registro de defectos</p></li><li><p>Evidencias de ejecución manual</p></li><li><p>Matriz de trazabilidad actualizada</p></li></ul><h3>Fase 6 - Validación Desktop</h3><ul><li><p>Build Desktop validado</p></li><li><p>Evidencias de instalación</p></li><li><p>Validación de persistencia de sesión</p></li><li><p>Verificación de funcionamiento nativo</p></li></ul><h3>Fase 7 - Cierre</h3><ul><li><p>Plan de Integración completado</p></li><li><p>Informe consolidado de pruebas</p></li><li><p>Métricas finales de calidad</p></li><li><p>Evidencias organizadas en repositorio</p></li><li><p>Aprobación formal del Hito 2</p></li></ul><hr><h2>Criterios de Aceptación</h2><ul><li><p>Cobertura Backend &gt;= 85%</p></li><li><p>Cobertura Frontend &gt;= 85%</p></li><li><p>Casos de prueba funcionales ejecutados al 100%</p></li><li><p>Sin defectos críticos abiertos</p></li><li><p>Aplicación Desktop validada correctamente</p></li><li><p>Documentación aprobada por el equipo</p></li><li><p>Evidencias almacenadas en el repositorio del proyecto</p></li></ul></body></html><!--EndFragment-->
+</body>
+</html>
