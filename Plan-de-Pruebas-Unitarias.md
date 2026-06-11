@@ -264,38 +264,26 @@ Se adopta una estrategia integral de aseguramiento de la calidad estructurada en
 #### A. Tecnologías y Herramientas (Stack de Pruebas)
 *   **pytest (v9.0.3)**: Framework principal de testing utilizado para la ejecución, automatización y reporte de las pruebas unitarias debido a su simplicidad, soporte para fixtures y potente ecosistema de plugins.
 *   **pytest-django (v4.12.0)**: Plugin de integración que permite ejecutar las pruebas interactuando de forma aislada y segura con la base de datos de Django, autolimpiando el estado transaccional entre ejecuciones.
-*   **coverage.py (v7.1.0)**: Herramienta de análisis de cobertura de código para medir la cantidad de sentencias (`statements`) y ramas ejecutadas durante las pruebas, configurada en `pyproject.toml`.
+*   **coverage.py (v7.1.0)**: Herramienta de análisis de cobertura de código para medir la cantidad de sentencias (`statements`) ejecutadas durante las pruebas, configurada en `pyproject.toml`.
 *   **unittest.mock**: Módulo de la biblioteca estándar de Python empleado para el diseño de dobles de prueba (mocks y stubs), permitiendo simular servicios externos y hardware físico sin realizar llamadas reales.
 *   **Django REST Framework APIClient**: Cliente de pruebas HTTP provisto por DRF para ejecutar peticiones HTTP simuladas (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`) contra los ViewSets y verificar las respuestas del servidor.
 
 #### B. Estrategia de Pruebas (Enfoque y Alcance)
 *   **Enfoque a Posteriori**: Las pruebas unitarias fueron escritas sobre el código base ya existente (post-desarrollo) para asentar bases de regresión y asegurar que la lógica de negocio actual sea correcta.
-*   **Caja Blanca (White-Box)**: Utilizada para probar la lógica interna de modelos (métodos `__str__`, propiedades calculadas, triggers en métodos `save()`) y serializers (validadores específicos y transformaciones de datos).
-*   **Caja Negra (Black-Box)**: Aplicada a los ViewSets de la API REST mediante llamadas HTTP simuladas al cliente de pruebas, validando códigos de respuesta (`200 OK`, `201 Created`, `400 Bad Request`, `405 Method Not Allowed`), headers, y estructura JSON de retorno.
+*   **Pruebas Unitarias de Backend**: Utilizadas para verificar el comportamiento de modelos (métodos `__str__`, propiedades calculadas, triggers en métodos `save()`), serializers (validadores de campos y transformaciones de datos) y ViewSets (códigos de respuesta HTTP y formato JSON).
 *   **Pruebas Negativas y de Borde**: Verificación explícita de cómo reacciona el sistema ante cargas de datos vacías, inválidas, credenciales no autorizadas o transgresiones de las reglas de negocio (ej: registrar un pago que supera el saldo pendiente de una venta).
 
 ### 3.2. Técnicas de diseño
 
-- [x] Partición de equivalencia
-- [x] Análisis de valores límite
-- [x] Cobertura de ramas (branch coverage)
-- [ ] Cobertura de condiciones
-- [ ] Tablas de decisión
-- [x] Otra: Pruebas de estados (máquina de estados para ventas y aperturas de caja)
-
-**Ejemplos de aplicación:**
-- **Partición de equivalencia**: validaciones de RUC (11 dígitos numéricos), DNI (8 dígitos), teléfono (7-15 dígitos), email (formato).
-- **Valores límite**: `min_length` en nombre de caja (3 caracteres), `monto_inicial` en apertura de caja (> 0).
-- **Cobertura de ramas**: `_generar_ticket` en printer.py (logo sí/no, OpticalCenter sí/no, adelanto parcial/completo, producto con/sin descuento).
-- **Estados**: estados de venta (PENDIENTE, PARCIAL, PAGADO, ANULADO, ENTREGADO, LISTO), apertura de caja (ABIERTO, CERRADO, ANULADO).
+*   **Pruebas de Estado y Flujo**: Verificación del ciclo de vida de los datos del sistema en base a sus estados (ej: cambio de estado en ventas de `PENDIENTE` a `PAGADO` tras registrar abonos, y apertura/cierre de cajas).
+*   **Simulación de Entradas y Aserciones Directas**: Comparación directa de resultados esperados frente a los reales (ej. validaciones de formato de RUC, correos y teléfonos).
+*   **Aislamiento con Dobles de Prueba**: Reemplazo de dependencias reales que involucran red, disco o hardware externo mediante mocks para asegurar ejecuciones rápidas y predecibles.
 
 ### 3.3. Cobertura de código objetivo
 
 | Tipo de cobertura | Objetivo mínimo |
 | ----------------- | --------------- |
 | Cobertura de líneas | 70 % |
-| Cobertura de ramas | 60 % |
-| Cobertura de condiciones | 50 % |
 
 ### 3.4. Manejo de dependencias
 
