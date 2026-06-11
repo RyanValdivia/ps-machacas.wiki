@@ -294,3 +294,32 @@ Los casos de prueba siguen el formato:
 
 ---
 
+## 4. Casos de Prueba
+
+### 4.1. Estructura de Casos de Prueba
+
+Cada caso de prueba contiene los siguientes campos:
+
+| Campo | Descripción |
+|-------|-------------|
+| **ID** | Identificador único del caso de prueba |
+| **Requisito** | ID del requisito funcional que valida |
+| **Nombre** | Breve título que indique el propósito de la prueba. |
+| **Técnica** | Técnica de caja negra utilizada para diseñar el caso. |
+| **Precondiciones** | Condiciones que deben cumplirse antes de ejecutar la prueba (estado del sistema, usuario autenticado, datos necesarios, etc.). |
+| **Datos de entrada** | Valores o acciones que se ingresan |
+| **Pasos** |Secuencia detallada de acciones que debe seguir el evaluador para llevar a cabo la prueba. |
+| **Resultado esperado** | Comportamiento correcto del sistema |
+| **Resultado obtenido** | Comportamiento real (se completa al ejecutar) |
+| **Estado** |  Pasa /  Falla / Bloqueado / Pendiente |
+| **Prioridad** | Nivel de importancia del caso (Alta, Media, Baja) según impacto y probabilidad. |
+| **Observaciones** | Notas adicionales o defectos encontrados |
+
+---
+
+### 4.2. Desarrollo de los Casos de Prueba
+
+En esta sección se documentarán los casos de prueba específicos organizados por módulo, empleando la estructura definida. Cada conjunto de pruebas se realiza encima de una misma base de datos en el entorno QA. Se utilizarán la técnicas de caja negra más apropiadas según la naturaleza del módulo y sus funcionalidades:
+>*CATALOGO DE PRUEBAS: [Link](https://docs.google.com/spreadsheets/d/1HXnoMWt0sbGWXl5WDc8nUDHpvwH671bN-JVde19SBXQ/edit?usp=sharing)*
+
+---
