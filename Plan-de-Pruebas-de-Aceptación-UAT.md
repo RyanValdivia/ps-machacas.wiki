@@ -9,9 +9,9 @@
 | **Curso** | Pruebas de Software — EPIS-UNSA 2026-A |
 | **Sprint** | Sprint 4 / Hito 3 |
 | **Tipo de Prueba** | Pruebas de Aceptación — UAT (Prueba Beta Formal) |
-| **Responsable de coordinación** | P3 (@FabbPP) |
-| **Supervisor** | P1 (@FernandoGarambelM) |
-| **Fecha de creación** | 07 de Julio de 2026 |
+| **Responsable de coordinación** | P3 Fabiana Francinet Pacheco Palo (@FabbPP) |
+| **Supervisor** | P1 Fernando Garambel Marin (@FernandoGarambelM) |
+| **Fecha de creación** | 08 de Julio de 2026 |
 | **Versión** | 1.0 |
 
 ---
@@ -77,37 +77,37 @@ Las pruebas de aceptación del presente plan se fundamentan en **Roger Pressman 
 
 ### Paso 1: Coordinación previa (P3 — antes de la sesión)
 
-- [ ] Contactar al usuario externo y confirmar fecha y hora
-- [ ] Comunicar al usuario que la sesión dura aproximadamente **45–60 minutos**
-- [ ] Confirmar que el usuario tiene: dispositivo con navegador web y conexión a internet
-- [ ] Compartir previamente la URL del sistema (VPS) o coordinar pantalla compartida
+1. Contacto al usuario externo y confirmación de fecha y hora (08-07-26, 8pm)
+3. Comunicar al usuario que la sesión dura aproximadamente **45–60 minutos**
+4. Confirmar que el usuario tiene: dispositivo con navegador web y conexión a internet
+5. Coordinar previamente la herramienta de compartición pantalla compartida
 
 ### Paso 2: Preparación del entorno (P3 — 1 hora antes)
 
-- [ ] Verificar que el sistema está accesible desde la URL del usuario
-- [ ] Cargar los datos seed: usuarios de prueba, productos, caja disponible
-- [ ] Preparar esta Matriz UAT en formato digital (Google Sheets o similar)
-- [ ] Configurar grabación de pantalla (OBS Studio o grabación de Google Meet/Zoom)
-- [ ] Tener una copia impresa/digital de los 12 escenarios para guiar al usuario
+1. Verificar la correcta instalacion del sistema de manera local
+2. Cargar los datos seed: usuarios de prueba, productos, caja disponible
+3. Preparar esta Matriz UAT en formato digital (Google Sheets o similar)
+4. Configurar grabación de pantalla Zoom
+5. Tener una copia digital de los 12 escenarios para guiar al usuario
 
 ### Paso 3: Ejecución de la sesión
 
 1. Iniciar la grabación de pantalla
 2. Dar la bienvenida al usuario y explicar el propósito (validar que el sistema cumple sus necesidades)
 3. Aclarar que el usuario **no puede equivocarse** — si algo no funciona como espera, eso es información valiosa
-4. Ir escenario por escenario (UAT-01 a UAT-12) siguiendo el orden de la matriz
+4. Presentacción de pantalla con la matriz, ir escenario por escenario (UAT-01 a UAT-12) siguiendo el orden de la matriz
 5. Por cada escenario:
    - Leer el criterio en voz alta al usuario
+   - Dejarlo a un lado de la pantalla para que se ayude.
    - Dejar que el usuario ejecute los pasos sin ayuda del equipo (observar, no intervenir)
-   - Preguntar: *"¿Esto cumple con lo que esperabas para esta situación?"*
+   - Preguntar: *"¿Esto cumple con lo que esperaba para esta situación?"*
    - Anotar la respuesta y observaciones en la columna correspondiente
 6. Al finalizar, solicitar confirmación escrita (ver §8)
 
 ### Paso 4: Post-sesión
-
-- [ ] Guardar el video de la sesión
-- [ ] Completar la columna "Observaciones" con las notas tomadas
-- [ ] Redactar la sección IEEE §V.D con los resultados
+1. Guardar el video de la sesión
+2. Completar la columna "Observaciones" con las notas tomadas
+3. Redactar la sección IEEE §V.D con los resultados
 
 ---
 
@@ -136,11 +136,11 @@ Las pruebas de aceptación del presente plan se fundamentan en **Roger Pressman 
 
 | Módulo | Criterio mínimo de aceptación |
 |---|---|
-| Autenticación | UAT-01 y UAT-12 deben validarse ✅ obligatoriamente |
-| POS y Caja | Al menos UAT-02, UAT-03 y UAT-06 deben validarse ✅ |
-| Inventario | UAT-08 debe validarse ✅ |
-| Pagos y Anulaciones | UAT-05 o UAT-11 deben validarse ✅ (al menos uno) |
-| **Resultado global** | Mínimo 10 de 12 criterios ✅ para considerar el UAT aprobado |
+| Autenticación | UAT-01 y UAT-12 deben validarse  obligatoriamente |
+| POS y Caja | Al menos UAT-02, UAT-03 y UAT-06 deben validarse  |
+| Inventario | UAT-08 debe validarse  |
+| Pagos y Anulaciones | UAT-05 o UAT-11 deben validarse  (al menos uno) |
+| **Resultado global** | Mínimo 10 de 12 criterios  para considerar el UAT aprobado |
 
 ---
 
@@ -158,8 +158,7 @@ Las pruebas de aceptación del presente plan se fundamentan en **Roger Pressman 
 
 ### URL del sistema
 
-- **Opción A (VPS desplegado):** URL pública del servidor QA — confirmar con P2 (@RyanValdivia)
-- **Opción B (pantalla compartida):** Sistema corriendo localmente en máquina de P3 compartida por Google Meet/Zoom
+- Pantalla compartida: Sistema corriendo localmente en máquina de P3 compartida por Google Zoom
 
 ---
 
@@ -197,8 +196,3 @@ Las siguientes evidencias deben recopilarse durante la sesión:
 
 Esta confirmación puede recibirse por mensaje de WhatsApp, correo electrónico o firma en documento digital. **Adjuntarla como evidencia al informe.**
 
----
-
-*Documento preparado por: P1 (Fernando Garambel) — Líder / Coordinador*
-*Basado en: Pressman, R. S. (2010). Software Engineering: A Practitioner's Approach. McGraw-Hill.*
-*Trazabilidad: Plan Maestro de Pruebas 3.4 | ISO/IEC/IEEE 29119-3 | IEEE 829*
