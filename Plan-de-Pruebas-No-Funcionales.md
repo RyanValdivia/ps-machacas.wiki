@@ -11,7 +11,7 @@
 | **Tipo de Prueba** | Pruebas No Funcionales — Estrés/Carga (Locust) + Seguridad (pytest) |
 | **Herramientas** | Locust (Python) · pytest + DRF APIClient |
 | **Responsables** | P6 (@AjraHuacsoAnthony) — Estrés/Carga · P7 (@shanccom) — Seguridad |
-| **Fecha de creación** | 08 de Julio de 2026 |
+| **Fecha de creación** | 07 de Julio de 2026 |
 | **Versión** | 1.0 |
 
 ---
