@@ -22,3 +22,4 @@
 - [[Plan de Pruebas de Integración]]
 - [[Informe de Pruebas Funcionales]]
 - [[Plan de Pruebas de Sistema E2E]]
+- [[Plan de Pruebas No Funcionales]]
