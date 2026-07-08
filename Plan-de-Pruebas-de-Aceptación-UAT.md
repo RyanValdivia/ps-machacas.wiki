@@ -11,7 +11,7 @@
 | **Tipo de Prueba** | Pruebas de Aceptación — UAT (Prueba Beta Formal) |
 | **Responsable de coordinación** | P3 (@FabbPP) |
 | **Supervisor** | P1 (@FernandoGarambelM) |
-| **Fecha de creación** | 08 de Julio de 2026 |
+| **Fecha de creación** | 07 de Julio de 2026 |
 | **Versión** | 1.0 |
 
 ---
