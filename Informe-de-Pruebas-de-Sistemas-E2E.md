@@ -27,8 +27,23 @@ Se implementaron cuatro escenarios para validar las funcionalidades principales 
 - **E2E-INV-02: Búsqueda y Filtrado de Productos**: Verificación del funcionamiento del buscador y de los filtros avanzados del catálogo de inventario.
 - **E2E-INV-03: Validación de Stock Crítico en POS**: Aplicación de BVA sobre productos con stock unitario, comprobando la venta del último artículo y el bloqueo de cantidades superiores al stock disponible.
 - **E2E-INV-04: Gestión de Proveedores**: Validación de la creación de proveedores y del criterio de frontera para el RUC (11 dígitos válidos frente a entradas inválidas).
+
+### 1.3. Módulo de Autenticación (AUTH)
+
+Se implementaron cuatro escenarios para validar los principales mecanismos de autenticación, autorización y gestión de sesiones del sistema:
+
+- **E2E-AUTH-01: Login Exitoso:** Verificación del proceso de autenticación utilizando credenciales válidas, comprobando la redirección al Dashboard y la visualización del mensaje de bienvenida tras un inicio de sesión exitoso. *(auth-login.spec.ts)*
+
+- **E2E-AUTH-02: Login Fallido:** Validación del rechazo de credenciales inválidas, verificando que el sistema deniegue el acceso y muestre el mensaje de error correspondiente sin permitir la autenticación. *(auth-login.spec.ts)*
+
+- **E2E-AUTH-03: Bloqueo de Rutas por Nivel de Acceso:** Validación del control de acceso basado en roles (RBAC), comprobando que cada perfil de usuario únicamente pueda acceder a los módulos autorizados y que el sistema bloquee el acceso a rutas restringidas mostrando el mensaje de acceso denegado. *(auth-roles.spec.ts)*
+
+- **E2E-AUTH-04: Persistencia de Sesión:** Verificación de la conservación de la sesión autenticada tras recargar la aplicación, asegurando que el usuario permanezca en el Dashboard sin necesidad de volver a iniciar sesión mientras la sesión continúe siendo válida. *(auth-session.spec.ts)*
+
 ## 2. Refactorización para Mantenibilidad
 Se diseñó un helper de autenticación en `frontend/tests/helpers/auth.ts` (`loginAs()`) para promover la reutilización de código de inicio de sesión en futuros paquetes de pruebas (P5, P7), reduciendo el código repetitivo en la Suite.
+
+
 
 ## 3. Evidencias y Trazabilidad
 
