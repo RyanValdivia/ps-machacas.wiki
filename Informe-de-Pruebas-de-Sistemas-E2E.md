@@ -417,7 +417,7 @@ Verifica que la sesión del usuario permanezca activa después de recargar la p�
 **Evidencia:**  
 <img width="1042" height="345" alt="image" src="https://github.com/user-attachments/assets/0c2f760a-7804-47f8-bc8d-5ce6f12a5872" />
 
-[E2E-AUTH-Pers-9cd7f-cargar-la-página-acceptance-firefox.webm](https://github.com/user-attachments/assets/05161ecb-6416-40f4-9ff5-13a9f02a0b44)
+https://github.com/user-attachments/assets/05161ecb-6416-40f4-9ff5-13a9f02a0b44
 [E2E-AUTH-Pers.webm](https://github.com/user-attachments/assets/03155c24-6653-4d8e-bff2-c84f3d755500)
 [E2E-AUTH-Pers-9cd7f-cargar-la-página-acceptance-webkit.webm](https://github.com/user-attachments/assets/698deda1-f3ff-420d-8d52-6a4476495057)
 
