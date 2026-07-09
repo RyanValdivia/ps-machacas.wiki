@@ -4,11 +4,16 @@
 En el marco del plan de pruebas, se han implementado exitosamente las pruebas E2E correspondientes al módulo de Punto de Venta (POS) utilizando la herramienta Playwright. Las pruebas siguen el enfoque destructivo de Myers y aplican Análisis de Valores Límite.
 
 ## 1. Implementación de Escenarios
-Se implementaron 3 escenarios en `frontend/tests/pos-sale.spec.ts`:
+Se implementaron 7 escenarios cubriendo los flujos más críticos del Módulo POS:
 
-- **E2E-POS-01: Apertura de Caja Exitosa**: Se aplicó Análisis de Valores Límite validando el ingreso de monto de apertura (Ej: S/0 como frontera inválida y S/100 como frontera válida), controlando la validación del sistema y garantizando que las cajas se aperturan bajo condiciones viables.
-- **E2E-POS-02: Venta Simple de Montura (Stock Límite)**: Se implementó la selección de producto "PEGASUS" a través del buscador, con selección de método de pago (EFECTIVO). El caso asume y verifica la frontera de la reducción de stock exacto (-1 unidad).
-- **E2E-POS-03: Venta con Luna Personalizada**: Se integró la interacción con el modal de configuración de "NK Monofocal Blue Block", verificando la carga asíncrona y la modificación del precio dinámico en la boleta de venta.
+- **E2E-POS-01: Apertura de Caja Exitosa**: Se aplicó Análisis de Valores Límite validando el ingreso de monto de apertura (Ej: S/0 como frontera inválida y S/100 como frontera válida). (`pos-sale.spec.ts`)
+- **E2E-POS-02: Venta Simple de Montura (Stock Límite)**: Selección de producto con método de pago EFECTIVO, verificando reducción de stock (-1 unidad). (`pos-sale.spec.ts`)
+- **E2E-POS-03: Venta con Luna Personalizada**: Validación de carga asíncrona y modificación de precio dinámico desde el modal de lunas. (`pos-sale.spec.ts`)
+- **E2E-POS-04: Venta con Pago Parcial (Adelanto)**: Análisis de Valores Límite en pagos, verificando que el sistema acepte adelantos menores al total (Ej: S/100 de S/200) y cambie a estado PARCIAL. (`pos-payments.spec.ts`)
+- **E2E-POS-05: Registro de Pago de Saldo Pendiente**: Gestión de deudas y transición de estado (de PARCIAL a PAGADO) tras liquidar el saldo. (`pos-payments.spec.ts`)
+- **E2E-POS-06: Cierre de Caja con Balance**: Análisis de Valores Límite en la declaración final, exigiendo justificación si el monto en caja difiere del esperado. (`pos-cash.spec.ts`)
+- **E2E-POS-07: Anulación de Venta**: Validación del proceso destructivo de anulación, pidiendo motivo obligatorio y devolviendo el stock automáticamente. (`pos-cancel.spec.ts`)
+
 
 ## 2. Refactorización para Mantenibilidad
 Se diseñó un helper de autenticación en `frontend/tests/helpers/auth.ts` (`loginAs()`) para promover la reutilización de código de inicio de sesión en futuros paquetes de pruebas (P5, P7), reduciendo el código repetitivo en la Suite.
