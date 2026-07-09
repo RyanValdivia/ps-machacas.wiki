@@ -348,7 +348,8 @@ Verifica que un usuario con credenciales válidas pueda autenticarse correctamen
 
 
 **Evidencia:**  
-![image](https://hackmd.io/_uploads/S1-MRXp7Mg.png)
+<img width="1019" height="516" alt="image" src="https://github.com/user-attachments/assets/15264e30-b955-4ae4-8c57-44a5d05d037e" />
+
 
 
 **Resultado:** ✅ SATISFACTORIO
@@ -367,7 +368,8 @@ Verifica que el sistema rechace credenciales inválidas, impidiendo el acceso y 
 | 4    | Esperar la respuesta del sistema.                       | Se muestra el mensaje **"Usuario o contraseña incorrectos"** y el acceso es denegado. |
 
 **Evidencia:**  
-![image](https://hackmd.io/_uploads/HJ14AmamGe.png)
+<img width="1013" height="113" alt="image" src="https://github.com/user-attachments/assets/98835b07-7754-4704-8d84-f200058e254a" />
+
 
 
 **Resultado:** ✅ SATISFACTORIO
@@ -389,8 +391,9 @@ Verifica que el sistema aplique correctamente el control de acceso basado en rol
     Nota: Esta evidencia agrupa la validación realizada para los diferentes perfiles de usuario (Gerente, Vendedor, Logística y Optómetra), comprobando tanto accesos permitidos como restricciones de navegación.
     
 **Evidencia:**  
-![image](https://hackmd.io/_uploads/B1sIAXpXfl.png)
-![image](https://hackmd.io/_uploads/HJ9DCQp7Gg.png)
+<img width="1021" height="788" alt="image" src="https://github.com/user-attachments/assets/dfd818b4-704d-4e23-a314-06050fa1e618" />
+<img width="1022" height="749" alt="image" src="https://github.com/user-attachments/assets/cde455cd-162d-4ad0-8069-1ab6ab480af7" />
+
 
 
 **Resultado:** ✅ SATISFACTORIO
@@ -412,7 +415,8 @@ Verifica que la sesión del usuario permanezca activa después de recargar la p�
 
 
 **Evidencia:**  
-![image](https://hackmd.io/_uploads/HJYKCQ6Qzl.png)
+<img width="1042" height="345" alt="image" src="https://github.com/user-attachments/assets/0c2f760a-7804-47f8-bc8d-5ce6f12a5872" />
+
 
 
 **Resultado:** ✅ SATISFACTORIO
