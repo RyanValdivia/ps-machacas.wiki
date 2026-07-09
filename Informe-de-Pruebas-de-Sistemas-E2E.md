@@ -366,8 +366,7 @@ Verifica que un usuario con credenciales válidas pueda autenticarse correctamen
 <img width="1019" height="516" alt="image" src="https://github.com/user-attachments/assets/15264e30-b955-4ae4-8c57-44a5d05d037e" />
 
 
-[video.webm](https://github.com/user-attachments/assets/031bbd14-171a-4adc-a822-c0115f3a2d98)
-[video.webm](https://github.com/user-attachments/assets/8f1a969e-1959-4464-835e-4738d5f7687b)
+[video.webm](https://github.com/user-attachments/assets/a984fa90-1cce-45a0-b765-d99bf15a3ec7)
 
 
 **Resultado:** ✅ SATISFACTORIO
