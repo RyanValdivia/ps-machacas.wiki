@@ -12,7 +12,6 @@
 | **Herramienta** | Playwright (TypeScript) |
 | **Responsables** | P4 (@Choflis) — POS y Caja · P5 (@DeniseHuacani) — Inventario · P7 (@shanccom) — Autenticación |
 | **Fecha de creación** | 07 de Julio de 2026 |
-| **Versión** | 1.0 |
 
 ---
 
