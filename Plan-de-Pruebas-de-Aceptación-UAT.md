@@ -163,8 +163,8 @@ Spillner (2014, §2.4) establece que las pruebas de aceptación admiten variante
 
 | Dato | Descripción |
 |---|---|
-| Usuario gerente | `admin` / `admin123` (disponible en seed) |
-| Usuario vendedor | `vendedor1` / `Admin123!` (disponible en seed) |
+| Usuario gerente | gerente1 / Admin123! (disponible en seed) |
+| Usuario vendedor | vendedor1 / Admin123! (disponible en seed) |
 | Producto de prueba | "PEGASUS" — montura en stock (disponible en seed) |
 | Caja disponible | Verificar que exista al menos una caja en el sistema |
 | Cliente con DNI | Tener un DNI real disponible para probar UAT-10 |

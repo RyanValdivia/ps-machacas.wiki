@@ -338,20 +338,23 @@ Evaluar el rendimiento del servicio de autenticación JWT cuando recibe un pico 
 
 **Evidencia**
 
-**Figura X.** Ejecución de la prueba de estrés en Locust.
+**Figura.** Ejecución de la prueba de estrés en Locust.
 
-> *Aquí insertar la captura del dashboard de Locust.*
+<img alt="image" src="https://github.com/user-attachments/assets/28a2639c-1bb4-4660-b98c-b1b807e34961" />
+<img alt="image" src="https://github.com/user-attachments/assets/3ec903ad-a6c0-4603-abd0-7de2252d8232" />
+
 
 **Resultados**
 
-| Métrica | Valor |
-|---------|------:|
-| Solicitudes ejecutadas | 81 707 |
-| Solicitudes fallidas | 13 618 |
-| P95 | **8 800 ms** |
-| Error Rate | **17 %** |
-| Throughput (RPS) | **12.7 req/s** |
-| Estado | **❌ No aprobado** |
+Métrica | Valor
+-- | --
+Solicitudes ejecutadas | 2 528
+Solicitudes fallidas | 421
+P95 | 7 400 ms
+Error Rate | 16.7 %
+Throughput (RPS) | 13.3 req/s
+Estado | No aprobado
+
 
 **Conclusión**
 
@@ -520,7 +523,9 @@ Verificar que los endpoints protegidos rechacen solicitudes GET cuando no se pro
 
 **Evidencia**
 
-> *Figura X. Ejecución de la prueba mediante pytest.*
+> *Figura. Ejecución de la prueba mediante pytest.*
+
+<img alt="image" src="https://github.com/user-attachments/assets/760a5ef0-5252-408b-83a9-c008e4226f33" />
 
 **Resultados**
 
@@ -540,7 +545,10 @@ Verificar que las operaciones de creación, modificación y eliminación requier
 
 **Evidencia**
 
-> *Figura X. Ejecución de la prueba mediante pytest.*
+> *Figura. Ejecución de la prueba mediante pytest.*
+
+<img alt="image" src="https://github.com/user-attachments/assets/9c39a842-8a15-49b1-af8a-b28563678900" />
+
 
 **Resultados**
 
@@ -548,7 +556,7 @@ Se ejecutaron solicitudes **POST**, **PUT**, **PATCH** y **DELETE** sin token JW
 
 **Conclusión**
 
-El sistema protege correctamente las operaciones de escritura frente a usuarios no autenticados.
+El sistema protege correctamente las operaciones de escritura frente a usuarios no autenticados
 
 ---
 
@@ -560,7 +568,10 @@ Verificar que un usuario con rol **Vendedor** no pueda acceder al listado de usu
 
 **Evidencia**
 
-> *Figura X. Ejecución de la prueba mediante pytest.*
+> *Figura. Ejecución de la prueba mediante pytest.*
+
+<img alt="image" src="https://github.com/user-attachments/assets/55960dc2-fb96-44eb-8157-5cf61d66b565" />
+
 
 **Resultados**
 
@@ -580,7 +591,9 @@ Verificar que un usuario con rol **Vendedor** no pueda consultar el listado de c
 
 **Evidencia**
 
-> *Figura X. Ejecución de la prueba mediante pytest.*
+> *Figura. Ejecución de la prueba mediante pytest.*
+<img alt="image" src="https://github.com/user-attachments/assets/16306e22-d007-4a83-80c4-e7cc0203ae70" />
+
 
 **Resultados**
 
@@ -600,7 +613,9 @@ Comprobar que el sistema rechace tokens JWT cuya fecha de expiración ya ha sido
 
 **Evidencia**
 
-> *Figura X. Ejecución de la prueba mediante pytest.*
+> *Figura. Ejecución de la prueba mediante pytest.*
+
+<img alt="image" src="https://github.com/user-attachments/assets/1a03044b-a0b8-427f-8e02-3360e26c1ceb" />
 
 **Resultados**
 
@@ -620,7 +635,10 @@ Evaluar la resistencia del sistema frente a intentos de inyección SQL en el par
 
 **Evidencia**
 
-> *Figura X. Ejecución de la prueba mediante pytest.*
+> *Figura. Ejecución de la prueba mediante pytest.*
+
+<img alt="image" src="https://github.com/user-attachments/assets/5f3a7f3c-71af-4bad-b568-c4ff80d0acc3" />
+
 
 **Resultados**
 
@@ -640,7 +658,10 @@ Verificar que el módulo de ventas sea resistente frente a intentos de inyecció
 
 **Evidencia**
 
-> *Figura X. Ejecución de la prueba mediante pytest.*
+> *Figura. Ejecución de la prueba mediante pytest.*
+
+<img alt="image" src="https://github.com/user-attachments/assets/4888bbba-94e9-4037-9d7d-1d8be84fb444" />
+
 
 **Resultados**
 
@@ -859,8 +880,37 @@ locust -f tests/stress/locustfile_soak.py \
 - **Conclusión**
 
 ### 3.3.4. NF-COMPAT-01: Compatibilidad entre Navegadores
+**Objetivo**
 
-- **Objetivo**
-- **Evidencia**
-- **Resultados**
-- **Conclusión**
+Validar la correcta coexistencia y el funcionamiento del sistema en los principales motores de renderizado web (Chromium/Blink, Firefox/Gecko y Safari/WebKit), garantizando una experiencia de usuario consistente sin degradación visual ni funcional.
+
+**Evidencia**
+
+> *Figura. Ejecución de la prueba E2E en Playwright mostrando la falla de redirección.*
+
+![Evidencia Playwright](
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/996f73a9-c67a-488e-ac95-8ee52636213f" />
+)
+
+> *Evidencia multimedia: A continuación, el video de la ejecución (`.webm`) generado automáticamente por Playwright donde el sistema no redirige correctamente al usuario, provocando el timeout.*
+
+![Video de ejecución](
+[74e8e6321b2bae504c866555ac7ec31a3a37b5eb.webm](https://github.com/user-attachments/assets/c6fd97d8-19a6-4fb6-9f50-fd2975b6b99a)
+)
+
+
+**Resultados**
+
+A continuación, se presentan los resultados obtenidos tras ejecutar la suite completa de 7 escenarios E2E en los distintos motores configurados:
+
+| Navegador | Motor | Tests Pasados | Tests Fallidos | Observaciones |
+|-----------|-------|---------------|----------------|---------------|
+| **Chromium** (Chrome/Edge) | Blink | 6 | 1 | Fallo de aserción en `auth-roles.spec.ts` (restricción de acceso para nivel 2). |
+| **Firefox** | Gecko | 6 | 1 | Reproduce exactamente el mismo fallo que Chromium. |
+| **WebKit** (Safari) | WebKit| — | — | Limitación del entorno local: El SO carece de dependencias nativas (`libicu74`). Ejecución delegada al CI/CD. |
+
+**Conclusión**
+
+Se ejecutó la suite de pruebas en los entornos disponibles (Chromium y Firefox), logrando una alta tasa de aprobación. Ambos navegadores fallaron **únicamente en el mismo escenario** (bloqueo de rutas no autorizadas para usuarios de nivel 2). Debido a que el comportamiento es idéntico en ambos motores, se concluye que **no existen defectos de compatibilidad frontend**. El error detectado corresponde a un defecto funcional de la aplicación (o de la aserción de la prueba) y no a un problema de interpretación del navegador. 
+
+Por otro lado, la ejecución local en WebKit se vio interrumpida por la ausencia de librerías nativas requeridas por Playwright en el sistema operativo anfitrión. Su validación definitiva se apoya en el pipeline de Integración Continua (QA), el cual sí aprovisiona dichas dependencias (`ubuntu-latest`).

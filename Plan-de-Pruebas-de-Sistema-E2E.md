@@ -122,12 +122,13 @@ export async function loginAs(
 ```
 
 ### 3.3 Usuarios de Prueba Disponibles
-
 | Usuario | Contraseña | Rol | Nivel |
-|---|---|---|---|
-| `admin` | `admin123` | GERENTE | 0 |
-| `cajero1` | `Admin123!` | CAJERO | 2 |
-| `vendedor1` | `Admin123!` | VENDEDOR | 2 |
+| ------ | ------ | ------ | ------ |
+| gerente1 | Admin123! | GERENTE | 0 |
+| cajero1 | Admin123! | CAJERO | 2 |
+| vendedor1 | Admin123! | VENDEDOR | 2 |
+| logistica1 | Admin123! | LOGÍSTICA | 3 |
+| optometra1 | Admin123! | OPTÓMETRA | 4 |
 
 ### 3.4 Patrón de diseño AAA
 
