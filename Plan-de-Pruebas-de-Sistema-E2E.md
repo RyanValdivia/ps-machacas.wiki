@@ -25,6 +25,7 @@
    - 4.1 [Ruta Crítica 1: POS y Gestión de Caja](#41-ruta-crítica-1-pos-y-gestión-de-caja)
    - 4.2 [Ruta Crítica 2: Catálogo e Inventario](#42-ruta-crítica-2-catálogo-e-inventario)
    - 4.3 [Ruta Crítica 3: Autenticación y Control de Acceso](#43-ruta-crítica-3-autenticación-y-control-de-acceso)
+   - 4.4 [Ruta Crítica 4: Gestión de Clientes y Recetas Clínicas](#44-ruta-crítica-4-gestión-de-clientes-y-recetas-clínicas)
 5. [Entorno de Pruebas y Herramientas](#5-entorno-de-pruebas-y-herramientas)
 6. [Criterios de Salida](#6-criterios-de-salida)
 
@@ -36,11 +37,12 @@ El presente documento constituye el **Plan Formal de Pruebas de Sistema E2E** pa
 
 ### Alcance
 
-Las pruebas E2E cubren los tres flujos de negocio críticos del sistema:
+Las pruebas E2E cubren los cuatro flujos de negocio críticos del sistema:
 
 - **POS y Gestión de Caja:** Apertura de caja, registro de ventas (simples y con lunas personalizadas), pagos parciales, cierre de caja y anulación de ventas.
 - **Catálogo e Inventario:** Registro de productos, búsqueda y filtrado, validación de stock insuficiente y gestión de proveedores.
 - **Autenticación y Control de Acceso:** Login exitoso/fallido, bloqueo de rutas por nivel de acceso y persistencia de sesión JWT.
+- **Gestión de Clientes y Recetas Clínicas:** Registro de clientes con validación de unicidad de documento, y registro de recetas ópticas.
 
 ### Fuera de alcance
 
@@ -205,6 +207,17 @@ npx playwright show-report
 | **E2E-AUTH-03** | Bloqueo por nivel de acceso | `vendedor1` (nivel 2) logueado | 1. Navegar a `/settings` (nivel 0-1) 2. Navegar a `/reports` (nivel 0-1) 3. Navegar a `/inventory` (nivel 0,1,3) | Redirección o mensaje "Acceso denegado" en cada ruta no autorizada | Acceder con URL directa (bypass del router) | 🔴 |
 | **E2E-AUTH-04** | Persistencia de sesión | Usuario logueado | 1. Loguearse 2. Recargar página (F5) 3. Verificar que sigue logueado | Token en `localStorage` se mantiene. Usuario autenticado sin re-login | — | 🟡 |
 
+### 4.4 Ruta Crítica 4: Gestión de Clientes y Recetas Clínicas
+
+**Responsable:** P5 (@DeniseHuacani) | **Archivos:** `clients-crud.spec.ts`
+
+El módulo de Prescripciones (`/prescriptions`) representa una clase funcional diferenciada —el dominio clínico de la óptica— con lógica de negocio, modelos de datos y permisos de acceso (nivel 4 — Optómetra) distintos a los módulos comerciales cubiertos por las rutas 1 a 3. Su inclusión se justifica por PE: constituye una clase de equivalencia no representada por los 15 casos anteriores.
+
+| ID | Nombre | Precondición | Pasos | Resultado Esperado | BVA | Prioridad |
+|---|---|---|---|---|---|---|
+| **E2E-CLI-01** | Registro de cliente con DNI duplicado | Usuario logueado con acceso a Prescripciones | 1. Ir a `/prescriptions` 2. Clic "Nuevo Cliente" 3. Ingresar datos con DNI ya existente en BD 4. Guardar | Error de validación visible: "DNI ya registrado". Cliente NO creado | DNI nuevo (éxito) vs. DNI existente (rechazo por constraint de unicidad) | 🟡 |
+| **E2E-CLI-02** | Registro de receta óptica | Cliente existente en el sistema | 1. Ir a `/prescriptions` 2. Seleccionar cliente 3. Abrir panel de detalle 4. Registrar nueva receta con valores de esfera y cilindro 5. Guardar | Receta asociada al cliente. Visible en el historial clínico | — | 🟡 |
+
 ---
 
 ## 5. Entorno de Pruebas y Herramientas
@@ -238,8 +251,8 @@ Los datos base están en `database_seed.sql` y se cargan automáticamente en el 
 
 El plan de pruebas E2E del Sprint 4 se considera **completado** cuando:
 
-- [ ] Los 15 tests E2E implementados pasan en verde localmente
-- [ ] Los 15 tests pasan en verde en el pipeline CI (job `e2e` en GitHub Actions)
+- [ ] Los 17 tests E2E implementados pasan en verde localmente
+- [ ] Los 17 tests pasan en verde en el pipeline CI (job `e2e` en GitHub Actions)
 - [ ] Screenshots de evidencia guardados para cada test en `test-results/`
 - [ ] Reporte HTML de Playwright generado y disponible como artefacto CI
 - [ ] Valores límite (BVA) verificados para los casos marcados
