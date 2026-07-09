@@ -197,7 +197,7 @@ Django REST Framework usa **Django ORM** para todas las consultas, lo que propor
 
 ### 5.2 Pruebas de Seguridad
 
-**Responsable:** P7 (@shanccom)
+**Responsable:** @shanccom
 
 | ID | Tipo | Escenario | Método | Criterio de Éxito |
 |---|---|---|---|---|
