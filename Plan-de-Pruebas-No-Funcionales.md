@@ -10,7 +10,7 @@
 | **Sprint** | Sprint 4 / Hito 3 |
 | **Tipo de Prueba** | Pruebas No Funcionales — Estrés/Carga (Locust) + Seguridad (pytest) |
 | **Herramientas** | Locust (Python) · pytest + DRF APIClient |
-| **Responsables** | P6 (@AjraHuacsoAnthony) — Estrés/Carga (6 tests) · P7 (@shanccom) — Seguridad (10 tests) |
+| **Responsable** | P6 (@AjraHuacsoAnthony) — Estrés/Carga (6 tests) · P7 (@shanccom) — Seguridad (6 tests en este plan) |
 | **Fecha de creación** | 07 de Julio de 2026 |
 | **Versión** | 1.0 |
 
@@ -221,7 +221,7 @@ Estas pruebas verifican atributos de calidad complementarios a la funcionalidad 
 |---|---|---|---|
 | **NF-VOL-01** | Rendimiento — Comportamiento temporal ante volumen | Inyectar 100,000 registros de productos en PostgreSQL mediante script `seed_masivo.py`. Medir tiempo de respuesta de `GET /api/products/?search=...` con catálogo masivo | Respuesta < 3s · Sin degradación significativa respecto al catálogo estándar |
 | **NF-SOAK-01** | Fiabilidad — Madurez bajo uso prolongado | 5 usuarios concurrentes ejecutando flujo mixto (login + búsqueda + venta) durante 30 minutos continuos con Locust | Sin degradación de latencia P95 · Uso de memoria estable (sin crecimiento sostenido) medido con `docker stats` |
-| **NF-REC-01** | Fiabilidad — Recuperabilidad | Durante ejecución de carga con 10 usuarios, ejecutar `docker stop` en el contenedor PostgreSQL. Esperar 30 segundos, ejecutar `docker start`. Verificar integridad transaccional | Sin registros inconsistentes · Transacciones incompletas revertidas · Sistema operativo tras reinicio |
+| **NF-REC-01** | Fiabilidad — Recuperabilidad | Durante ejecución de carga con 10 usuarios, ejecutar `docker stop postgres && docker start postgres`. Verificar integridad transaccional | Sin registros inconsistentes · Transacciones incompletas revertidas · Sistema operativo tras reinicio |
 | **NF-COMPAT-01** | Compatibilidad — Coexistencia en navegadores | Ejecutar la suite E2E completa (17 tests) en Chromium, Firefox y WebKit mediante `npx playwright test` | 100% de tests aprobados en los tres navegadores |
 
 ---
