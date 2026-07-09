@@ -10,7 +10,7 @@
 | **Sprint** | Sprint 4 / Hito 3 |
 | **Tipo de Prueba** | Pruebas No Funcionales — Estrés/Carga (Locust) + Seguridad (pytest) |
 | **Herramientas** | Locust (Python) · pytest + DRF APIClient |
-| **Responsables** | P6 (@AjraHuacsoAnthony) — Estrés/Carga · P7 (@shanccom) — Seguridad |
+| **Responsables** | P6 (@AjraHuacsoAnthony) — Estrés/Carga (6 tests) · P7 (@shanccom) — Seguridad (10 tests) |
 | **Fecha de creación** | 07 de Julio de 2026 |
 | **Versión** | 1.0 |
 
@@ -215,7 +215,7 @@ Estas pruebas verifican atributos de calidad complementarios a la funcionalidad 
 - **NF-REC-01:** Myers (2011) establece que los sistemas con bases de datos relacionales deben demostrar capacidad de recuperación ante fallos de infraestructura.
 - **NF-COMPAT-01:** Myers y Spillner indican que una aplicación web debe verificarse en los principales motores de renderizado. El archivo `playwright.config.ts` del proyecto ya configura Chromium, Firefox y WebKit.
 
-**Responsable:** P6 (@AjraHuacsoAnthony) — NF-VOL-01, NF-SOAK-01 | P2 (@FernandoGarambelM) — NF-REC-01 | P7 (@shanccom) — NF-COMPAT-01
+**Responsable:** P6 (@AjraHuacsoAnthony) — NF-VOL-01, NF-SOAK-01 | P2 (@RyanValdivia) — NF-REC-01 | P7 (@shanccom) — NF-COMPAT-01
 
 | ID | Subcaracterística ISO 25010 | Escenario | Criterio de Éxito |
 |---|---|---|---|
@@ -283,7 +283,7 @@ python manage.py runserver 0.0.0.0:8000
 
 - [ ] 5 pruebas de estrés ejecutadas con reportes HTML generados y guardados
 - [ ] NF-STRESS-03 verifica stock final = 0 con query SQL documentado
-- [ ] 4 pruebas de seguridad ejecutadas, ninguna produce HTTP 500
+- [ ] 4 pruebas de seguridad ejecutadas (NF-SEC-01, NF-SEC-02, NF-SEC-03, NF-SEC-04), ninguna produce HTTP 500
 - [ ] 4 pruebas de calidad extendida ejecutadas (NF-VOL-01, NF-SOAK-01, NF-REC-01, NF-COMPAT-01)
 - [ ] Tabla de métricas §6 completada con valores reales
 - [ ] Gráficas de rendimiento de Locust exportadas para el IEEE
