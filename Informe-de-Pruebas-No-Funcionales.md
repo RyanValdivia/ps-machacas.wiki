@@ -8,17 +8,19 @@ Como parte del proceso de validación no funcional, se ejecutaron escenarios de 
 
 ## 1.1. Pruebas de Estrés y Carga
 
-Se implementaron cinco escenarios utilizando **Locust**, simulando múltiples usuarios concurrentes sobre los endpoints más críticos del sistema.
+Se implementaron seis escenarios utilizando **Locust**, simulando múltiples usuarios concurrentes sobre los endpoints más críticos del sistema. Cada escenario incluye estrategias de estrés real como pools rotativos de productos, variación de payloads, token refresh, y monitoreo por ventanas de tiempo para detectar degradación progresiva.
 
-- **NF-STRESS-01: Ventas Concurrentes.** Se simuló la creación simultánea de ventas por múltiples usuarios para evaluar el rendimiento del módulo de Punto de Venta bajo carga.
+- **NF-STRESS-01: Ventas Concurrentes.** Se simuló la creación simultánea de ventas por múltiples usuarios para evaluar el rendimiento del módulo de Punto de Venta bajo carga. Implementa un pool rotativo de productos, payloads variados con múltiples ítems por venta y formas de pago aleatorias.
 
-- **NF-STRESS-02: Búsquedas Concurrentes de Productos.** Se evaluó el tiempo de respuesta del servicio de búsqueda de inventario mediante consultas simultáneas sobre un catálogo de productos.
+- **NF-STRESS-02: Búsquedas Concurrentes de Productos.** Se evaluó el tiempo de respuesta del servicio de búsqueda de inventario mediante consultas simultáneas sobre un catálogo de productos con variedad de marcas, materiales y filtros combinados.
 
-- **NF-STRESS-03: Condición de Carrera sobre el Stock.** Se verificó la integridad del inventario cuando varios usuarios intentan adquirir simultáneamente un producto con una única unidad disponible.
+- **NF-STRESS-03: Condición de Carrera sobre el Stock.** Se verificó la integridad del inventario cuando varios usuarios intentan adquirir simultáneamente un producto con una única unidad disponible. Incluye validación mediante consulta SQL directa al finalizar.
 
 - **NF-STRESS-04: Pico de Logins Simultáneos.** Se ejecutó una oleada de solicitudes de autenticación concurrentes para evaluar la capacidad del servicio JWT durante un pico de carga.
 
-- **NF-STRESS-05: Carga Sostenida del Dashboard.** Se simuló el acceso continuo al módulo de estadísticas durante un periodo prolongado para analizar la estabilidad del sistema y detectar posibles degradaciones del rendimiento.
+- **NF-STRESS-05: Carga Sostenida del Dashboard.** Se simuló el acceso continuo al módulo de estadísticas durante un periodo prolongado para analizar la estabilidad del sistema. Los usuarios alternan consultas al dashboard con creación de ventas para generar datos reales durante la prueba.
+
+- **NF-SPIKE-01: Pico y Persistencia.** Se evaluó el comportamiento del sistema ante un aumento brusco y masivo de carga (rampa de 0 a 200 usuarios en 30 segundos), midiendo el punto de quiebre, la tasa de error durante el pico y la capacidad de recuperación del sistema.
 
 ## 1.2. Pruebas de Seguridad
 
@@ -56,24 +58,277 @@ En esta sección se presentan las evidencias obtenidas durante la ejecución de 
 
 ### 3.1.1. NF-STRESS-01: Ventas Concurrentes
 
-- **Objetivo**
-- **Evidencia**
-- **Resultados**
-- **Conclusión**
+**Objetivo**
+
+Evaluar el rendimiento del endpoint de creación de ventas (`POST /api/sales/ventas/`) bajo la concurrencia de 50 usuarios durante 2 minutos, verificando que el sistema mantenga una latencia P95 menor o igual a 3 segundos y una tasa de error inferior al 5%.
+
+**Implementación**
+
+La clase `VentasConcurrentesUser` en `locustfile_pos.py` simula 50 usuarios que crean ventas concurrentemente. A diferencia de una prueba básica que usa un solo producto, esta implementación incorpora las siguientes estrategias de estrés real:
+
+- **Pool rotativo de productos:** Al iniciar, cada usuario obtiene hasta 100 productos con stock disponible. Cuando el pool se reduce, se reabastece automáticamente.
+- **Payloads variados:** Cada venta incluye entre 1 y 3 productos con cantidades aleatorias (1 a 3 unidades cada uno), formas de pago distribuidas (EFECTIVO 60%, YAPE 25%, VISA 15%) y ocasionalmente referencias de pago.
+- **Auto-recuperación:** Si un producto agota su stock, se elimina del pool local. Si el token expira, se realiza un re-login automático.
+
+```python
+class VentasConcurrentesUser(HttpUser):
+    wait_time = between(0.5, 1.5)
+
+    def on_start(self):
+        # Login JWT
+        # Obtener pool de 100 productos con stock > 0
+
+    @task
+    def crear_venta(self):
+        num_items = random.choices([1, 2, 3], weights=[60, 30, 10], k=1)[0]
+        seleccionados = random.sample(self._product_pool, num_items)
+        cantidades = [random.randint(1, 3) for _ in range(num_items)]
+
+        payload = {
+            "detalles": [
+                {"prodCod": pid, "ventDetCantidad": cant}
+                for pid, cant in zip(seleccionados, cantidades)
+            ],
+            "ventFormaPago": random.choices(
+                ["EFECTIVO", "YAPE", "VISA"], weights=[60, 25, 15], k=1
+            )[0],
+            "ventObservaciones": "Venta stress NF-STRESS-01",
+        }
+
+        with self.client.post("/api/sales/ventas/", json=payload, ...) as resp:
+            if resp.status_code in (200, 201):
+                resp.success()
+            elif resp.status_code == 400:
+                # Eliminar producto agotado del pool
+                for pid in seleccionados:
+                    if pid in self._product_pool:
+                        self._product_pool.remove(pid)
+                resp.failure(f"Stock agotado: {resp.text[:100]}")
+```
+
+**Ejecución**
+
+```bash
+locust -f tests/stress/locustfile_pos.py --tags NF-STRESS-01 \
+       --users 50 --spawn-rate 10 --run-time 2m \
+       --html tests/stress/report_pos.html --headless \
+       --host http://localhost:8000
+```
+
+**Evidencia**
+
+**Figura X.** Ejecución de la prueba NF-STRESS-01 en Locust.
+
+> *Aquí insertar la captura del dashboard de Locust.*
+
+**Resultados**
+
+| Métrica | Valor |
+|---------|------:|
+| Solicitudes ejecutadas | Por determinar |
+| Solicitudes fallidas | Por determinar |
+| P95 | Por determinar |
+| Error Rate | Por determinar |
+| Throughput (RPS) | Por determinar |
+| Estado | Por determinar |
+
+**Conclusión**
+
+*Pendiente de redactar tras la ejecución de la prueba.*
 
 ### 3.1.2. NF-STRESS-02: Búsquedas Concurrentes
 
-- **Objetivo**
-- **Evidencia**
-- **Resultados**
-- **Conclusión**
+**Objetivo**
+
+Evaluar el tiempo de respuesta del endpoint de búsqueda de productos (`GET /api/products/`) cuando 100 usuarios realizan consultas simultáneas durante 3 minutos, variando aleatoriamente términos de búsqueda, filtros de material, paginación y ordenamiento.
+
+**Implementación**
+
+La clase `InventorySearchUser` en `locustfile_inventory.py` simula 100 usuarios que ejecutan búsquedas con diferentes patrones de consulta, diseñados para estresar los índices de la base de datos y el planificador de consultas:
+
+```python
+class InventorySearchUser(HttpUser):
+    wait_time = between(0.3, 1.0)
+
+    @task(5)
+    def buscar_productos_variado(self):
+        # Búsqueda combinando: search (texto), material, paginación
+        url = self._build_search_url()
+        with self.client.get(url, headers=self._auth_headers, ...) as resp:
+            ...
+
+    @task(3)
+    def buscar_por_marca_conocida(self):
+        # Búsqueda dirigida por marca específica
+        marca = random.choice(["PEGASUS", "VIPSUAL", "CARLOS ROSSI", ...])
+        self.client.get(f"/api/products/?search={marca}", ...)
+
+    @task(1)
+    def listar_todos_paginado(self):
+        # Listado general con paginación
+        page = random.randint(1, 10)
+        self.client.get(f"/api/products/?page={page}&page_size=20", ...)
+```
+
+La función `_build_search_url` genera consultas con diferentes combinaciones:
+
+- Solo búsqueda textual (`search=...`)
+- Solo filtro de material (`material=A|M|TR|C|N`)
+- Combinación de búsqueda + material
+- Paginación en diferentes páginas
+- Ordenamiento por precio, stock, marca o fecha de creación
+
+**Preparación**
+
+Antes de ejecutar la prueba, se debe generar un catálogo de al menos 1000 productos con variedad de marcas, materiales y nombres:
+
+```bash
+python tests/stress/seed_masivo.py --count 1000
+```
+
+El script `seed_masivo.py` utiliza Django ORM para crear productos con 34 marcas distintas, 22 colores, 20 descripciones y rangos de precio entre $15 y $350.
+
+**Ejecución**
+
+```bash
+locust -f tests/stress/locustfile_inventory.py \
+       --users 100 --spawn-rate 10 --run-time 3m \
+       --html tests/stress/report_inventory.html --headless \
+       --host http://localhost:8000
+```
+
+**Evidencia**
+
+**Figura X.** Ejecución de la prueba NF-STRESS-02 en Locust.
+
+> *Aquí insertar la captura del dashboard de Locust.*
+
+**Resultados**
+
+| Métrica | Valor |
+|---------|------:|
+| Solicitudes ejecutadas | Por determinar |
+| Solicitudes fallidas | Por determinar |
+| P95 | Por determinar |
+| Timeouts | Por determinar |
+| Throughput (RPS) | Por determinar |
+| Estado | Por determinar |
+
+**Conclusión**
+
+*Pendiente de redactar tras la ejecución de la prueba.*
 
 ### 3.1.3. NF-STRESS-03: Condición de Carrera del Stock
 
-- **Objetivo**
-- **Evidencia**
-- **Resultados**
-- **Conclusión**
+**Objetivo**
+
+Verificar la integridad del inventario cuando 10 usuarios intentan adquirir simultáneamente el mismo producto con una única unidad disponible (stock = 1). Se espera que exactamente 1 venta sea exitosa (HTTP 201) y las 9 restantes sean rechazadas por stock insuficiente (HTTP 400), quedando el stock final en 0.
+
+**Implementación**
+
+La clase `RaceConditionUser` en `locustfile_pos.py` ejecuta 10 usuarios concurrentes que intentan comprar exactamente el mismo producto. Cada usuario realiza un único intento de compra y se detiene inmediatamente después, maximizando la concurrencia con tiempos de espera mínimos (0.01 a 0.05 segundos).
+
+```python
+class RaceConditionUser(HttpUser):
+    wait_time = between(0.01, 0.05)
+
+    def on_start(self):
+        # Login JWT
+        self.venta_intentada = False
+
+    @task
+    def intentar_compra_race(self):
+        if self.venta_intentada:
+            raise StopUser()
+
+        self.venta_intentada = True
+        payload = {
+            "detalles": [
+                {
+                    "prodCod": RACE_CONDITION_PRODUCT_ID,
+                    "ventDetCantidad": 1,
+                }
+            ],
+            "ventObservaciones": "Prueba Race Condition NF-STRESS-03",
+        }
+
+        with self.client.post("/api/sales/ventas/", json=payload, ...) as resp:
+            with _race_results_lock:
+                if resp.status_code in (200, 201):
+                    _race_results["success"] += 1
+                    resp.success()
+                elif resp.status_code == 400:
+                    _race_results["rejected"] += 1
+                    resp.success()  # Rechazo esperado
+                else:
+                    _race_results["other_errors"] += 1
+                    resp.failure(f"Error inesperado: HTTP {resp.status_code}")
+```
+
+**Preparación**
+
+Se debe crear un producto especial con stock = 1 y exportar su identificador:
+
+```bash
+python tests/stress/seed_masivo.py --race-condition
+export RACE_PRODUCT_ID=<prodCod_obtenido>
+```
+
+**Verificación posterior**
+
+Al finalizar la prueba, se ejecuta una consulta SQL directa para verificar el stock final:
+
+```bash
+python tests/stress/seed_masivo.py --verificar-stock
+```
+
+Esta consulta ejecuta el siguiente SQL:
+
+```sql
+SELECT p."prodCod", p."prodDescr", p."prodStock",
+       COUNT(vd."ventDetCod") AS ventas_realizadas
+FROM product p
+LEFT JOIN venta_detalle vd ON vd."prodCod_id" = p."prodCod"
+    AND vd."ventDetAnulado" = false
+WHERE p."prodDescr" ILIKE '%RACE-CONDITION-SEED%'
+GROUP BY p."prodCod", p."prodDescr", p."prodStock"
+ORDER BY p."prodCod" DESC;
+```
+
+**Ejecución**
+
+```bash
+locust -f tests/stress/locustfile_pos.py --tags NF-STRESS-03 \
+       --users 10 --spawn-rate 10 --run-time 30s \
+       --html tests/stress/report_pos.html --headless \
+       --host http://localhost:8000
+
+python tests/stress/seed_masivo.py --verificar-stock
+```
+
+**Evidencia**
+
+**Figura X.** Ejecución de la prueba NF-STRESS-03 en Locust.
+
+> *Aquí insertar la captura del dashboard de Locust.*
+
+**Figura Y.** Resultado de la consulta SQL de verificación de stock.
+
+> *Aquí insertar la captura de la salida de seed_masivo.py --verificar-stock.*
+
+**Resultados**
+
+| Métrica | Valor esperado | Valor obtenido |
+|---------|:--------------:|:--------------:|
+| Ventas exitosas (HTTP 201) | 1 | Por determinar |
+| Ventas rechazadas (HTTP 400) | 9 | Por determinar |
+| Otros errores | 0 | Por determinar |
+| Stock final del producto | 0 | Por determinar |
+| Estado | - | Por determinar |
+
+**Conclusión**
+
+*Pendiente de redactar tras la ejecución de la prueba.*
 
 ### 3.1.4. NF-STRESS-04: Pico de 100 Logins Simultáneos
 
@@ -104,10 +359,154 @@ Durante la ejecución del escenario NF-STRESS-04 se procesaron **81 707** solici
 
 ### 3.1.5. NF-STRESS-05: Carga Sostenida del Dashboard
 
-- **Objetivo**
-- **Evidencia**
-- **Resultados**
-- **Conclusión**
+**Objetivo**
+
+Evaluar la estabilidad del endpoint de estadísticas del dashboard (`GET /api/sales/ventas/estadisticas_dashboard/`) bajo la concurrencia de 20 usuarios durante 5 minutos. A diferencia de una prueba convencional, los usuarios no solo consultan el dashboard sino que también crean ventas, generando datos reales que hacen significativas las consultas. Se verifica que la latencia P95 no supere los 5 segundos y que no existan fugas de memoria.
+
+**Implementación**
+
+La clase `DashboardConcurrenteUser` en `locustfile_pos.py` combina tareas de lectura del dashboard con escritura de datos:
+
+- **Consulta de dashboard (peso 3):** Varía el período entre día (60%), semana (25%), mes (10%) y personalizado (5%).
+- **Consulta de ventas del día (peso 1):** Endpoint complementario `/api/sales/ventas/del_dia/`.
+- **Creación de venta (peso 1):** Genera datos reales para que las consultas al dashboard tengan información significativa.
+
+```python
+class DashboardConcurrenteUser(HttpUser):
+    wait_time = between(1, 3)
+
+    @task(3)
+    def consultar_dashboard(self):
+        periodo = random.choices(
+            ["dia", "semana", "mes", "personalizado"],
+            weights=[60, 25, 10, 5], k=1,
+        )[0]
+        self.client.get(
+            f"/api/sales/ventas/estadisticas_dashboard/?periodo={periodo}",
+            ...
+        )
+
+    @task(1)
+    def consultar_ventas_del_dia(self):
+        self.client.get("/api/sales/ventas/del_dia/", ...)
+
+    @task(1)
+    def crear_venta_datos(self):
+        # Crea una venta para generar datos en el dashboard
+        pid = random.choice(self._product_pool)
+        payload = {
+            "detalles": [{"prodCod": pid, "ventDetCantidad": 1}],
+            "ventFormaPago": random.choice(["EFECTIVO", "YAPE", "VISA"]),
+        }
+        self.client.post("/api/sales/ventas/", json=payload, ...)
+```
+
+**Ejecución**
+
+```bash
+locust -f tests/stress/locustfile_pos.py --tags NF-STRESS-05 \
+       --users 25 --spawn-rate 5 --run-time 5m \
+       --html tests/stress/report_pos.html --headless \
+       --host http://localhost:8000
+```
+
+**Evidencia**
+
+**Figura X.** Ejecución de la prueba NF-STRESS-05 en Locust.
+
+> *Aquí insertar la captura del dashboard de Locust.*
+
+**Resultados**
+
+| Métrica | Valor |
+|---------|------:|
+| Solicitudes ejecutadas | Por determinar |
+| Solicitudes fallidas | Por determinar |
+| P95 (dashboard) | Por determinar |
+| P95 (ventas del día) | Por determinar |
+| P95 (creación de ventas) | Por determinar |
+| Error Rate | Por determinar |
+| Throughput (RPS) | Por determinar |
+| Estado | Por determinar |
+
+**Conclusión**
+
+*Pendiente de redactar tras la ejecución de la prueba.*
+
+### 3.1.6. NF-SPIKE-01: Pico y Persistencia
+
+**Objetivo**
+
+Evaluar el comportamiento del sistema ante un aumento brusco y masivo de carga en un intervalo corto de tiempo. La prueba simula una rampa de 0 a 200 usuarios en aproximadamente 30 segundos, mantiene la carga máxima durante 5 minutos y verifica que el sistema no se detenga, que los errores sean controlados (HTTP 429, 503, 400) y que las métricas se recuperen al reducir la carga.
+
+**Implementación**
+
+La clase `SpikeUser` en `locustfile_spike.py` ejecuta una mezcla de tareas representativas de la operación del sistema:
+
+- **Búsqueda de productos (peso 5):** Búsquedas por marca y términos genéricos.
+- **Creación de venta (peso 3):** Venta de un producto con forma de pago aleatoria.
+- **Consulta de dashboard (peso 2):** Estadísticas con período variable.
+
+La prueba clasifica automáticamente las métricas en dos fases: **ramping** (primeros 45 segundos, mientras los usuarios se están creando) y **peak** (el resto de la prueba, con carga máxima estable).
+
+```python
+class SpikeUser(HttpUser):
+    wait_time = between(0.5, 2.0)
+
+    @task(5)
+    def buscar_productos(self):
+        termino = random.choice(TERMINOS_SPIKE)
+        self.client.get(f"/api/products/?search={termino}", ...)
+
+    @task(3)
+    def crear_venta(self):
+        pid = random.choice(self._product_pool)
+        payload = {
+            "detalles": [{"prodCod": pid, "ventDetCantidad": 1}],
+            "ventFormaPago": random.choice(["EFECTIVO", "YAPE", "VISA"]),
+        }
+        self.client.post("/api/sales/ventas/", json=payload, ...)
+
+    @task(2)
+    def consultar_dashboard(self):
+        periodo = random.choice(["dia", "semana", "mes"])
+        self.client.get(
+            f"/api/sales/ventas/estadisticas_dashboard/?periodo={periodo}",
+            ...
+        )
+```
+
+Cada respuesta se registra en la fase correspondiente utilizando `_classify_phase()`, que compara el tiempo transcurrido desde el inicio de la prueba. Al finalizar, el reporte compara las métricas de ambas fases para evaluar la degradación y recuperación.
+
+**Ejecución**
+
+```bash
+locust -f tests/stress/locustfile_spike.py \
+       --users 200 --spawn-rate 7 --run-time 6m \
+       --html tests/stress/report_spike.html --headless \
+       --host http://localhost:8000
+```
+
+**Evidencia**
+
+**Figura X.** Ejecución de la prueba NF-SPIKE-01 en Locust.
+
+> *Aquí insertar la captura del dashboard de Locust.*
+
+**Resultados**
+
+| Métrica | Fase Rampa (0-45s) | Fase Pico (45s-6m) |
+|---------|:------------------:|:------------------:|
+| Solicitudes ejecutadas | Por determinar | Por determinar |
+| Solicitudes fallidas | Por determinar | Por determinar |
+| P95 | Por determinar | Por determinar |
+| Error Rate | Por determinar | Por determinar |
+| Throughput (RPS) | Por determinar | Por determinar |
+| Estado | Por determinar | Por determinar |
+
+**Conclusión**
+
+*Pendiente de redactar tras la ejecución de la prueba.*
 
 ---
 
@@ -257,17 +656,200 @@ El módulo de ventas procesa de forma segura las entradas del usuario, mantenien
 
 ### 3.3.1. NF-VOL-01: Alto Volumen de Datos
 
-- **Objetivo**
-- **Evidencia**
-- **Resultados**
-- **Conclusión**
+**Objetivo**
+
+Evaluar el rendimiento del endpoint de búsqueda de productos (`GET /api/products/`) cuando el catálogo contiene un volumen masivo de datos (100,000 registros), comparando los resultados contra una línea base con catálogo normal (~1,000 registros). Se verifica que el tiempo de respuesta sea inferior a 3 segundos y que no exista una degradación significativa respecto al catálogo de menor tamaño.
+
+**Implementación**
+
+La clase `VolumeTestUser` en `locustfile_volume.py` ejecuta 50 usuarios durante 3 minutos realizando búsquedas diseñadas para estresar diferentes componentes del motor de base de datos:
+
+- **Búsqueda por marca (peso 3):** Términos específicos como "PEGASUS", "VIPSUAL", "OAKLEY". Resultados acotados que usan índices parciales.
+- **Búsqueda pesada (peso 4):** Términos genéricos como `"a"`, `"e"`, `"SEED"`, `"NEGRO"` que matchean miles de filas. Estresa el índice GIN de búsqueda textual y la capacidad de la base de datos para manejar grandes sets de resultados.
+- **Filtros combinados (peso 2):** Combina search + material + género + rango de precio. Estresa el planificador de consultas con múltiples condiciones WHERE.
+- **Solo filtros exactos (peso 2):** Consultas sin búsqueda textual, solo con filtros de material, género y precio. Estresa índices de columna.
+- **Paginación profunda (peso 1):** Páginas avanzadas (page=50, 100, 200). Estresa el rendimiento de OFFSET en PostgreSQL.
+- **Ordenamiento (peso 1):** Ordenamiento por precio, stock, marca y fecha de creación. Estresa la capacidad de ordenar grandes conjuntos de resultados.
+
+Para la comparación, el mismo archivo puede ejecutarse con la etiqueta `baseline` sobre un catálogo de ~1,000 productos, generando un informe de línea base.
+
+```python
+class VolumeTestUser(HttpUser):
+    wait_time = between(1, 3)
+
+    @tag("volume", "NF-VOL-01")
+    @task(4)
+    def buscar_pesado(self):
+        termino = random.choice(["SEED", "a", "e", "NEGRO", "METAL", "ACETATO"])
+        self.client.get(f"/api/products/?search={termino}", ...)
+
+    @tag("volume", "NF-VOL-01")
+    @task(2)
+    def buscar_con_filtros_combinados(self):
+        params = [
+            f"search={termino}",
+            f"material={material}",
+            f"genero={genero}",
+            f"precio_min={precio_min}",
+            f"precio_max={precio_max}",
+        ]
+        url = "/api/products/?" + "&".join(params)
+        self.client.get(url, ...)
+
+    @tag("volume", "NF-VOL-01")
+    @task(1)
+    def paginacion_profunda(self):
+        page = random.choice([10, 20, 50, 100, 200])
+        page_size = random.choice([20, 50, 100])
+        self.client.get(f"/api/products/?page={page}&page_size={page_size}", ...)
+```
+
+**Preparación**
+
+```bash
+# Generar catálogo de 100,000 productos
+python tests/stress/seed_masivo.py --count 100000
+```
+
+**Ejecución**
+
+```bash
+# Prueba de volumen (catálogo de 100k)
+locust -f tests/stress/locustfile_volume.py \
+       --users 50 --spawn-rate 10 --run-time 3m \
+       --html tests/stress/report_volume.html --headless \
+       --host http://localhost:8000
+
+# Línea base (catálogo normal ~1000, ejecutar con BD sin los 100k)
+locust -f tests/stress/locustfile_volume.py \
+       --users 50 --spawn-rate 10 --run-time 3m \
+       --html tests/stress/report_volume_baseline.html --headless \
+       --host http://localhost:8000 --tag baseline
+```
+
+**Evidencia**
+
+**Figura X.** Ejecución de la prueba NF-VOL-01 en Locust (catálogo de 100k).
+
+> *Aquí insertar la captura del dashboard de Locust.*
+
+**Figura Y.** Ejecución de la prueba NF-VOL-01 línea base (catálogo ~1000).
+
+> *Aquí insertar la captura del dashboard de Locust.*
+
+**Resultados**
+
+| Métrica | Catálogo ~1000 (base) | Catálogo 100,000 (volumen) | Variación |
+|---------|:---------------------:|:--------------------------:|:---------:|
+| Solicitudes ejecutadas | Por determinar | Por determinar | - |
+| P95 global | Por determinar | Por determinar | - |
+| P95 búsqueda pesada | Por determinar | Por determinar | - |
+| P95 filtros combinados | Por determinar | Por determinar | - |
+| P95 paginación profunda | Por determinar | Por determinar | - |
+| Error Rate | Por determinar | Por determinar | - |
+| Estado | Por determinar | Por determinar | - |
+
+**Conclusión**
+
+*Pendiente de redactar tras la ejecución de la prueba.*
 
 ### 3.3.2. NF-SOAK-01: Estabilidad bajo Uso Prolongado
 
-- **Objetivo**
-- **Evidencia**
-- **Resultados**
-- **Conclusión**
+**Objetivo**
+
+Evaluar la estabilidad del sistema bajo una carga continua y sostenida durante 30 minutos con 5 usuarios concurrentes. Cada usuario ejecuta un ciclo realista de login, búsqueda de productos, creación de ventas y consulta al dashboard. Se monitorea la latencia P95 en ventanas de 5 minutos para detectar degradación progresiva, y se verifica que no exista crecimiento sostenido de memoria (mediante `docker stats`).
+
+**Implementación**
+
+La clase `SoakTestUser` en `locustfile_soak.py` incorpora las siguientes estrategias para garantizar una prueba de resistencia confiable:
+
+- **Token refresh:** En lugar de realizar un re-login completo cuando el token JWT expira, utiliza el endpoint `/api/user/token/refresh/` con el refresh token almacenado. Esto evita contaminar las métricas con operaciones de autenticación completas durante la prueba.
+- **Pool de productos con reciclaje:** Mantiene un pool local de productos con stock disponible. Cuando un producto se agota, se elimina del pool. Si el pool se reduce, se reabastece automáticamente mediante una consulta a la API.
+- **Ventanas de tiempo:** Cada 5 minutos se registran las métricas de latencia (cantidad de requests, P95, promedio, máximo, fallos) en una ventana independiente. Al finalizar la prueba, se compara el P95 de la primera ventana contra la última para detectar degradación progresiva.
+- **Variedad de carga:** Los usuarios alternan entre búsquedas ligeras (por marca), búsquedas pesadas (con filtros combinados), creación de ventas (a veces con múltiples ítems) y consultas al dashboard.
+
+```python
+class SoakTestUser(HttpUser):
+    wait_time = between(2, 5)
+
+    @task(2)
+    def buscar_productos(self):
+        """Busqueda ligera por termino."""
+        self.client.get(f"/api/products/?search={termino}", ...)
+
+    @task(1)
+    def buscar_pesado(self):
+        """Busqueda con filtros combinados (mas pesada)."""
+        self.client.get(
+            f"/api/products/?search={termino}&material={material}&genero={genero}",
+            ...
+        )
+
+    @task(2)
+    def crear_venta(self):
+        """Venta de 1-2 productos con forma de pago aleatoria."""
+        payload = {
+            "detalles": [{"prodCod": pid, "ventDetCantidad": 1}],
+            "ventFormaPago": random.choice(["EFECTIVO", "YAPE", "VISA"]),
+        }
+        self.client.post("/api/sales/ventas/", json=payload, ...)
+
+    @task(1)
+    def consultar_dashboard(self):
+        """Consulta al dashboard."""
+        self.client.get(
+            f"/api/sales/ventas/estadisticas_dashboard/?periodo={periodo}",
+            ...
+        )
+```
+
+El monitoreo de memoria se realiza externamente mediante `docker stats` en una terminal paralela, observando que el consumo de memoria del contenedor no presente un crecimiento sostenido durante los 30 minutos de prueba.
+
+**Ejecución**
+
+```bash
+# Terminal 1: Monitoreo de recursos
+docker stats --format "table {{.Name}}\t{{.MemUsage}}\t{{.CPUPerc}}"
+
+# Terminal 2: Prueba de resistencia
+locust -f tests/stress/locustfile_soak.py \
+       --users 5 --spawn-rate 1 --run-time 30m \
+       --html tests/stress/report_soak.html --headless \
+       --host http://localhost:8000
+```
+
+**Evidencia**
+
+**Figura X.** Ejecución de la prueba NF-SOAK-01 en Locust.
+
+> *Aquí insertar la captura del dashboard de Locust.*
+
+**Figura Y.** Monitoreo de memoria con docker stats durante la prueba.
+
+> *Aquí insertar la captura de docker stats mostrando el consumo de memoria.*
+
+**Resultados**
+
+| Ventana | Tiempo | Requests | P95 (ms) | Avg (ms) | Max (ms) | Fallos |
+|:-------:|:------:|:--------:|:--------:|:--------:|:--------:|:------:|
+| 1 (0-5 min) | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar |
+| 2 (5-10 min) | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar |
+| 3 (10-15 min) | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar |
+| 4 (15-20 min) | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar |
+| 5 (20-25 min) | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar |
+| 6 (25-30 min) | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar |
+
+| Métrica global | Valor |
+|----------------|------:|
+| Solicitudes totales | Por determinar |
+| P95 global | Por determinar |
+| Degradación (P95 ventana 1 vs 6) | Por determinar |
+| Crecimiento de memoria | Por determinar |
+| Estado | Por determinar |
+
+**Conclusión**
+
+*Pendiente de redactar tras la ejecución de la prueba.*
 
 ### 3.3.3. NF-REC-01: Recuperabilidad
 
