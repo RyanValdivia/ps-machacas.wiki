@@ -4,17 +4,29 @@
 En el marco del plan de pruebas, se han implementado exitosamente las pruebas E2E correspondientes al módulo de Punto de Venta (POS) utilizando la herramienta Playwright. Las pruebas siguen el enfoque destructivo de Myers y aplican Análisis de Valores Límite.
 
 ## 1. Implementación de Escenarios
-Se implementaron 7 escenarios cubriendo los flujos más críticos del Módulo POS:
 
-- **E2E-POS-01: Apertura de Caja Exitosa**: Se aplicó Análisis de Valores Límite validando el ingreso de monto de apertura (Ej: S/0 como frontera inválida y S/100 como frontera válida). (`pos-sale.spec.ts`)
-- **E2E-POS-02: Venta Simple de Montura (Stock Límite)**: Selección de producto con método de pago EFECTIVO, verificando reducción de stock (-1 unidad). (`pos-sale.spec.ts`)
-- **E2E-POS-03: Venta con Luna Personalizada**: Validación de carga asíncrona y modificación de precio dinámico desde el modal de lunas. (`pos-sale.spec.ts`)
-- **E2E-POS-04: Venta con Pago Parcial (Adelanto)**: Análisis de Valores Límite en pagos, verificando que el sistema acepte adelantos menores al total (Ej: S/100 de S/200) y cambie a estado PARCIAL. (`pos-payments.spec.ts`)
-- **E2E-POS-05: Registro de Pago de Saldo Pendiente**: Gestión de deudas y transición de estado (de PARCIAL a PAGADO) tras liquidar el saldo. (`pos-payments.spec.ts`)
-- **E2E-POS-06: Cierre de Caja con Balance**: Análisis de Valores Límite en la declaración final, exigiendo justificación si el monto en caja difiere del esperado. (`pos-cash.spec.ts`)
-- **E2E-POS-07: Anulación de Venta**: Validación del proceso destructivo de anulación, pidiendo motivo obligatorio y devolviendo el stock automáticamente. (`pos-cancel.spec.ts`)
+Como parte del plan de pruebas E2E, se implementaron escenarios para validar las funcionalidades críticas de los módulos de Punto de Venta (POS) e Inventario (INV) utilizando Playwright. Las pruebas siguen el enfoque destructivo de Myers y aplican el criterio de Análisis de Valores Límite (Boundary Value Analysis - BVA), verificando tanto el comportamiento esperado como las condiciones de frontera de las funcionalidades más importantes del sistema.
 
+### 1.1. Módulo Punto de Venta (POS)
 
+Se implementaron siete escenarios cubriendo los flujos más críticos del módulo POS:
+
+- **E2E-POS-01: Apertura de Caja Exitosa**: Se aplicó Análisis de Valores Límite validando el ingreso de monto de apertura (Ej.: S/0 como frontera inválida y S/100 como frontera válida). (`pos-sale.spec.ts`)
+- **E2E-POS-02: Venta Simple de Montura (Stock Límite)**: Selección de producto con método de pago EFECTIVO, verificando la reducción del stock (-1 unidad). (`pos-sale.spec.ts`)
+- **E2E-POS-03: Venta con Luna Personalizada**: Validación de carga asíncrona y modificación dinámica del precio desde el modal de lunas. (`pos-sale.spec.ts`)
+- **E2E-POS-04: Venta con Pago Parcial (Adelanto)**: Aplicación de BVA en pagos, verificando que el sistema acepte adelantos menores al total (Ej.: S/100 de S/200) y cambie el estado a PARCIAL. (`pos-payments.spec.ts`)
+- **E2E-POS-05: Registro de Pago de Saldo Pendiente**: Gestión de deudas y transición de estado de PARCIAL a PAGADO tras cancelar el saldo. (`pos-payments.spec.ts`)
+- **E2E-POS-06: Cierre de Caja con Balance**: Aplicación de BVA en el cierre de caja, exigiendo justificación cuando el monto declarado difiere del esperado. (`pos-cash.spec.ts`)
+- **E2E-POS-07: Anulación de Venta**: Validación del proceso de anulación, exigiendo un motivo obligatorio y verificando la devolución automática del stock. (`pos-cancel.spec.ts`)
+
+### 1.2. Módulo de Inventario (INV)
+
+Se implementaron cuatro escenarios para validar las funcionalidades principales del módulo de Inventario:
+
+- **E2E-INV-01: Registro de Montura Nueva y Stock Límite**: Validación del registro de productos considerando un stock regular y la frontera inferior (stock = 0).
+- **E2E-INV-02: Búsqueda y Filtrado de Productos**: Verificación del funcionamiento del buscador y de los filtros avanzados del catálogo de inventario.
+- **E2E-INV-03: Validación de Stock Crítico en POS**: Aplicación de BVA sobre productos con stock unitario, comprobando la venta del último artículo y el bloqueo de cantidades superiores al stock disponible.
+- **E2E-INV-04: Gestión de Proveedores**: Validación de la creación de proveedores y del criterio de frontera para el RUC (11 dígitos válidos frente a entradas inválidas).
 ## 2. Refactorización para Mantenibilidad
 Se diseñó un helper de autenticación en `frontend/tests/helpers/auth.ts` (`loginAs()`) para promover la reutilización de código de inicio de sesión en futuros paquetes de pruebas (P5, P7), reduciendo el código repetitivo en la Suite.
 
@@ -178,3 +190,144 @@ Verifica el correcto funcionamiento del botón de anulación de pedidos/ventas, 
 
 
 **Resultado:** ✅ SATISFACTORIO
+
+
+
+### E2E-INV-01: Registro de Montura Nueva y Stock Límite (BVA)
+
+Este escenario evalúa la inserción de nuevos productos en el catálogo de inventario, analizando tanto un registro regular como la frontera del stock mínimo (límite inferior). Se compone de 2 casos de prueba:
+
+#### Caso 1: Registro de Montura Nueva con Stock Regular
+* **Descripción:** Comprueba que el usuario de Logística pueda registrar correctamente un producto de tipo montura con un stock inicial regular (ej: 5 unidades) y que la descripción concatenada se muestre de forma adecuada en la tabla.
+* **Pasos de Ejecución:**
+  | Paso | Acción / Entrada | Resultado Esperado |
+  |------|------------------|--------------------|
+  | 1 | Iniciar sesión como Logística (`logistica1`) e ingresar a la vista `/inventory`. | Se visualiza la tabla principal del Inventario. |
+  | 2 | Presionar el botón "Nuevo Producto" para desplegar el modal. | El formulario se muestra en pantalla. |
+  | 3 | Seleccionar Categoría "Monturas", ingresar marca única (Ej: `RAYBAN-[Rand]`), Material "Acetato" y Stock Actual = 5. | Los campos admiten las entradas ingresadas. |
+  | 4 | Presionar "Crear Producto". | El modal se cierra y el producto aparece listado en la tabla con la descripción correspondiente. |
+* **Evidencia:**  
+
+[E2E-INV-01-01.webm](https://github.com/user-attachments/assets/04c1039c-adf1-4b9c-b43b-2a8c8e379fe2)
+
+* **Resultado:** ✅ SATISFACTORIO
+
+#### Caso 2: Registro de Montura con Stock Límite (Stock = 0)
+* **Descripción:** Comprueba la frontera de stock mínimo (cero), permitiendo que el sistema admita la inserción de una montura con stock = 0 en el catálogo.
+* **Pasos de Ejecución:**
+  | Paso | Acción / Entrada | Resultado Esperado |
+  |------|------------------|--------------------|
+  | 1 | Iniciar sesión como Logística (`logistica1`) e ingresar a la vista `/inventory`. | Se visualiza la tabla principal del Inventario. |
+  | 2 | Presionar "Nuevo Producto". | El modal de inserción se abre correctamente. |
+  | 3 | Seleccionar "Monturas", ingresar marca única (Ej: `BVA-TEST-[Rand]`), Material "Metal" y Stock Actual = 0. | El sistema admite el valor 0 de stock. |
+  | 4 | Presionar "Crear Producto". | El producto se registra de inmediato y aparece en la tabla general. |
+* **Evidencia:**  
+
+[E2E-INV-01-02.webm](https://github.com/user-attachments/assets/36865f39-2d0f-4871-8f27-2517464871aa)
+
+* **Resultado:** ✅ SATISFACTORIO
+
+---
+
+### E2E-INV-02: Búsqueda y Filtrado de Productos
+
+**Descripción:**  
+Verifica la funcionalidad del buscador del catálogo de inventario y el filtrado avanzado por tipo de material.
+
+**Pasos de Ejecución:**
+| Paso | Acción / Entrada | Resultado Esperado |
+|------|------------------|--------------------|
+| 1 | Autenticarse e ir a la sección `/inventory`. | Se visualiza la tabla principal del Inventario. |
+| 2 | Escribir la palabra `"PEGASUS"` en el filtro de búsqueda. | La tabla se reduce mostrando únicamente los productos que coinciden. |
+| 3 | Abrir "Filtros Avanzados" y seleccionar en el selector de material el valor `"Metal"`. | La tabla se actualiza mostrando las monturas metálicas. Las monturas de Acetato (como RAYBAN) quedan ocultas. |
+
+**Evidencia:**  
+
+[E2E-INV-02.webm](https://github.com/user-attachments/assets/f3c2a5b3-40dd-4597-bddb-b45c7e815324)
+
+
+**Resultado:** ✅ SATISFACTORIO
+
+---
+
+### E2E-INV-03: Validación de Stock Crítico en POS (BVA Myers)
+
+Este escenario evalúa la robustez del carrito de compras y la facturación frente a un producto con stock crítico unitario (Stock = 1). Se compone de 3 casos de prueba:
+
+#### Caso 1: Permitir agregar exactamente 1 unidad al carrito y procesar la venta
+* **Descripción:** Valida el flujo ideal para un artículo con stock igual a 1, permitiendo su agregación y la finalización exitosa de la venta.
+* **Pasos de Ejecución:**
+  | Paso | Acción / Entrada | Resultado Esperado |
+  |------|------------------|--------------------|
+  | 1 | Iniciar sesión como administrador e ir a `/sale-point` (abrir caja con S/ 100 si es necesario). | Redirección exitosa al panel de ventas. |
+  | 2 | Buscar el producto `"M1"` (código de PEGASUS con Stock = 1) y agregarlo al carrito. | El artículo ingresa con cantidad = 1. |
+  | 3 | Seleccionar un vendedor y hacer clic en "Procesar Venta". | Se despliega el modal de confirmación de ticket. |
+  | 4 | Presionar "Confirmar e Imprimir". | SweetAlert2 confirma la venta exitosa y el stock en BD decrementa a 0. |
+* **Evidencia:**  
+
+[E2E-INV-03-01.webm](https://github.com/user-attachments/assets/69f10595-b0b1-4175-9cff-493213447a7f)
+
+* **Resultado:** ✅ SATISFACTORIO
+
+#### Caso 2: Bloquear intento de agregar 2 unidades (Stock + 1)
+* **Descripción:** Comprueba que el sistema bloquee intentos de sobrepasar el stock del producto (1 unidad), impidiendo incrementar la cantidad en el carrito y lanzando una alerta Toast.
+* **Pasos de Ejecución:**
+  | Paso | Acción / Entrada | Resultado Esperado |
+  |------|------------------|--------------------|
+  | 1 | Navegar a `/sale-point` con caja abierta y agregar el producto `"M1"` (Stock = 1) al carrito. | El artículo se agrega con cantidad = 1. |
+  | 2 | Intentar agregar una segunda unidad buscando de nuevo el mismo producto y cliqueando en él. | SweetAlert2 lanza advertencia visual "Stock máximo alcanzado (1 unidades)". |
+  | 3 | Comprobar el carrito. | La cantidad del producto se mantiene fija en 1. |
+* **Evidencia:**  
+
+[E2E-INV-03-02.webm](https://github.com/user-attachments/assets/f686085a-d151-4beb-b340-aeedcb14db1d)
+
+* **Resultado:** ✅ SATISFACTORIO
+
+#### Caso 3: Impedir agregar 0 unidades (Validar bloqueo de decremento)
+* **Descripción:** Verifica que no se pueda disminuir la cantidad a cero o menos desde la interfaz del carrito lateral (el botón decrementador debe estar inhabilitado).
+* **Pasos de Ejecución:**
+  | Paso | Acción / Entrada | Resultado Esperado |
+  |------|------------------|--------------------|
+  | 1 | Añadir el producto `"M1"` (Stock = 1) al carrito. | El artículo ingresa con cantidad = 1. |
+  | 2 | Inspeccionar el botón decrementador (Minus) en la interfaz del producto en el carrito. | El botón se muestra inhabilitado/desactivado (`disabled`). |
+  | 3 | Intentar cliquear el botón. | No ocurre ninguna acción, impidiendo reducir la cantidad a 0. |
+* **Evidencia:**  
+
+[E2E-INV-03-03.webm](https://github.com/user-attachments/assets/d27062ea-2f1d-49bd-b93f-fd56c74b7101)
+
+* **Resultado:** ✅ SATISFACTORIO
+
+---
+
+### E2E-INV-04: Gestión de Proveedores (BVA)
+
+Este escenario valida la configuración de proveedores del sistema, evaluando la creación correcta y la validación de frontera en la longitud del RUC. Se compone de 2 casos de prueba:
+
+#### Caso 1: Creación de Nuevo Proveedor con RUC Válido
+* **Descripción:** Comprueba que un Gerente pueda registrar un proveedor de forma correcta ingresando un RUC válido de 11 dígitos.
+* **Pasos de Ejecución:**
+  | Paso | Acción / Entrada | Resultado Esperado |
+  |------|------------------|--------------------|
+  | 1 | Iniciar sesión como Gerente (`gerente1`) e ingresar a `/settings/supliers`. | Panel de "Gestión Central de Proveedores" cargado correctamente. |
+  | 2 | Presionar "Agregar Proveedor". | El formulario modal es visible en pantalla. |
+  | 3 | Llenar formulario con RUC dinámico de 11 dígitos y hacer clic en "Agregar". | SweetAlert2 notifica *"¡Proveedor Creado!"* y el proveedor aparece en la tabla. |
+* **Evidencia:**  
+
+[E2E-INV-04-01.webm](https://github.com/user-attachments/assets/984c249c-b097-4d18-86e7-a21f6c0d70db)
+
+* **Resultado:** ✅ SATISFACTORIO
+
+#### Caso 2: Error de Validación de RUC con Formato Inválido
+* **Descripción:** Comprueba la frontera inválida del RUC ingresando solo 3 dígitos (Ej: `123`) y verificando que el formulario detenga el guardado mostrando un error en pantalla.
+* **Pasos de Ejecución:**
+  | Paso | Acción / Entrada | Resultado Esperado |
+  |------|------------------|--------------------|
+  | 1 | Abrir modal "Agregar Proveedor" en `/settings/supliers`. | El formulario modal es visible. |
+  | 2 | Rellenar Razón Social e ingresar RUC de 3 dígitos (`123`). | El campo acepta la entrada temporalmente. |
+  | 3 | Presionar "Agregar". | El sistema bloquea el submit e indica en rojo *"El RUC debe tener 11 dígitos"*. |
+* **Evidencia:**  
+
+[E2E-INV-04-02.webm](https://github.com/user-attachments/assets/bb2d2089-c462-4115-9fbb-873848d41986)
+
+* **Resultado:** ✅ SATISFACTORIO
+
