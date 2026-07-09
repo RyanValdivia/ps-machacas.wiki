@@ -124,7 +124,7 @@ Verificar que los endpoints protegidos rechacen solicitudes GET cuando no se pro
 
 > *Figura. Ejecución de la prueba mediante pytest.*
 
-<img width="1672" height="211" alt="image" src="https://github.com/user-attachments/assets/760a5ef0-5252-408b-83a9-c008e4226f33" />
+<img alt="image" src="https://github.com/user-attachments/assets/760a5ef0-5252-408b-83a9-c008e4226f33" />
 
 **Resultados**
 
@@ -146,7 +146,7 @@ Verificar que las operaciones de creación, modificación y eliminación requier
 
 > *Figura. Ejecución de la prueba mediante pytest.*
 
-<img width="1668" height="140" alt="image" src="https://github.com/user-attachments/assets/9c39a842-8a15-49b1-af8a-b28563678900" />
+<img alt="image" src="https://github.com/user-attachments/assets/9c39a842-8a15-49b1-af8a-b28563678900" />
 
 
 **Resultados**
@@ -169,7 +169,7 @@ Verificar que un usuario con rol **Vendedor** no pueda acceder al listado de usu
 
 > *Figura. Ejecución de la prueba mediante pytest.*
 
-<img width="1665" height="45" alt="image" src="https://github.com/user-attachments/assets/55960dc2-fb96-44eb-8157-5cf61d66b565" />
+<img alt="image" src="https://github.com/user-attachments/assets/55960dc2-fb96-44eb-8157-5cf61d66b565" />
 
 
 **Resultados**
@@ -191,7 +191,7 @@ Verificar que un usuario con rol **Vendedor** no pueda consultar el listado de c
 **Evidencia**
 
 > *Figura. Ejecución de la prueba mediante pytest.*
-<img width="1672" height="50" alt="image" src="https://github.com/user-attachments/assets/16306e22-d007-4a83-80c4-e7cc0203ae70" />
+<img alt="image" src="https://github.com/user-attachments/assets/16306e22-d007-4a83-80c4-e7cc0203ae70" />
 
 
 **Resultados**
@@ -214,7 +214,7 @@ Comprobar que el sistema rechace tokens JWT cuya fecha de expiración ya ha sido
 
 > *Figura. Ejecución de la prueba mediante pytest.*
 
-<img width="1689" height="77" alt="image" src="https://github.com/user-attachments/assets/1a03044b-a0b8-427f-8e02-3360e26c1ceb" />
+<img alt="image" src="https://github.com/user-attachments/assets/1a03044b-a0b8-427f-8e02-3360e26c1ceb" />
 
 **Resultados**
 
@@ -236,7 +236,7 @@ Evaluar la resistencia del sistema frente a intentos de inyección SQL en el par
 
 > *Figura. Ejecución de la prueba mediante pytest.*
 
-<img width="1674" height="201" alt="image" src="https://github.com/user-attachments/assets/5f3a7f3c-71af-4bad-b568-c4ff80d0acc3" />
+<img alt="image" src="https://github.com/user-attachments/assets/5f3a7f3c-71af-4bad-b568-c4ff80d0acc3" />
 
 
 **Resultados**
@@ -259,7 +259,7 @@ Verificar que el módulo de ventas sea resistente frente a intentos de inyecció
 
 > *Figura. Ejecución de la prueba mediante pytest.*
 
-<img width="1688" height="165" alt="image" src="https://github.com/user-attachments/assets/4888bbba-94e9-4037-9d7d-1d8be84fb444" />
+<img alt="image" src="https://github.com/user-attachments/assets/4888bbba-94e9-4037-9d7d-1d8be84fb444" />
 
 
 **Resultados**
