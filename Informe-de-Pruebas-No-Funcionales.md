@@ -159,7 +159,7 @@ Se ejecutaron solicitudes **POST**, **PUT**, **PATCH** y **DELETE** sin token JW
 
 **Conclusión**
 
-El sistema protege correctamente las operaciones de escritura frente a usuarios no autenticados.
+El sistema protege correctamente las operaciones de escritura frente a usuarios no autenticados
 
 ---
 
