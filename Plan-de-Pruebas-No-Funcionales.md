@@ -25,6 +25,7 @@
 5. [Catálogo de Casos de Prueba No Funcionales](#5-catálogo-de-casos-de-prueba-no-funcionales)
    - 5.1 [Pruebas de Estrés y Carga](#51-pruebas-de-estrés-y-carga)
    - 5.2 [Pruebas de Seguridad](#52-pruebas-de-seguridad)
+   - 5.3 [Pruebas de Calidad Extendida — ISO/IEC 25010](#53-pruebas-de-calidad-extendida--isoiec-25010)
 6. [Métricas y Criterios de Aceptación](#6-métricas-y-criterios-de-aceptación)
 7. [Entorno de Pruebas y Herramientas](#7-entorno-de-pruebas-y-herramientas)
 8. [Criterios de Salida](#8-criterios-de-salida)
@@ -49,6 +50,12 @@ El presente documento establece el **Plan Formal de Pruebas No Funcionales** par
 - Control de acceso basado en roles (vendedor vs. gerente)
 - Comportamiento ante tokens JWT expirados o manipulados
 - Resistencia a inyecciones SQL en parámetros de búsqueda
+
+**Pruebas de Calidad Extendida — ISO/IEC 25010:**
+- Comportamiento temporal ante volumen masivo de datos (100,000 registros)
+- Estabilidad y madurez bajo uso prolongado (soak test de 30 minutos)
+- Recuperabilidad del sistema ante caída abrupta de la base de datos
+- Compatibilidad cross-browser (Chromium, Firefox, WebKit)
 
 ### Fuera de alcance
 
@@ -199,6 +206,24 @@ Django REST Framework usa **Django ORM** para todas las consultas, lo que propor
 | **NF-SEC-03** | Token expirado | Usar access token expirado o manipulado para acceder a endpoints protegidos | Request con token inválido; verificar que refresh token funciona correctamente | HTTP 401 con token expirado · Refresh token genera nuevo access token |
 | **NF-SEC-04** | Inyección SQL | Enviar payloads maliciosos en campo `search`: `'; DROP TABLE users; --` · `' OR '1'='1` · `1; SELECT * FROM users --` · `' UNION SELECT * FROM users --` | `GET /api/products/?search=<payload>` | Respuesta normal (HTTP 200 con lista vacía o filtrada) · **Sin HTTP 500** · Stock y tablas intactas |
 
+### 5.3 Pruebas de Calidad Extendida — ISO/IEC 25010
+
+Estas pruebas verifican atributos de calidad complementarios a la funcionalidad y el rendimiento bajo carga, conforme a las subcaracterísticas definidas en ISO/IEC 25010:2023. Su selección responde a las siguientes prescripciones teóricas:
+
+- **NF-VOL-01:** Spillner (2014, §5.3.2) prescribe observar el comportamiento del sistema en función del volumen de datos, dimensión ortogonal a la concurrencia medida en NF-STRESS-01 a 05.
+- **NF-SOAK-01:** Permite detectar fugas de memoria que únicamente se manifiestan bajo uso prolongado, fenómeno no capturable en pruebas de estrés de duración inferior a 5 minutos.
+- **NF-REC-01:** Myers (2011) establece que los sistemas con bases de datos relacionales deben demostrar capacidad de recuperación ante fallos de infraestructura.
+- **NF-COMPAT-01:** Myers y Spillner indican que una aplicación web debe verificarse en los principales motores de renderizado. El archivo `playwright.config.ts` del proyecto ya configura Chromium, Firefox y WebKit.
+
+**Responsable:** P6 (@AjraHuacsoAnthony) — NF-VOL-01, NF-SOAK-01 | P2 (@FernandoGarambelM) — NF-REC-01 | P7 (@shanccom) — NF-COMPAT-01
+
+| ID | Subcaracterística ISO 25010 | Escenario | Criterio de Éxito |
+|---|---|---|---|
+| **NF-VOL-01** | Rendimiento — Comportamiento temporal ante volumen | Inyectar 100,000 registros de productos en PostgreSQL mediante script `seed_masivo.py`. Medir tiempo de respuesta de `GET /api/products/?search=...` con catálogo masivo | Respuesta < 3s · Sin degradación significativa respecto al catálogo estándar |
+| **NF-SOAK-01** | Fiabilidad — Madurez bajo uso prolongado | 5 usuarios concurrentes ejecutando flujo mixto (login + búsqueda + venta) durante 30 minutos continuos con Locust | Sin degradación de latencia P95 · Uso de memoria estable (sin crecimiento sostenido) medido con `docker stats` |
+| **NF-REC-01** | Fiabilidad — Recuperabilidad | Durante ejecución de carga con 10 usuarios, ejecutar `docker stop` en el contenedor PostgreSQL. Esperar 30 segundos, ejecutar `docker start`. Verificar integridad transaccional | Sin registros inconsistentes · Transacciones incompletas revertidas · Sistema operativo tras reinicio |
+| **NF-COMPAT-01** | Compatibilidad — Coexistencia en navegadores | Ejecutar la suite E2E completa (17 tests) en Chromium, Firefox y WebKit mediante `npx playwright test` | 100% de tests aprobados en los tres navegadores |
+
 ---
 
 ## 6. Métricas y Criterios de Aceptación
@@ -212,6 +237,8 @@ Django REST Framework usa **Django ORM** para todas las consultas, lo que propor
 | NF-STRESS-03 | Race condition stock=1 | 10 | 30 seg | N/A | N/A | N/A | N/A | N/A | ✅/❌ |
 | NF-STRESS-04 | Login pico | 100 | 1 min | ___ ms | ___ ms | ___ ms | ___ % | ___ req/s | ✅/❌ |
 | NF-STRESS-05 | Dashboard sostenido | 20 | 5 min | ___ ms | ___ ms | ___ ms | ___ % | ___ req/s | ✅/❌ |
+| NF-VOL-01 | Volumen 100K registros | N/A | N/A | ___ ms | ___ ms | ___ ms | N/A | ___ req/s | ✅/❌ |
+| NF-SOAK-01 | Estabilidad 30 min | 5 | 30 min | ___ ms | ___ ms | ___ ms | ___ % | ___ req/s | ✅/❌ |
 
 ### Cómo obtener cada métrica
 
@@ -257,6 +284,7 @@ python manage.py runserver 0.0.0.0:8000
 - [ ] 5 pruebas de estrés ejecutadas con reportes HTML generados y guardados
 - [ ] NF-STRESS-03 verifica stock final = 0 con query SQL documentado
 - [ ] 4 pruebas de seguridad ejecutadas, ninguna produce HTTP 500
+- [ ] 4 pruebas de calidad extendida ejecutadas (NF-VOL-01, NF-SOAK-01, NF-REC-01, NF-COMPAT-01)
 - [ ] Tabla de métricas §6 completada con valores reales
 - [ ] Gráficas de rendimiento de Locust exportadas para el IEEE
 - [ ] Resultados documentados en el **Informe de Pruebas No Funcionales** (documento separado)
