@@ -298,8 +298,37 @@ El módulo de ventas procesa de forma segura las entradas del usuario, mantenien
 - **Conclusión**
 
 ### 3.3.4. NF-COMPAT-01: Compatibilidad entre Navegadores
+**Objetivo**
 
-- **Objetivo**
-- **Evidencia**
-- **Resultados**
-- **Conclusión**
+Validar la correcta coexistencia y el funcionamiento del sistema en los principales motores de renderizado web (Chromium/Blink, Firefox/Gecko y Safari/WebKit), garantizando una experiencia de usuario consistente sin degradación visual ni funcional.
+
+**Evidencia**
+
+> *Figura. Ejecución de la prueba E2E en Playwright mostrando la falla de redirección.*
+
+![Evidencia Playwright](
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/996f73a9-c67a-488e-ac95-8ee52636213f" />
+)
+
+> *Evidencia multimedia: A continuación, el video de la ejecución (`.webm`) generado automáticamente por Playwright donde el sistema no redirige correctamente al usuario, provocando el timeout.*
+
+![Video de ejecución](
+[74e8e6321b2bae504c866555ac7ec31a3a37b5eb.webm](https://github.com/user-attachments/assets/c6fd97d8-19a6-4fb6-9f50-fd2975b6b99a)
+)
+
+
+**Resultados**
+
+A continuación, se presentan los resultados obtenidos tras ejecutar la suite completa de 7 escenarios E2E en los distintos motores configurados:
+
+| Navegador | Motor | Tests Pasados | Tests Fallidos | Observaciones |
+|-----------|-------|---------------|----------------|---------------|
+| **Chromium** (Chrome/Edge) | Blink | 6 | 1 | Fallo de aserción en `auth-roles.spec.ts` (restricción de acceso para nivel 2). |
+| **Firefox** | Gecko | 6 | 1 | Reproduce exactamente el mismo fallo que Chromium. |
+| **WebKit** (Safari) | WebKit| — | — | Limitación del entorno local: El SO carece de dependencias nativas (`libicu74`). Ejecución delegada al CI/CD. |
+
+**Conclusión**
+
+Se ejecutó la suite de pruebas en los entornos disponibles (Chromium y Firefox), logrando una alta tasa de aprobación. Ambos navegadores fallaron **únicamente en el mismo escenario** (bloqueo de rutas no autorizadas para usuarios de nivel 2). Debido a que el comportamiento es idéntico en ambos motores, se concluye que **no existen defectos de compatibilidad frontend**. El error detectado corresponde a un defecto funcional de la aplicación (o de la aserción de la prueba) y no a un problema de interpretación del navegador. 
+
+Por otro lado, la ejecución local en WebKit se vio interrumpida por la ausencia de librerías nativas requeridas por Playwright en el sistema operativo anfitrión. Su validación definitiva se apoya en el pipeline de Integración Continua (QA), el cual sí aprovisiona dichas dependencias (`ubuntu-latest`).
