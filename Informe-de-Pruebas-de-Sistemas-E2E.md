@@ -365,12 +365,12 @@ Verifica que un usuario con credenciales válidas pueda autenticarse correctamen
 **Evidencia:**  
 <img width="1019" height="516" alt="image" src="https://github.com/user-attachments/assets/15264e30-b955-4ae4-8c57-44a5d05d037e" />
 
+[video.webm](https://github.com/user-attachments/assets/8fabf3b9-1433-4874-8331-1ec4f93ba0b7)
+[video.webm](https://github.com/user-attachments/assets/25645e57-d402-446e-9b95-53dfae8c1850)
+[video.webm](https://github.com/user-attachments/assets/5dc2d770-14f6-479d-9148-c4c54f158744)
+[video.webm](https://github.com/user-attachments/assets/38a6bc80-e5ac-44f0-b652-3f0470bb3246)
+[video.webm](https://github.com/user-attachments/assets/4647c549-7ef3-4c6c-ad87-6d7972380281)
 
-[E2E-AUTH-01.webm](https://github.com/user-attachments/assets/773a129c-4199-4ddf-9d83-d99e8655c0f8)
-[E2E-AUTH-01.webm](https://github.com/user-attachments/assets/6d3a3303-1bd9-4b58-a358-7009011017b3)
-[E2E-AUTH-01.webm](https://github.com/user-attachments/assets/41f8e642-6c6e-46ef-a47b-35efcec00e96)
-[E2E-AUTH-01.webm](https://github.com/user-attachments/assets/a6d89cdf-a4d3-4267-8ac7-2cd60d800ab7)
-[E2E-AUTH-01.webm](https://github.com/user-attachments/assets/7a854bdd-e7e6-4c2a-b218-45a25fa891ce)
 
 **Resultado:** ✅ SATISFACTORIO
 
@@ -391,7 +391,8 @@ Verifica que el sistema rechace credenciales inválidas, impidiendo el acceso y 
 
 **Evidencia:**  
 <img width="1013" height="113" alt="image" src="https://github.com/user-attachments/assets/98835b07-7754-4704-8d84-f200058e254a" />
-[E2E-AUTH-02.webm](https://github.com/user-attachments/assets/cb23aa11-525c-48a6-918a-91d4e12bfe13)
+
+[video.webm](https://github.com/user-attachments/assets/254b4ce6-5f95-4566-aba6-0108f832d81c)
 
 
 **Resultado:** ✅ SATISFACTORIO
