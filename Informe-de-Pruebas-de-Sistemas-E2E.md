@@ -417,7 +417,10 @@ Verifica que la sesión del usuario permanezca activa después de recargar la p�
 **Evidencia:**  
 <img width="1042" height="345" alt="image" src="https://github.com/user-attachments/assets/0c2f760a-7804-47f8-bc8d-5ce6f12a5872" />
 
-
+[video.webm](https://github.com/user-attachments/assets/d45bd271-5bf8-4b88-be12-28e62c853802)
+[video.webm](https://github.com/user-attachments/assets/1973a641-bd92-4a7f-8bdc-3c488374ba18)
+[video.webm](https://github.com/user-attachments/assets/ae9ef47d-b31d-4644-ab3c-9b967f49f0bc)
 
 **Resultado:** ✅ SATISFACTORIO
+
 
