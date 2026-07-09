@@ -2,11 +2,11 @@
 
 **Proyecto:** RegistraMe: Sistema de Gestión Integral para Ópticas  
 **Curso:** Pruebas de Software — EPIS-UNSA 2026-A  
-**Equipo:** La Machaca
-**Versión:** 2.0
+**Equipo:** La Machaca  
+**Versión:** 2.0  
 **Fecha:** 08 de Julio de 2026  
-**Autor:** Equipo de Calidad La Machaca
-**Coordinador:** P1: Fernando Garambel Marin
+**Autor:** Equipo de Calidad La Machaca  
+**Coordinador:** P1: Fernando Garambel Marin  
 
 ---
 
