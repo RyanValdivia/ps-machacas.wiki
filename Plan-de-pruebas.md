@@ -60,13 +60,13 @@ El alcance del presente plan abarca la totalidad del sistema RegistraMe en sus d
 ## 2. Referencias Normativas y Bibliográficas
 
 | Ref. | Documento | Aplicación en este plan |
-|---|---|---|
-| **[Myers11]** | Myers, G. J. (2011). *The Art of Software Testing*, 3rd ed. Wiley. | Filosofía de pruebas destructivas (§4), Partición de Equivalencia (Cap. 4, p. 51), Análisis de Valores Límite (Cap. 4, p. 59) |
-| **[Spillner14]** | Spillner, A. et al. (2014). *Software Testing Foundations*, 4th ed. dpunkt.verlag. | Principio de la Mochila para pruebas no funcionales (§5.3), Pruebas de volumen y estabilidad (§5.3.2), Variantes de aceptación operativa (§2.4) |
-| **[Pressman10]** | Pressman, R. S. (2010). *Software Engineering: A Practitioner's Approach*, 7th ed. McGraw-Hill. | Distinción entre prueba Alpha y Beta (Cap. 14), Validación con usuario final |
-| **[IEEE29119]** | ISO/IEC/IEEE 29119-3:2021. *Software Testing — Part 3: Test Documentation*. | Estructura del plan de pruebas, niveles de prueba |
-| **[IEEE29119-4]** | ISO/IEC/IEEE 29119-4:2021. *Software Testing — Part 4: Test Techniques*. | Técnicas de diseño de casos: PE (§B.1) y AVL (§B.2) |
-| **[ISO25010]** | ISO/IEC 25010:2023. *Systems and software quality models*. | Características de calidad: rendimiento, seguridad, compatibilidad, usabilidad, recuperabilidad |
+| ------ | ------ | ------ |
+| **[Myers12]** | Myers, G. J., Sandler, C., & Badgett, T. (2012). *The Art of Software Testing*, 3rd ed. John Wiley & Sons. | Filosofía de pruebas destructivas (§4), Partición de Equivalencia (Cap. 4), Análisis de Valores Límite (Cap. 4) |
+| **[Spillner21]** | Spillner, A., & Linz, T. (2021). *Software Testing Foundations*, 5th ed. Rocky Nook. | Principio de la Mochila para pruebas no funcionales (§5.3), Pruebas de volumen y estabilidad, Variantes de aceptación operativa |
+| **[Pressman19]** | Pressman, R., & Maxim, B. (2019). *Software Engineering: A Practitioner's Approach*, 9th ed. McGraw-Hill. | Distinción entre prueba Alpha y Beta, Validación y Aceptación con usuario final |
+| **[IEEE29119-3]**| ISO/IEC/IEEE 29119-3:2021. *Software Testing — Part 3: Test Documentation*. | Estructura del plan de pruebas maestro, informes y niveles de prueba |
+| **[IEEE29119-4]**| ISO/IEC/IEEE 29119-4:2021. *Software Testing — Part 4: Test Techniques*. | Técnicas de diseño de casos para Playwright: PE y AVL |
+| **[ISO25010]** | ISO/IEC 25010:2023. *Systems and software quality models*. | Características de calidad para pruebas Locust: rendimiento, seguridad, compatibilidad y recuperabilidad |
 
 ---
 
