@@ -39,11 +39,12 @@ A diferencia de las pruebas de sistema (que verifican si el software funciona se
 
 ### Alcance
 
-La sesión UAT cubre los 12 escenarios de negocio más críticos del sistema RegistraMe, agrupados en los módulos:
+La sesión UAT cubre los 15 escenarios de negocio más críticos del sistema RegistraMe, agrupados en los módulos:
 - **Autenticación:** Login y control de acceso
 - **POS y Caja:** Apertura, ventas, pagos, cierre y anulación
 - **Inventario:** Gestión de productos y stock
 - **Reportes y Configuración:** Dashboard, usuarios, restricciones de acceso
+- **Aceptación Extendida (Spillner §2.4):** Gestión operativa de accesos, validación de ciclo de negocio, usabilidad
 
 ---
 
@@ -78,8 +79,8 @@ Las pruebas de aceptación del presente plan se fundamentan en **Roger Pressman 
 ### Paso 1: Coordinación previa (P3 — antes de la sesión)
 
 1. Contacto al usuario externo y confirmación de fecha y hora (08-07-26, 8pm)
-3. Comunicar al usuario que la sesión dura aproximadamente **45–60 minutos**
-4. Confirmar que el usuario tiene: dispositivo con navegador web y conexión a internet
+4. Comunicar al usuario que la sesión dura aproximadamente **60–75 minutos**
+5. Confirmar que el usuario tiene: dispositivo con navegador web y conexión a internet
 5. Coordinar previamente la herramienta de compartición pantalla compartida
 
 ### Paso 2: Preparación del entorno (P3 — 1 hora antes)
@@ -95,13 +96,14 @@ Las pruebas de aceptación del presente plan se fundamentan en **Roger Pressman 
 1. Iniciar la grabación de pantalla
 2. Dar la bienvenida al usuario y explicar el propósito (validar que el sistema cumple sus necesidades)
 3. Aclarar que el usuario **no puede equivocarse** — si algo no funciona como espera, eso es información valiosa
-4. Presentacción de pantalla con la matriz, ir escenario por escenario (UAT-01 a UAT-12) siguiendo el orden de la matriz
+4. Presentación de pantalla con la matriz, ir escenario por escenario (UAT-01 a UAT-15) siguiendo el orden de la matriz
 5. Por cada escenario:
    - Leer el criterio en voz alta al usuario
    - Dejarlo a un lado de la pantalla para que se ayude.
    - Dejar que el usuario ejecute los pasos sin ayuda del equipo (observar, no intervenir)
    - Preguntar: *"¿Esto cumple con lo que esperaba para esta situación?"*
    - Anotar la respuesta y observaciones en la columna correspondiente
+5. Para los escenarios UAT-13, UAT-14 y UAT-15 (aceptación extendida), seguir las instrucciones específicas de cada criterio (ver §4)
 6. Al finalizar, solicitar confirmación escrita (ver §8)
 
 ### Paso 4: Post-sesión
@@ -130,17 +132,28 @@ Las pruebas de aceptación del presente plan se fundamentan en **Roger Pressman 
 | **UAT-11** | Vendedor | Como **vendedor**, quiero anular una venta registrada por error | La anulación devuelve el stock del producto y marca la venta como ANULADA con un motivo registrado | 1. Ir a la lista de ventas 2. Seleccionar una venta 3. Clic en "Anular" 4. Ingresar motivo 5. Confirmar | ⬜ | |
 | **UAT-12** | Gerente | Como **gerente**, quiero que el sistema impida el acceso no autorizado | Un usuario con rol Vendedor no puede acceder a la sección de Reportes ni Configuración | 1. Iniciar sesión como vendedor 2. Intentar navegar a Reportes 3. Intentar navegar a Configuración | ⬜ | |
 
+**Criterios de Aceptación Extendidos — Variantes de Spillner (§2.4)**
+
+Spillner (2014, §2.4) establece que las pruebas de aceptación admiten variantes complementarias a la validación funcional del usuario final: aceptación operativa, validación de ciclos de negocio y evaluación de requisitos asumidos de usabilidad.
+
+| ID | Rol del Usuario | Variante de Aceptación (Spillner) | Criterio de Aceptación | Pasos a ejecutar / Método | Validado | Observaciones del Usuario |
+|---|---|---|---|---|---|---|
+| **UAT-13** | Gerente | **Aceptación Operativa** | El administrador puede desactivar un usuario y verificar que este ya no puede autenticarse. Valida el ciclo completo: creación → desactivación → verificación de bloqueo | 1. Ir a Configuración → Usuarios 2. Seleccionar usuario creado en UAT-09 3. Desactivar/suspender usuario 4. Intentar login con ese usuario | ⬜ | |
+| **UAT-14** | Gerente | **Validación de Ciclo de Negocio** | Tras la ejecución de UAT-02 a UAT-06, el Dashboard refleja correctamente las ventas registradas durante la sesión. Validación cruzada de consistencia del sistema | 1. Ir a Dashboard 2. Verificar que las ventas registradas en la sesión aparecen en las gráficas 3. Comparar totales | ⬜ | |
+| **UAT-15** | Todos | **Usabilidad — Requisitos Asumidos** | El usuario evalúa la facilidad de uso del sistema tras la sesión completa | Al finalizar la sesión, responder: (1) Facilidad de aprendizaje (1–5), (2) Esfuerzo operativo (1–5), (3) Comodidad visual: tipografía, colores, contraste (1–5). Comentarios libres | ⬜ | |
+
 ---
 
 ## 5. Criterios de Aceptación por Módulo
 
 | Módulo | Criterio mínimo de aceptación |
 |---|---|
-| Autenticación | UAT-01 y UAT-12 deben validarse  obligatoriamente |
-| POS y Caja | Al menos UAT-02, UAT-03 y UAT-06 deben validarse  |
-| Inventario | UAT-08 debe validarse  |
-| Pagos y Anulaciones | UAT-05 o UAT-11 deben validarse  (al menos uno) |
-| **Resultado global** | Mínimo 10 de 12 criterios  para considerar el UAT aprobado |
+| Autenticación | UAT-01 y UAT-12 deben validarse obligatoriamente |
+| POS y Caja | Al menos UAT-02, UAT-03 y UAT-06 deben validarse |
+| Inventario | UAT-08 debe validarse |
+| Pagos y Anulaciones | UAT-05 o UAT-11 deben validarse (al menos uno) |
+| Aceptación Extendida | UAT-13, UAT-14 y UAT-15 son complementarios; su validación refuerza la calidad del proceso |
+| **Resultado global** | Mínimo 10 de 12 criterios funcionales (UAT-01 a UAT-12) para considerar el UAT aprobado. Los criterios extendidos (UAT-13 a UAT-15) se documentan independientemente del resultado global |
 
 ---
 
@@ -182,8 +195,9 @@ Las siguientes evidencias deben recopilarse durante la sesión:
 - [ ] Sesión UAT ejecutada con el usuario externo real
 - [ ] Video de la sesión guardado
 - [ ] Capturas de pantalla de cada escenario validado
-- [ ] Matriz UAT completada con resultados reales (✅ o ❌ por criterio)
+- [ ] Matriz UAT completada con resultados reales (✅ o ❌ por criterio) — 15 criterios
 - [ ] **Confirmación escrita del usuario** (mensaje o correo) — equivale a firma digital
+- [ ] Criterios extendidos (UAT-13, 14, 15) documentados con resultados
 - [ ] Sección IEEE §V.D redactada con:
   - Descripción del proceso UAT seguido
   - Resultados por criterio (tabla de la Matriz)
