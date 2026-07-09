@@ -83,9 +83,9 @@ Evaluar el rendimiento del servicio de autenticación JWT cuando recibe un pico 
 
 **Evidencia**
 
-**Figura X.** Ejecución de la prueba de estrés en Locust.
+**Figura.** Ejecución de la prueba de estrés en Locust.
 
-> *Aquí insertar la captura del dashboard de Locust.*
+
 
 **Resultados**
 
@@ -96,7 +96,7 @@ Evaluar el rendimiento del servicio de autenticación JWT cuando recibe un pico 
 | P95 | **8 800 ms** |
 | Error Rate | **17 %** |
 | Throughput (RPS) | **12.7 req/s** |
-| Estado | **❌ No aprobado** |
+| Estado | **No aprobado** |
 
 **Conclusión**
 
