@@ -77,10 +77,30 @@ En esta sección se presentan las evidencias obtenidas durante la ejecución de 
 
 ### 3.1.4. NF-STRESS-04: Pico de 100 Logins Simultáneos
 
-- **Objetivo**
-- **Evidencia**
-- **Resultados**
-- **Conclusión**
+**Objetivo**
+
+Evaluar el rendimiento del servicio de autenticación JWT cuando recibe un pico de 100 solicitudes de inicio de sesión concurrentes.
+
+**Evidencia**
+
+**Figura X.** Ejecución de la prueba de estrés en Locust.
+
+> *Aquí insertar la captura del dashboard de Locust.*
+
+**Resultados**
+
+| Métrica | Valor |
+|---------|------:|
+| Solicitudes ejecutadas | 81 707 |
+| Solicitudes fallidas | 13 618 |
+| P95 | **8 800 ms** |
+| Error Rate | **17 %** |
+| Throughput (RPS) | **12.7 req/s** |
+| Estado | **❌ No aprobado** |
+
+**Conclusión**
+
+Durante la ejecución del escenario NF-STRESS-04 se procesaron **81 707** solicitudes de autenticación con un **throughput de 12.7 solicitudes por segundo**. Sin embargo, el sistema presentó un **17 % de solicitudes fallidas** y un **P95 de 8 800 ms**, valores que superan los criterios de aceptación establecidos en el Plan de Pruebas No Funcionales (P95 ≤ 2 s y Error Rate < 1 %). Por ello, el escenario **no cumple** con los requisitos de rendimiento definidos para un pico de 100 inicios de sesión simultáneos.
 
 ### 3.1.5. NF-STRESS-05: Carga Sostenida del Dashboard
 
@@ -93,33 +113,143 @@ En esta sección se presentan las evidencias obtenidas durante la ejecución de 
 
 ## 3.2. Pruebas de Seguridad
 
-### 3.2.1. NF-SEC-01: Acceso sin Autenticación
+### 3.2.1. NFSEC-01: Acceso GET sin Token JWT
 
-- **Objetivo**
-- **Evidencia**
-- **Resultados**
-- **Conclusión**
+**Objetivo**
 
-### 3.2.2. NF-SEC-02: Control de Acceso Basado en Roles
+Verificar que los endpoints protegidos rechacen solicitudes GET cuando no se proporciona un token JWT válido.
 
-- **Objetivo**
-- **Evidencia**
-- **Resultados**
-- **Conclusión**
+**Evidencia**
 
-### 3.2.3. NF-SEC-03: Validación de Tokens JWT
+> *Figura X. Ejecución de la prueba mediante pytest.*
 
-- **Objetivo**
-- **Evidencia**
-- **Resultados**
-- **Conclusión**
+**Resultados**
 
-### 3.2.4. NF-SEC-04: Resistencia ante Inyección SQL
+Se realizaron solicitudes GET a los principales endpoints protegidos (`/api/products/`, `/api/sales/ventas/`, `/api/clients/client/`, `/api/user/`, `/api/cash/`, entre otros) sin incluir el encabezado **Authorization**. En todos los casos el sistema respondió con **HTTP 401 Unauthorized**.
 
-- **Objetivo**
-- **Evidencia**
-- **Resultados**
-- **Conclusión**
+**Conclusión**
+
+El sistema impide correctamente el acceso a recursos protegidos cuando el usuario no está autenticado.
+
+---
+
+### 3.2.2. NFSEC-02: Métodos HTTP sin Token JWT
+
+**Objetivo**
+
+Verificar que las operaciones de creación, modificación y eliminación requieran autenticación.
+
+**Evidencia**
+
+> *Figura X. Ejecución de la prueba mediante pytest.*
+
+**Resultados**
+
+Se ejecutaron solicitudes **POST**, **PUT**, **PATCH** y **DELETE** sin token JWT sobre distintos endpoints protegidos. Todas las peticiones fueron rechazadas con **HTTP 401 Unauthorized**.
+
+**Conclusión**
+
+El sistema protege correctamente las operaciones de escritura frente a usuarios no autenticados.
+
+---
+
+### 3.2.3. NFSEC-03: Restricción de Acceso a Usuarios
+
+**Objetivo**
+
+Verificar que un usuario con rol **Vendedor** no pueda acceder al listado de usuarios.
+
+**Evidencia**
+
+> *Figura X. Ejecución de la prueba mediante pytest.*
+
+**Resultados**
+
+Se autenticó un usuario con rol **Vendedor** y se intentó acceder al endpoint `/api/user/`. El sistema respondió con **HTTP 403 Forbidden**.
+
+**Conclusión**
+
+El control de acceso basado en roles restringe correctamente el acceso a información administrativa.
+
+---
+
+### 3.2.4. NFSEC-04: Restricción de Acceso a Cajeros
+
+**Objetivo**
+
+Verificar que un usuario con rol **Vendedor** no pueda consultar el listado de cajeros.
+
+**Evidencia**
+
+> *Figura X. Ejecución de la prueba mediante pytest.*
+
+**Resultados**
+
+El usuario con rol **Vendedor** intentó acceder al endpoint `/api/user/list/cashier/`, obteniendo como respuesta **HTTP 403 Forbidden**.
+
+**Conclusión**
+
+El sistema aplica correctamente las restricciones de autorización según el rol del usuario.
+
+---
+
+### 3.2.5. NFSEC-05: Token JWT Expirado
+
+**Objetivo**
+
+Comprobar que el sistema rechace tokens JWT cuya fecha de expiración ya ha sido superada.
+
+**Evidencia**
+
+> *Figura X. Ejecución de la prueba mediante pytest.*
+
+**Resultados**
+
+Se generó un token JWT expirado y se utilizó para acceder al endpoint `/api/user/current-user/`. El servidor respondió con **HTTP 401 Unauthorized**.
+
+**Conclusión**
+
+El sistema valida correctamente la vigencia de los tokens JWT antes de autorizar el acceso.
+
+---
+
+### 3.2.6. NFSEC-06: Inyección SQL en Búsqueda de Productos
+
+**Objetivo**
+
+Evaluar la resistencia del sistema frente a intentos de inyección SQL en el parámetro de búsqueda de productos.
+
+**Evidencia**
+
+> *Figura X. Ejecución de la prueba mediante pytest.*
+
+**Resultados**
+
+Se enviaron diferentes payloads de inyección SQL (`DROP TABLE`, `UNION SELECT`, `OR 1=1`, entre otros) al endpoint `/api/products/`. El sistema respondió únicamente con **HTTP 200 OK** o **HTTP 400 Bad Request**, sin generar errores internos (**HTTP 500**) ni comprometer la integridad de la aplicación.
+
+**Conclusión**
+
+La utilización del ORM de Django evita la ejecución de consultas SQL maliciosas, mitigando este tipo de ataques.
+
+---
+
+### 3.2.7. NFSEC-07: Inyección SQL en Búsqueda de Ventas
+
+**Objetivo**
+
+Verificar que el módulo de ventas sea resistente frente a intentos de inyección SQL en los parámetros de búsqueda.
+
+**Evidencia**
+
+> *Figura X. Ejecución de la prueba mediante pytest.*
+
+**Resultados**
+
+Se enviaron distintos payloads SQL al endpoint `/api/sales/ventas/`. El sistema respondió correctamente con **HTTP 200 OK** o **HTTP 400 Bad Request**, sin producir errores internos ni afectar la base de datos.
+
+**Conclusión**
+
+El módulo de ventas procesa de forma segura las entradas del usuario, manteniendo la protección frente a ataques de inyección SQL.
 
 ---
 
