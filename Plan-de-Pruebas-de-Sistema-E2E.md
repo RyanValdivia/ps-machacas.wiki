@@ -12,6 +12,7 @@
 | **Herramienta** | Playwright (TypeScript) |
 | **Responsables** | P4 (@Choflis) — POS y Caja · P5 (@DeniseHuacani) — Inventario · P7 (@shanccom) — Autenticación |
 | **Fecha de creación** | 07 de Julio de 2026 |
+| **Versión** | 1.0 |
 
 ---
 
@@ -197,7 +198,7 @@ npx playwright show-report
 
 **Responsable:** P7 (@shanccom) | **Archivos:** `auth-login.spec.ts`, `auth-roles.spec.ts`, `auth-session.spec.ts`
 
-> **Nota:** `E2E-AUTH-01` y `E2E-AUTH-02` ya existen parcialmente en `frontend/tests/login.spec.ts`. Refinar y añadir verificación explícita del token JWT en `localStorage`.
+> **Nota:** `E2E-AUTH-01` y `E2E-AUTH-02` ya existen parcialmente en `frontend/tests/login.spec.ts`. Se deben refactorizar y migrar hacia el nuevo archivo `auth-login.spec.ts`, añadiendo verificación explícita del token JWT en `localStorage` para evitar duplicaciones.
 
 | ID | Nombre | Precondición | Pasos | Resultado Esperado | BVA | Prioridad |
 |---|---|---|---|---|---|---|
