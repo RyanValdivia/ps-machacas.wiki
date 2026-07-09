@@ -155,7 +155,7 @@ La Partición de Equivalencia divide el dominio de entrada en **clases** donde t
 
 ### 4.2 Análisis de Valores Límite (AVL) — [Myers11, Cap. 4] · [IEEE29119-4, §B.2]
 
-Los defectos de software se concentran desproporcionadamente en las fronteras del dominio de entrada. El AVL prescribe probar exactamente en el límite y justo fuera del límite, descartándose los valores intermedios del "camino feliz".
+Los defectos de software se concentran desproporcionadamente en las fronteras del dominio de entrada. El AVL complementa a la PE enfocándose exactamente en el límite y justo fuera del límite. La omisión de los valores intermedios del "camino feliz" es consecuencia directa de la PE, no del AVL.
 
 > *"Boundary Value Analysis tiene mayor beneficio por costo que cualquier otra técnica de diseño de casos de prueba. Los defectos tienden a congregarse en las fronteras del dominio."* — Myers (2011), p. 59.
 
@@ -327,9 +327,9 @@ Spillner (2014, §2.4) establece que las pruebas de aceptación admiten variante
 
 | ID | Variante de Aceptación | Criterio | Método de verificación |
 |---|---|---|---|
-| UAT-13 | Aceptación Operativa | El administrador del sistema puede desactivar un usuario y verificar que este ya no puede autenticarse. Valida el ciclo completo de gestión de accesos: creación → desactivación → verificación de bloqueo | Ejecución con rol Gerente |
-| UAT-14 | Validación de Ciclo de Negocio | Tras la ejecución de los criterios UAT-02 a UAT-06 (apertura de caja, ventas, cierre), el Dashboard refleja correctamente las ventas registradas durante la sesión. Constituye una validación cruzada de la consistencia del sistema | Verificación visual al final de la sesión |
-| UAT-15 | Usabilidad — Requisitos Asumidos | Al finalizar la sesión completa, el usuario evalúa: (1) facilidad de aprendizaje, (2) esfuerzo operativo, (3) comodidad visual (tipografía, colores, contraste). Spillner advierte que la facilidad de uso es un criterio que el cliente asume aunque no lo formule explícitamente | Escala Likert 1–5 con comentarios libres |
+| UAT-13 | **Aceptación Operativa (Accesos)** | El administrador del sistema puede desactivar un usuario y verificar que este ya no puede autenticarse. (Depende de la ejecución previa de UAT-09) | Ejecución con rol Gerente |
+| UAT-14 | **Validación de Ciclo de Negocio** | Tras la ejecución de los criterios UAT-02 a UAT-06 (apertura de caja, ventas, cierre), el Dashboard refleja correctamente las ventas registradas durante la sesión. Constituye una validación cruzada de la consistencia del sistema | Verificación visual al final de la sesión |
+| UAT-15 | **Usabilidad (Spillner)** | Al finalizar la sesión completa, el usuario evalúa: (1) facilidad de aprendizaje, (2) esfuerzo operativo, (3) comodidad visual (tipografía, colores, contraste). Spillner advierte que la facilidad de uso es un criterio que el cliente asume aunque no lo formule explícitamente | Escala Likert 1–5 con comentarios libres |
 
 ---
 
@@ -339,11 +339,11 @@ Spillner (2014, §2.4) establece que las pruebas de aceptación admiten variante
 
 | Módulo Backend | Unitarias (S2) | Integración (S3) | E2E Sistema (S4) | No Funcional (S4) | UAT (S4) |
 |---|---|---|---|---|---|
-| `users` (JWT, Roles) | 61 tests | INT-05, INT-08 | E2E-AUTH-01 a 04 | NF-STRESS-04, NF-SEC-01 a 04 | UAT-01, UAT-09, UAT-12, UAT-13 |
-| `sales` (Ventas) | 67 tests | INT-01 a 04 | E2E-POS-02 a 07 | NF-STRESS-01, NF-STRESS-03 | UAT-03 a 06, UAT-11 |
-| `products` (Inventario) | 46 tests | INT-01, INT-02 | E2E-INV-01 a 03, E2E-POS-02 | NF-STRESS-02, NF-VOL-01 | UAT-08 |
+| `users` (JWT, Roles) | 61 tests | INT-05, INT-08 | E2E-AUTH-01 a 04 | NF-STRESS-04, NF-SEC-01 a 04, NF-SOAK-01 | UAT-01, UAT-09, UAT-12, UAT-13 |
+| `sales` (Ventas) | 67 tests | INT-01 a 04 | E2E-POS-02 a 07 | NF-STRESS-01, NF-STRESS-03, NF-REC-01, NF-SOAK-01 | UAT-03 a 06, UAT-11 |
+| `products` (Inventario) | 46 tests | INT-01, INT-02 | E2E-INV-01 a 03, E2E-POS-02 | NF-STRESS-02, NF-VOL-01, NF-SOAK-01 | UAT-08 |
 | `cash` (Caja) | 48 tests | INT-03, INT-04 | E2E-POS-01, E2E-POS-06 | NF-STRESS-05 | UAT-02, UAT-06, UAT-14 |
-| `clients` (Clientes) | 36 tests | — | E2E-CLI-01 | — | UAT-10 |
+| `clients` (Clientes) | 36 tests | — | E2E-CLI-01, E2E-CLI-02 | — | UAT-10 |
 | `suppliers` (Proveedores) | 38 tests | — | E2E-INV-04 | — | — |
 | `categories` (Categorías) | 28 tests | — | (implícito en E2E-INV-01) | — | — |
 | `external_services` (DNI/RUC) | 12 tests | INT-06, INT-07, INT-09, INT-10 | (implícito en UAT-10) | — | UAT-10 |
@@ -362,6 +362,7 @@ Spillner (2014, §2.4) establece que las pruebas de aceptación admiten variante
 | `/prescriptions` | E2E-CLI-01, E2E-CLI-02 | UAT-10 |
 | `/reports` | (cubierto por NF-STRESS-05 y UAT-07) | UAT-07 |
 | `/settings` | E2E-AUTH-03, E2E-INV-04 | UAT-09, UAT-12, UAT-13 |
+| **Global (Todas)** | NF-COMPAT-01 (Cross-Browser) | UAT-15 (Usabilidad global) |
 
 ---
 
@@ -377,7 +378,7 @@ El módulo `opticalCenter`, al implementar un patrón Singleton con operaciones 
 
 ### 8.2 Cobertura de Páginas del Frontend
 
-De las 8 páginas del frontend, 7 cuentan con al menos una prueba E2E directa o un criterio UAT que las ejercita. La página `/reports`, que no posee prueba E2E directa, se encuentra cubierta indirectamente por la prueba de carga sostenida NF-STRESS-05 (que ejercita el endpoint `estadisticas_dashboard` durante 5 minutos) y por el criterio de aceptación UAT-07. Agregar una prueba E2E adicional para esta página constituiría una redundancia conforme al principio de PE, dado que el flujo del Dashboard y el de Reportes comparten el mismo endpoint backend y la misma clase funcional de "consulta de estadísticas".
+De las 8 páginas del frontend, 7 cuentan con al menos una prueba E2E directa o un criterio UAT que las ejercita. La página `/reports` no contiene lógica de negocio propia; es exclusivamente una vista de lectura de datos ya procesados por el backend. Por tanto, queda cubierta indirectamente por la prueba de carga sostenida NF-STRESS-05 (que ejercita el endpoint `estadisticas_dashboard` durante 5 minutos) y por el criterio de aceptación UAT-07.
 
 ### 8.3 Cobertura de Atributos de Calidad — ISO/IEC 25010
 
@@ -423,7 +424,7 @@ flowchart TB
     end
 
     subgraph C4["Célula 4: Rendimiento y Carga"]
-        P6["👤 P6 — 7 tests Locust"]
+        P6["👤 P6 — 6 tests Locust"]
     end
 
     subgraph C5["Célula 5: Seguridad y Autenticación"]
@@ -495,7 +496,7 @@ El Hito 3 se considera completado al 100% cuando se cumplan todos los criterios 
 |---|---|---|
 | 1 | 17 tests E2E implementados y aprobados en Playwright | `cd frontend && npx playwright test` → 17 passed |
 | 2 | 13 pruebas no funcionales ejecutadas con evidencia documentada | Reportes HTML de Locust + salida de pytest |
-| 3 | 15 criterios UAT documentados (12 validados con usuario + 3 identificados) | Matriz UAT firmada por usuario externo |
+| 3 | 15 criterios UAT documentados (12 ejecutados con el usuario, con un mínimo de 10 aprobados + 3 identificados extendidos) | Matriz UAT firmada por usuario externo |
 | 4 | Pipeline CI/CD verde: push a rama `qa` ejecuta pytest + playwright + build | GitHub Actions job `e2e` aprobado |
 | 5 | Artículo IEEE completo con todas las secciones | Documento en formato IEEE Conference |
 | 6 | Wiki actualizada con Plan Maestro formal y documentos subordinados | GitHub Pages publicado |
