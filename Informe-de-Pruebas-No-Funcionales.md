@@ -50,6 +50,105 @@ Las pruebas fueron organizadas de acuerdo con el Plan de Pruebas No Funcionales,
 
 # 3. Evidencias y Resultados
 
-Como evidencia de la ejecución de las pruebas, se recopilaron los reportes generados por **Locust**, incluyendo métricas como tiempo de respuesta promedio, percentiles (P50, P95 y P99), throughput y porcentaje de errores. Asimismo, las pruebas de seguridad registraron el comportamiento de los endpoints frente a intentos de acceso no autorizado, validación de tokens y ataques de inyección SQL.
+En esta sección se presentan las evidencias obtenidas durante la ejecución de las pruebas no funcionales. Para cada escenario se incluyen las capturas de ejecución, las métricas registradas y el resultado obtenido, verificando el cumplimiento de los criterios de aceptación definidos en el Plan de Pruebas No Funcionales.
 
-Los resultados obtenidos permiten evaluar el cumplimiento de los criterios de aceptación definidos en el Plan de Pruebas No Funcionales y sirven como base para el análisis del rendimiento, estabilidad y seguridad del sistema.
+## 3.1. Pruebas de Estrés y Carga
+
+### 3.1.1. NF-STRESS-01: Ventas Concurrentes
+
+- **Objetivo**
+- **Evidencia**
+- **Resultados**
+- **Conclusión**
+
+### 3.1.2. NF-STRESS-02: Búsquedas Concurrentes
+
+- **Objetivo**
+- **Evidencia**
+- **Resultados**
+- **Conclusión**
+
+### 3.1.3. NF-STRESS-03: Condición de Carrera del Stock
+
+- **Objetivo**
+- **Evidencia**
+- **Resultados**
+- **Conclusión**
+
+### 3.1.4. NF-STRESS-04: Pico de 100 Logins Simultáneos
+
+- **Objetivo**
+- **Evidencia**
+- **Resultados**
+- **Conclusión**
+
+### 3.1.5. NF-STRESS-05: Carga Sostenida del Dashboard
+
+- **Objetivo**
+- **Evidencia**
+- **Resultados**
+- **Conclusión**
+
+---
+
+## 3.2. Pruebas de Seguridad
+
+### 3.2.1. NF-SEC-01: Acceso sin Autenticación
+
+- **Objetivo**
+- **Evidencia**
+- **Resultados**
+- **Conclusión**
+
+### 3.2.2. NF-SEC-02: Control de Acceso Basado en Roles
+
+- **Objetivo**
+- **Evidencia**
+- **Resultados**
+- **Conclusión**
+
+### 3.2.3. NF-SEC-03: Validación de Tokens JWT
+
+- **Objetivo**
+- **Evidencia**
+- **Resultados**
+- **Conclusión**
+
+### 3.2.4. NF-SEC-04: Resistencia ante Inyección SQL
+
+- **Objetivo**
+- **Evidencia**
+- **Resultados**
+- **Conclusión**
+
+---
+
+## 3.3. Pruebas de Calidad Extendida
+
+### 3.3.1. NF-VOL-01: Alto Volumen de Datos
+
+- **Objetivo**
+- **Evidencia**
+- **Resultados**
+- **Conclusión**
+
+### 3.3.2. NF-SOAK-01: Estabilidad bajo Uso Prolongado
+
+- **Objetivo**
+- **Evidencia**
+- **Resultados**
+- **Conclusión**
+
+### 3.3.3. NF-REC-01: Recuperabilidad
+
+- **Objetivo**
+- **Evidencia**
+- **Resultados**
+- **Conclusión**
+
+### 3.3.4. NF-COMPAT-01: Compatibilidad entre Navegadores
+
+- **Objetivo**
+- **Evidencia**
+- **Resultados**
+- **Conclusión**
