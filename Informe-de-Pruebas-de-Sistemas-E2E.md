@@ -31,7 +31,7 @@ Verifica que el sistema rechace montos de apertura inválidos (frontera inferior
 | 4 | Ingresar monto válido (S/ 100) y enviar. | Se registra el monto, la caja cambia a estado "ABIERTA". |
 
 **Evidencia:**  
-<video src="./assets/E2E-POS-01.webm" width="600" controls></video>
+[E2E-POS-01.webm](https://github.com/user-attachments/assets/7eb39684-fb5f-4f35-9221-7c2bfaabff19)
 
 **Resultado:** ✅ SATISFACTORIO
 
@@ -51,7 +51,9 @@ Comprueba el flujo de búsqueda de productos con validación estricta, agregaci�
 | 4 | Confirmar e imprimir ticket. | Alerta "Venta guardada" se dispara y se procesa. |
 
 **Evidencia:**  
-<video src="./assets/E2E-POS-02.webm" width="600" controls></video>  
+
+[E2E-POS-02.webm](https://github.com/user-attachments/assets/4de33cd6-a67e-48cd-b7e9-58339c16f083)
+
 *(Screenshot adjunto: `docs/assets/E2E-POS-02.png`)*
 
 **Resultado:** ✅ SATISFACTORIO
@@ -72,8 +74,9 @@ Valida la integridad de componentes asíncronos y la configuración de atributos
 | 4 | Agregar luna al carrito, procesar venta y confirmar ticket. | Venta completada, alerta "Venta guardada" lanzada. |
 
 **Evidencia:**  
-<video src="./assets/E2E-POS-03.webm" width="600" controls></video>  
-*(Screenshot adjunto: `docs/assets/E2E-POS-03.png`)*
+
+[E2E-POS-03.webm](https://github.com/user-attachments/assets/7631b669-870a-46a5-a100-8870ac78ab1a)
+
 
 **Resultado:** ✅ SATISFACTORIO
 
@@ -93,8 +96,11 @@ Verifica el flujo de ventas permitiendo que un cliente realice un pago parcial (
 | 4 | Confirmar e imprimir ticket. | Alerta "Venta guardada" se dispara y se procesa correctamente. |
 
 **Evidencia:**  
-<video src="./assets/E2E-POS-04.webm" width="600" controls></video>  
-*(Screenshot adjunto: `docs/assets/E2E-POS-04.png`)*
+
+
+ 
+[E2E-POS-04.webm](https://github.com/user-attachments/assets/f84b9d2b-cbd8-4647-b2d1-81a4b4baa068)
+
 
 **Resultado:** ✅ SATISFACTORIO
 
@@ -114,7 +120,10 @@ Comprueba la gestión de deudas buscando una venta en estado PARCIAL y registran
 | 4 | Clic en "Confirmar Pago". | Alerta de "Pago registrado" exitosamente, saldo en 0. |
 
 **Evidencia:**  
-<video src="./assets/E2E-POS-05.webm" width="600" controls></video>  
+
+[E2E-POS-05.webm](https://github.com/user-attachments/assets/39800709-9161-49cd-835f-6e3cd172c0d9)
+
+ 
 *(Screenshot adjunto: `docs/assets/E2E-POS-05.png`)*
 
 **Resultado:** ✅ SATISFACTORIO
@@ -135,8 +144,10 @@ Aplica Análisis de Valores Límite ingresando un monto declarado (Ej: S/0 como 
 | 4 | Confirmar el cierre (llenando motivo si es requerido). | Caja cerrada, redirección a POS, se exige nueva apertura. |
 
 **Evidencia:**  
-<video src="./assets/E2E-POS-06.webm" width="600" controls></video>  
-*(Screenshot adjunto: `docs/assets/E2E-POS-06.png`)*
+
+
+[E2E-POS-06.webm](https://github.com/user-attachments/assets/6563b794-5e32-46f6-b00a-b8fcfc796de0)
+
 
 **Resultado:** ✅ SATISFACTORIO
 
@@ -156,7 +167,9 @@ Verifica el correcto funcionamiento del botón de anulación de pedidos/ventas, 
 | 4 | Confirmar anulación de venta. | Alerta "Venta anulada", estado cambia y stock retorna. |
 
 **Evidencia:**  
-<video src="./assets/E2E-POS-07.webm" width="600" controls></video>  
-*(Screenshot adjunto: `docs/assets/E2E-POS-07.png`)*
+
+
+[E2E-POS-07.webm](https://github.com/user-attachments/assets/e2d062e5-2827-4d76-8542-c978bf797101)
+
 
 **Resultado:** ✅ SATISFACTORIO
