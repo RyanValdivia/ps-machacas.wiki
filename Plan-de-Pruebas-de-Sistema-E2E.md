@@ -268,6 +268,6 @@ El plan de pruebas E2E del Sprint 4 se considera **completado** cuando:
 
 ---
 
-*Documento preparado por: P1 (Fernando Garambel) — Líder / Coordinador*
+*Documento preparado por: Equipo de Calidad La Machaca*
 *Basado en: Myers, G. J. (2011). The Art of Software Testing. Wiley.*
 *Trazabilidad: Plan Maestro de Pruebas §3 | ISO/IEC/IEEE 29119-3*
