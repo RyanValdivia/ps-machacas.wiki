@@ -59,7 +59,7 @@ Las pruebas de aceptación del presente plan se fundamentan en **Roger Pressman 
 | Principio | Aplicación en este plan |
 |---|---|
 | **Ejecución por el usuario final** | El usuario externo ejecuta los escenarios. El equipo solo observa y registra, sin intervenir |
-| **Entorno real del usuario** | La sesión se realiza con el sistema desplegado en VPS o con pantalla compartida desde equipo del usuario |
+| **Entorno real del usuario** | La sesión se manejará como una **Beta Híbrida**: idealmente en entorno Staging/QA (VPS) accedido por el usuario. De usarse pantalla compartida localmente por limitación de infraestructura, se asume como una prueba Alpha guiada aceptada |
 | **Entregable obligatorio: firma** | El resultado no puede ser "el usuario dijo que estaba bien". Debe existir la **Matriz UAT firmada** digitalmente |
 | **Validación del negocio, no del código** | Los criterios de aceptación están redactados en lenguaje de negocio, no técnico |
 
@@ -70,7 +70,7 @@ Las pruebas de aceptación del presente plan se fundamentan en **Roger Pressman 
 | **¿Quién la hace?** | El equipo de desarrollo | El usuario final real |
 | **¿Dónde?** | En el entorno del desarrollador | En el entorno del usuario |
 | **¿Qué busca?** | Defectos antes de liberar al usuario | Validar que el software cumple las expectativas del negocio |
-| **En este proyecto** | Las pruebas E2E y de integración | **Esta sesión UAT** |
+| **En este proyecto** | Las pruebas E2E y de integración | **Esta sesión UAT (híbrida si es local)** |
 
 ---
 
@@ -79,9 +79,9 @@ Las pruebas de aceptación del presente plan se fundamentan en **Roger Pressman 
 ### Paso 1: Coordinación previa (P3 — antes de la sesión)
 
 1. Contacto al usuario externo y confirmación de fecha y hora ([DD-MM-AA, HH:MM])
-4. Comunicar al usuario que la sesión dura aproximadamente **60–75 minutos**
-5. Confirmar que el usuario tiene: dispositivo con navegador web y conexión a internet
-5. Coordinar previamente la herramienta de compartición pantalla compartida
+2. Comunicar al usuario que la sesión dura aproximadamente **60–75 minutos**
+3. Confirmar que el usuario tiene: dispositivo con navegador web y conexión a internet
+4. Coordinar previamente la herramienta de compartición pantalla compartida
 
 ### Paso 2: Preparación del entorno (P3 — 1 hora antes)
 
@@ -169,9 +169,10 @@ Spillner (2014, §2.4) establece que las pruebas de aceptación admiten variante
 | Caja disponible | Verificar que exista al menos una caja en el sistema |
 | Cliente con DNI | Tener un DNI real disponible para probar UAT-10 |
 
-### URL del sistema
+### URL del sistema y Herramientas
 
-- Pantalla compartida: Sistema corriendo localmente en máquina de P3 compartida por Google Meet
+- **URL de prueba:** Sistema desplegado en VPS o corriendo localmente en máquina de P3 compartida por Google Meet.
+- **Herramienta de Grabación:** Google Meet, Zoom u OBS Studio configurado para grabar toda la sesión de validación.
 
 ---
 
