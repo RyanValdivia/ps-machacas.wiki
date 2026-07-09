@@ -22,5 +22,6 @@
 - [[Plan de Pruebas de Integración]]
 - [[Informe de Pruebas Funcionales]]
 - [[Plan de Pruebas de Sistema E2E]]
+- [[Informe de Pruebas de Sistemas E2E]]
 - [[Plan de Pruebas No Funcionales]]
 - [[Plan de Pruebas de Aceptación UAT]]
