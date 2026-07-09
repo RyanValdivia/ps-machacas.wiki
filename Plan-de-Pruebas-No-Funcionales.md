@@ -10,7 +10,7 @@
 | **Sprint** | Sprint 4 / Hito 3 |
 | **Tipo de Prueba** | Pruebas No Funcionales — Estrés/Carga (Locust) + Seguridad (pytest) |
 | **Herramientas** | Locust (Python) · pytest + DRF APIClient |
-| **Responsable** | P6 (@AjraHuacsoAnthony) — Estrés/Carga (6 tests) · P7 (@shanccom) — Seguridad (6 tests en este plan) |
+| **Responsable** | P6 (@AjraHuacsoAnthony) — Estrés/Carga (6 tests) · P7 (@shanccom) — Seguridad/Compat (6 tests) · P2 (@RyanValdivia) — Recuperabilidad (1 test) |
 | **Fecha de creación** | 07 de Julio de 2026 |
 | **Versión** | 1.0 |
 
