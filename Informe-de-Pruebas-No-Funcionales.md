@@ -121,7 +121,7 @@ Verificar que los endpoints protegidos rechacen solicitudes GET cuando no se pro
 
 **Evidencia**
 
-> *Figura X. Ejecución de la prueba mediante pytest.*
+> *Figura. Ejecución de la prueba mediante pytest.*
 
 **Resultados**
 
@@ -141,7 +141,7 @@ Verificar que las operaciones de creación, modificación y eliminación requier
 
 **Evidencia**
 
-> *Figura X. Ejecución de la prueba mediante pytest.*
+> *Figura. Ejecución de la prueba mediante pytest.*
 
 **Resultados**
 
@@ -161,7 +161,7 @@ Verificar que un usuario con rol **Vendedor** no pueda acceder al listado de usu
 
 **Evidencia**
 
-> *Figura X. Ejecución de la prueba mediante pytest.*
+> *Figura. Ejecución de la prueba mediante pytest.*
 
 **Resultados**
 
@@ -181,7 +181,7 @@ Verificar que un usuario con rol **Vendedor** no pueda consultar el listado de c
 
 **Evidencia**
 
-> *Figura X. Ejecución de la prueba mediante pytest.*
+> *Figura. Ejecución de la prueba mediante pytest.*
 
 **Resultados**
 
@@ -201,7 +201,7 @@ Comprobar que el sistema rechace tokens JWT cuya fecha de expiración ya ha sido
 
 **Evidencia**
 
-> *Figura X. Ejecución de la prueba mediante pytest.*
+> *Figura. Ejecución de la prueba mediante pytest.*
 
 **Resultados**
 
@@ -221,7 +221,7 @@ Evaluar la resistencia del sistema frente a intentos de inyección SQL en el par
 
 **Evidencia**
 
-> *Figura X. Ejecución de la prueba mediante pytest.*
+> *Figura. Ejecución de la prueba mediante pytest.*
 
 **Resultados**
 
@@ -241,7 +241,7 @@ Verificar que el módulo de ventas sea resistente frente a intentos de inyecció
 
 **Evidencia**
 
-> *Figura X. Ejecución de la prueba mediante pytest.*
+> *Figura. Ejecución de la prueba mediante pytest.*
 
 **Resultados**
 
