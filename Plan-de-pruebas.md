@@ -1,4 +1,4 @@
-# Plan Maestro de Pruebas — RegistraMe
+# Plan de Pruebas - RegistraMe
 
 **Proyecto:** RegistraMe: Sistema de Gestión Integral para Ópticas  
 **Curso:** Pruebas de Software — EPIS-UNSA 2026-A  
