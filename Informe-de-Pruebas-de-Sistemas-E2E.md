@@ -366,7 +366,7 @@ Verifica que un usuario con credenciales válidas pueda autenticarse correctamen
 <img width="1019" height="516" alt="image" src="https://github.com/user-attachments/assets/15264e30-b955-4ae4-8c57-44a5d05d037e" />
 
 
-[video.webm](https://github.com/user-attachments/assets/a984fa90-1cce-45a0-b765-d99bf15a3ec7)
+[E2E-AUTH-01.webm](https://github.com/user-attachments/assets/a984fa90-1cce-45a0-b765-d99bf15a3ec7)
 
 
 **Resultado:** ✅ SATISFACTORIO
@@ -389,7 +389,7 @@ Verifica que el sistema rechace credenciales inválidas, impidiendo el acceso y 
 **Evidencia:**  
 <img width="1013" height="113" alt="image" src="https://github.com/user-attachments/assets/98835b07-7754-4704-8d84-f200058e254a" />
 
-[video.webm](https://github.com/user-attachments/assets/254b4ce6-5f95-4566-aba6-0108f832d81c)
+[E2E-AUTH-02.webm](https://github.com/user-attachments/assets/254b4ce6-5f95-4566-aba6-0108f832d81c)
 
 
 **Resultado:** ✅ SATISFACTORIO
@@ -414,20 +414,7 @@ Verifica que el sistema aplique correctamente el control de acceso basado en rol
 <img width="1021" height="788" alt="image" src="https://github.com/user-attachments/assets/dfd818b4-704d-4e23-a314-06050fa1e618" />
 <img width="1022" height="749" alt="image" src="https://github.com/user-attachments/assets/cde455cd-162d-4ad0-8069-1ab6ab480af7" />
 
-
-[E2E-AUTH-03.webm](https://github.com/user-attachments/assets/696cb666-3326-46c5-a587-818dac927e04)
-[E2E-AUTH-03.webm](https://github.com/user-attachments/assets/efb3956b-e713-4f84-bab8-bd44da7a5f1a)
-[E2E-AUTH-03.webm](https://github.com/user-attachments/assets/b26c5018-5711-448f-81c5-a9d0cb109892)
-[E2E-AUTH-03.webm](https://github.com/user-attachments/assets/3349593e-d30e-4ad4-86be-0277a4e28139)
-[E2E-AUTH-03.webm](https://github.com/user-attachments/assets/3db1b032-ed6a-412a-a17d-6f201a2b811c)
-[E2E-AUTH-03.webm](https://github.com/user-attachments/assets/ef6ff459-978d-4cdb-aa78-3395bfbbb976)
-[E2E-AUTH-03.webm](https://github.com/user-attachments/assets/0c326c72-95b4-4c22-bfec-993ca1d777b4)
-[E2E-AUTH-03.webm](https://github.com/user-attachments/assets/5817a6ec-a318-432d-8a96-e9977b50ee65)
-[E2E-AUTH-03.webm](https://github.com/user-attachments/assets/12c42d83-5bec-49c3-a5c7-6457867f86c8)
-[E2E-AUTH-03.webm](https://github.com/user-attachments/assets/c56e7052-0f42-42cc-9652-c447f5bdb56d)
-[E2E-AUTH-03.webm](https://github.com/user-attachments/assets/70d0ec51-2ed2-4722-90d9-f2911f38d42c)
-[E2E-AUTH-03.webm](https://github.com/user-attachments/assets/b25ce6c8-1b9d-4de2-89cf-c91b043f0723)
-
+[E2E-AUTH-03.webm](https://github.com/user-attachments/assets/a21c83a8-feac-4345-9d6c-c065fdf622c3)
 
 
 **Resultado:** ✅ SATISFACTORIO
@@ -451,13 +438,11 @@ Verifica que la sesión del usuario permanezca activa después de recargar la p�
 **Evidencia:**  
 <img width="1042" height="345" alt="image" src="https://github.com/user-attachments/assets/0c2f760a-7804-47f8-bc8d-5ce6f12a5872" />
 
-[E2E-AUTH-04.webm](https://github.com/user-attachments/assets/05161ecb-6416-40f4-9ff5-13a9f02a0b44)
-[E2E-AUTH-04.webm](https://github.com/user-attachments/assets/03155c24-6653-4d8e-bff2-c84f3d755500)
-[E2E-AUTH-04.webm](https://github.com/user-attachments/assets/698deda1-f3ff-420d-8d52-6a4476495057)
+[E2E-AUTH-04.webm](https://github.com/user-attachments/assets/c735f87b-6a34-47e0-a44c-cdf98492bf28)
+
 
 **Resultado:** ✅ SATISFACTORIO
 
-[video.webm](https://github.com/user-attachments/assets/18f6c20f-8ad8-4515-83fe-973c02607426)
 
 
 
