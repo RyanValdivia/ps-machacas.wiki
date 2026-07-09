@@ -340,9 +340,9 @@ Spillner (2014, §2.4) establece que las pruebas de aceptación admiten variante
 | Módulo Backend | Unitarias (S2) | Integración (S3) | E2E Sistema (S4) | No Funcional (S4) | UAT (S4) |
 |---|---|---|---|---|---|
 | `users` (JWT, Roles) | 61 tests | INT-05, INT-08 | E2E-AUTH-01 a 04 | NF-STRESS-04, NF-SEC-01 a 04, NF-SOAK-01 | UAT-01, UAT-09, UAT-12, UAT-13 |
-| `sales` (Ventas) | 67 tests | INT-01 a 04 | E2E-POS-02 a 07 | NF-STRESS-01, NF-STRESS-03, NF-REC-01, NF-SOAK-01 | UAT-03 a 06, UAT-11 |
+| `sales` (Ventas) | 67 tests | INT-01 a 04 | E2E-POS-02 a 07 | NF-STRESS-01, NF-STRESS-03, NF-STRESS-05, NF-REC-01, NF-SOAK-01 | UAT-03 a 07, UAT-11 |
 | `products` (Inventario) | 46 tests | INT-01, INT-02 | E2E-INV-01 a 03, E2E-POS-02 | NF-STRESS-02, NF-VOL-01, NF-SOAK-01 | UAT-08 |
-| `cash` (Caja) | 48 tests | INT-03, INT-04 | E2E-POS-01, E2E-POS-06 | NF-STRESS-05 | UAT-02, UAT-06, UAT-14 |
+| `cash` (Caja) | 48 tests | INT-03, INT-04 | E2E-POS-01, E2E-POS-06 | — | UAT-02, UAT-06, UAT-14 |
 | `clients` (Clientes) | 36 tests | — | E2E-CLI-01, E2E-CLI-02 | — | UAT-10 |
 | `suppliers` (Proveedores) | 38 tests | — | E2E-INV-04 | — | — |
 | `categories` (Categorías) | 28 tests | — | (implícito en E2E-INV-01) | — | — |
