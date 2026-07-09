@@ -458,3 +458,8 @@ Verifica que la sesión del usuario permanezca activa después de recargar la p�
 [E2E-AUTH-04.webm](https://github.com/user-attachments/assets/698deda1-f3ff-420d-8d52-6a4476495057)
 
 **Resultado:** ✅ SATISFACTORIO
+
+[video.webm](https://github.com/user-attachments/assets/18f6c20f-8ad8-4515-83fe-973c02607426)
+
+
+
