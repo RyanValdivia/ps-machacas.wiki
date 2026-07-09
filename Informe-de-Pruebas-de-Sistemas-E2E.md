@@ -325,9 +325,14 @@ Este escenario valida la configuración de proveedores del sistema, evaluando la
   | 1 | Abrir modal "Agregar Proveedor" en `/settings/supliers`. | El formulario modal es visible. |
   | 2 | Rellenar Razón Social e ingresar RUC de 3 dígitos (`123`). | El campo acepta la entrada temporalmente. |
   | 3 | Presionar "Agregar". | El sistema bloquea el submit e indica en rojo *"El RUC debe tener 11 dígitos"*. |
+
 * **Evidencia:**  
 
 [E2E-INV-04-02.webm](https://github.com/user-attachments/assets/bb2d2089-c462-4115-9fbb-873848d41986)
 
 * **Resultado:** ✅ SATISFACTORIO
+
+
+
+[video.webm](https://github.com/user-attachments/assets/15e5b158-47a0-423b-83ee-ec08b2e63341)
 
