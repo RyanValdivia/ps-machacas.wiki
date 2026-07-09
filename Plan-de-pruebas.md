@@ -35,6 +35,7 @@ El presente Plan Maestro constituye el documento rector que gobierna la totalida
 Este documento opera como **plan paraguas** (IEEE 29119-3) bajo el cual se articulan los siguientes planes subordinados:
 
 - Plan de Pruebas Unitarias y Funcionales (Sprint 2)
+- Plan de Pruebas de Integración (Sprint 3)
 - Plan de Pruebas de Sistema E2E (Sprint 4)
 - Plan de Pruebas No Funcionales (Sprint 4)
 - Plan de Pruebas de Aceptación UAT (Sprint 4)
