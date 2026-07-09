@@ -332,7 +332,88 @@ Este escenario valida la configuración de proveedores del sistema, evaluando la
 
 * **Resultado:** ✅ SATISFACTORIO
 
+### E2E-AUTH-01: Login exitoso
+
+**Descripción:**  
+Verifica que un usuario con credenciales válidas pueda autenticarse correctamente en el sistema y sea redirigido al Dashboard, mostrando el mensaje de bienvenida correspondiente.
 
 
-[video.webm](https://github.com/user-attachments/assets/15e5b158-47a0-423b-83ee-ec08b2e63341)
+**Pasos de Ejecución:**
+| Paso | Acción / Entrada                                    | Resultado Esperado                                                                  |
+| ---- | --------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| 1    | Navegar a la pantalla de inicio de sesión.          | Se muestra el formulario de autenticación.                                          |
+| 2    | Ingresar un nombre de usuario y contraseña válidos. | Los datos son aceptados por el formulario.                                          |
+| 3    | Hacer clic en **Iniciar sesión**.                   | El sistema procesa las credenciales.                                                |
+| 4    | Esperar la autenticación.                           | El usuario es redirigido al **Dashboard** y se muestra el mensaje **"Bienvenido"**. |
+
+
+**Evidencia:**  
+![image](https://hackmd.io/_uploads/S1-MRXp7Mg.png)
+
+
+**Resultado:** ✅ SATISFACTORIO
+
+### E2E-AUTH-02: Login fallido 
+
+**Descripción:**  
+Verifica que el sistema rechace credenciales inválidas, impidiendo el acceso y mostrando un mensaje de error informativo al usuario.
+
+**Pasos de Ejecución:**
+| Paso | Acción / Entrada                                        | Resultado Esperado                                                                    |
+| ---- | ------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| 1    | Navegar a la pantalla de inicio de sesión.              | Se muestra el formulario de autenticación.                                            |
+| 2    | Ingresar un nombre de usuario y contraseña incorrectos. | El formulario acepta la entrada para su validación.                                   |
+| 3    | Hacer clic en **Iniciar sesión**.                       | El sistema valida las credenciales ingresadas.                                        |
+| 4    | Esperar la respuesta del sistema.                       | Se muestra el mensaje **"Usuario o contraseña incorrectos"** y el acceso es denegado. |
+
+**Evidencia:**  
+![image](https://hackmd.io/_uploads/HJ14AmamGe.png)
+
+
+**Resultado:** ✅ SATISFACTORIO
+
+
+### E2E-AUTH-03: Bloqueo de rutas por nivel de acceso
+
+**Descripción:**  
+Verifica que el sistema aplique correctamente el control de acceso basado en roles, permitiendo únicamente el ingreso a los módulos autorizados para cada tipo de usuario y bloqueando el acceso a las rutas restringidas.
+
+**Pasos de Ejecución:**
+| Paso | Acción / Entrada                                                                               | Resultado Esperado                                                            |
+| ---- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| 1    | Iniciar sesión con un usuario de un rol específico (vendedor, gerente, logística u optómetra). | El usuario accede correctamente al sistema según su perfil.                   |
+| 2    | Intentar acceder directamente a una ruta restringida para dicho rol.                           | El sistema muestra el mensaje de **Acceso denegado**.                         |
+| 3    | Navegar a otra ruta restringida correspondiente al mismo rol.                                  | El acceso continúa siendo bloqueado.                                          |
+| 4    | Acceder a una ruta permitida para el rol autenticado.                                          | El sistema permite el acceso y carga correctamente el módulo correspondiente. |
+
+    Nota: Esta evidencia agrupa la validación realizada para los diferentes perfiles de usuario (Gerente, Vendedor, Logística y Optómetra), comprobando tanto accesos permitidos como restricciones de navegación.
+    
+**Evidencia:**  
+![image](https://hackmd.io/_uploads/B1sIAXpXfl.png)
+![image](https://hackmd.io/_uploads/HJ9DCQp7Gg.png)
+
+
+**Resultado:** ✅ SATISFACTORIO
+
+
+### E2E-AUTH-04: Persistencia de sesión
+
+**Descripción:**  
+Verifica que la sesión del usuario permanezca activa después de recargar la página, evitando solicitar nuevamente las credenciales mientras la sesión siga siendo válida.
+
+**Pasos de Ejecución:**
+| Paso | Acción / Entrada                                      | Resultado Esperado                                                    |
+| ---- | ----------------------------------------------------- | --------------------------------------------------------------------- |
+| 1    | Iniciar sesión con credenciales válidas.              | El usuario es redirigido al Dashboard.                                |
+| 2    | Verificar la visualización del mensaje de bienvenida. | Se confirma que la autenticación fue exitosa.                         |
+| 3    | Recargar la página del navegador.                     | La aplicación mantiene la sesión activa.                              |
+| 4    | Verificar el estado de la aplicación tras la recarga. | El usuario permanece en el **Dashboard** sin volver a iniciar sesión. |
+
+
+
+**Evidencia:**  
+![image](https://hackmd.io/_uploads/HJYKCQ6Qzl.png)
+
+
+**Resultado:** ✅ SATISFACTORIO
 
