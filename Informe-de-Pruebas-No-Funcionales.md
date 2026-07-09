@@ -86,6 +86,7 @@ Evaluar el rendimiento del servicio de autenticación JWT cuando recibe un pico 
 **Figura.** Ejecución de la prueba de estrés en Locust.
 
 <img alt="image" src="https://github.com/user-attachments/assets/28a2639c-1bb4-4660-b98c-b1b807e34961" />
+<img alt="image" src="https://github.com/user-attachments/assets/3ec903ad-a6c0-4603-abd0-7de2252d8232" />
 
 
 **Resultados**
