@@ -91,7 +91,6 @@ Evaluar el rendimiento del servicio de autenticación JWT cuando recibe un pico 
 
 **Resultados**
 
-
 Métrica | Valor
 -- | --
 Solicitudes ejecutadas | 2 528
@@ -101,7 +100,6 @@ Error Rate | 16.7 %
 Throughput (RPS) | 13.3 req/s
 Estado | No aprobado
 
-</body></html>
 
 **Conclusión**
 
