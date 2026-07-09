@@ -212,12 +212,12 @@ flowchart LR
 
 | Nivel | Documento Subordinado | Cantidad | Herramienta | Sprint | Estado |
 |---|---|---|---|---|---|
-| Unitarias (caja blanca) | `PLAN_PRUEBAS_UNITARIAS.md` | ~384 tests | pytest + coverage.py | Sprint 2 | ✅ Completado |
-| Funcionales (caja negra, manual) | `PLAN_PRUEBAS_UNITARIAS.md` §9 | ~60 escenarios | Ejecución manual QA | Sprint 2 | ✅ Completado |
-| Integración (backend) | `PLAN_PRUEBAS_SISTEMA_ACEPTACION.md` | 10 tests | pytest + PostgreSQL | Sprint 3 | ✅ Completado |
-| Sistema E2E (funcionales automatizadas) | `PLAN_PRUEBAS_SISTEMA_E2E.md` | 17 tests | Playwright (TypeScript) | Sprint 4 | 🔄 En ejecución |
-| No Funcionales (rendimiento + seguridad) | `PLAN_PRUEBAS_NOFUNCIONALES.md` | 13 tests | Locust + pytest | Sprint 4 | 🔄 En ejecución |
-| Aceptación UAT (prueba beta) | `PLAN_PRUEBAS_ACEPTACION.md` | 15 criterios | Sesión con usuario externo | Sprint 4 | 🔄 En ejecución |
+| Unitarias (caja blanca) | `PLAN_PRUEBAS_UNITARIAS` | ~384 tests | pytest + coverage.py | Sprint 2 | ✅ Completado |
+| Funcionales (caja negra, manual) | `PLAN_PRUEBAS_FUNCIONALES` | ~60 escenarios | Ejecución manual QA | Sprint 2 | ✅ Completado |
+| Integración (backend) | `PLAN_PRUEBAS_SISTEMA_ACEPTACION` | 10 tests | pytest + PostgreSQL | Sprint 3 | ✅ Completado |
+| Sistema E2E (funcionales automatizadas) | `PLAN_PRUEBAS_SISTEMA_E2E` | 17 tests | Playwright (TypeScript) | Sprint 4 | 🔄 En ejecución |
+| No Funcionales (rendimiento + seguridad) | `PLAN_PRUEBAS_NOFUNCIONALES` | 13 tests | Locust + pytest | Sprint 4 | 🔄 En ejecución |
+| Aceptación UAT (prueba beta) | `PLAN_PRUEBAS_ACEPTACION` | 15 criterios | Sesión con usuario externo | Sprint 4 | 🔄 En ejecución |
 
 ---
 
