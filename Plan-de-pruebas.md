@@ -1,11 +1,12 @@
 # Plan Maestro de Pruebas — RegistraMe
 
-**Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas  
+**Proyecto:** RegistraMe: Sistema de Gestión Integral para Ópticas  
 **Curso:** Pruebas de Software — EPIS-UNSA 2026-A  
-**Equipo:** La Machaca (7 integrantes)  
-**Versión:** 2.0 — Consolidación Final (Hito 3)  
+**Equipo:** La Machaca
+**Versión:** 2.0
 **Fecha:** 08 de Julio de 2026  
-**Autor:** P1 — Fernando Garambel Marin (Líder QA / Coordinador)
+**Autor:** Equipo de Calidad La Machaca
+**Coordinador:** P1: Fernando Garambel Marin
 
 ---
 
@@ -505,6 +506,6 @@ El Hito 3 se considera completado al 100% cuando se cumplan todos los criterios 
 
 ---
 
-*Documento preparado por: P1 (Fernando Garambel Marin) — Líder QA / Coordinador*  
+*Documento preparado por: Equio de Calidad La Machaca*  
 *Basado en: Myers (2011), Spillner (2014), Pressman (2010), ISO/IEC/IEEE 29119, ISO/IEC 25010*  
 *Trazabilidad: [[Plan de Pruebas de Sistema E2E]] [[Plan de Pruebas No Funcionales]] [[Plan de Pruebas de Aceptación UAT]]
