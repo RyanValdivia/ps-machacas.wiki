@@ -78,7 +78,7 @@ Las pruebas de aceptación del presente plan se fundamentan en **Roger Pressman 
 
 ### Paso 1: Coordinación previa (P3 — antes de la sesión)
 
-1. Contacto al usuario externo y confirmación de fecha y hora (08-07-26, 8pm)
+1. Contacto al usuario externo y confirmación de fecha y hora ([DD-MM-AA, HH:MM])
 4. Comunicar al usuario que la sesión dura aproximadamente **60–75 minutos**
 5. Confirmar que el usuario tiene: dispositivo con navegador web y conexión a internet
 5. Coordinar previamente la herramienta de compartición pantalla compartida
@@ -88,8 +88,8 @@ Las pruebas de aceptación del presente plan se fundamentan en **Roger Pressman 
 1. Verificar la correcta instalacion del sistema de manera local
 2. Cargar los datos seed: usuarios de prueba, productos, caja disponible
 3. Preparar esta Matriz UAT en formato digital (Google Sheets o similar)
-4. Configurar grabación de pantalla Zoom
-5. Tener una copia digital de los 12 escenarios para guiar al usuario
+4. Configurar grabación de pantalla (Google Meet u OBS)
+5. Tener una copia digital de los 15 escenarios para guiar al usuario
 
 ### Paso 3: Ejecución de la sesión
 
@@ -171,7 +171,7 @@ Spillner (2014, §2.4) establece que las pruebas de aceptación admiten variante
 
 ### URL del sistema
 
-- Pantalla compartida: Sistema corriendo localmente en máquina de P3 compartida por Google Zoom
+- Pantalla compartida: Sistema corriendo localmente en máquina de P3 compartida por Google Meet
 
 ---
 
@@ -181,7 +181,7 @@ Las siguientes evidencias deben recopilarse durante la sesión:
 
 | Evidencia | Descripción | Responsable |
 |---|---|---|
-| Video de la sesión | Grabación completa de Google Meet/Zoom u OBS | P3 |
+| Video de la sesión | Grabación completa de Google Meet u OBS | P3 |
 | Screenshots por escenario | Captura de pantalla del resultado de cada UAT | P3 |
 | Observaciones del usuario | Notas textuales de los comentarios del usuario | P3 |
 | Confirmación escrita | Mensaje de WhatsApp/correo del usuario confirmando su validación | P3 |
