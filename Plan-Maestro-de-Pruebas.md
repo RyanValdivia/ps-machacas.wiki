@@ -1,9 +1,9 @@
 ### Plan de Pruebas
-**Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas
-**Sprint / Hito:** Sprint 4 (Hito 3)
-**Equipo:** La Machaca
-**Versión:** 3.0 (Definitiva)
-**Estado:** 🟢 FINALIZADO Y CERRADO (19 de Julio de 2026)
+- **Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas
+- **Sprint / Hito:** Sprint 4 (Hito 3)
+- **Equipo:** La Machaca
+- **Versión:** 3.0 (Definitiva)
+- **Estado:** 🟢 FINALIZADO Y CERRADO (19 de Julio de 2026)
 
 *Nota: Este documento consolida la finalización al 100% de las fases de Sistema (Funcional/E2E, Rendimiento, Seguridad) y Aceptación (UAT). Todas las tareas descritas han sido ejecutadas, validadas e integradas en el pipeline CI/CD.*
 
@@ -404,30 +404,30 @@ El catálogo de 45 pruebas del Sprint 4 (17 E2E + 13 NF + 15 UAT), complementado
 
 ```mermaid
 flowchart TB
-    P1["👤 P1 — Líder QA / Coordinador / IEEE"]
+    P1["👤 P1 — Test Lead / IEEE QA Manager"]
 
-    subgraph C0["Célula 0: Infraestructura"]
-        P2["👤 P2 — DevOps + Recuperabilidad"]
+    subgraph C0["Infraestructura y Entornos"]
+        P2["👤 P2 — Test Environment Manager (DevOps)"]
     end
 
-    subgraph C1["Célula 1: Aceptación"]
-        P3["👤 P3 — Contacto con Usuario Externo"]
+    subgraph C1["Pruebas de Aceptación (UAT)"]
+        P3["👤 P3 — UAT Facilitator / Test Analyst"]
     end
 
-    subgraph C2["Célula 2: E2E POS y Caja"]
-        P4["👤 P4 — 7 tests Playwright"]
+    subgraph C2["Automatización POS y Caja"]
+        P4["👤 P4 — Test Automation Engineer"]
     end
 
-    subgraph C3["Célula 3: E2E Inventario y Clientes"]
-        P5["👤 P5 — 6 tests Playwright"]
+    subgraph C3["Automatización Inventario y Clientes"]
+        P5["👤 P5 — Test Automation Engineer"]
     end
 
-    subgraph C4["Célula 4: Rendimiento y Carga"]
-        P6["👤 P6 — 7 tests Locust"]
+    subgraph C4["Pruebas de Rendimiento y Carga"]
+        P6["👤 P6 — Technical Test Analyst"]
     end
 
-    subgraph C5["Célula 5: Seguridad y Autenticación"]
-        P7["👤 P7 — 10 tests"]
+    subgraph C5["Pruebas de Seguridad y Autenticación"]
+        P7["👤 P7 — Technical Test Analyst"]
     end
 
     P1 --> C0
@@ -438,18 +438,18 @@ flowchart TB
     P1 --> C5
 ```
 
-| Persona | Pruebas asignadas | Total |
-|---|---|---|
-| **P1** (Líder) | Coordinación general, artículo IEEE, revisión cruzada, supervisión UAT | — |
-| **P2** (DevOps) | NF-REC-01 | 1 |
-| **P3** (UAT) | UAT-01 a UAT-15 | 15 |
-| **P4** (POS) | E2E-POS-01 a 07 | 7 |
-| **P5** (Inventario + Clientes) | E2E-INV-01 a 04, E2E-CLI-01, E2E-CLI-02 | 6 |
-| **P6** (Rendimiento) | NF-STRESS-01 a 03, NF-STRESS-05, NF-VOL-01, NF-SOAK-01 | 6 |
-| **P7** (Seguridad + Auth) | E2E-AUTH-01 a 04, NF-STRESS-04, NF-SEC-01 a 04, NF-COMPAT-01 | 10 |
+| Persona | Rol ISTQB/IEEE | Pruebas asignadas | Total |
+|---|---|---|---|
+| **P1** | Test Lead / QA Manager | Estrategia, artículo IEEE, revisión cruzada | — |
+| **P2** | Test Environment Manager | NF-REC-01 (Infraestructura) | 1 |
+| **P3** | UAT Facilitator / Test Analyst | UAT-01 a UAT-15 | 15 |
+| **P4** | Test Automation Engineer | E2E-POS-01 a 07 | 7 |
+| **P5** | Test Automation Engineer | E2E-INV-01 a 04, E2E-CLI-01, E2E-CLI-02 | 6 |
+| **P6** | Technical Test Analyst | NF-STRESS-01 a 03, NF-STRESS-05, NF-VOL-01, NF-SOAK-01 | 6 |
+| **P7** | Technical Test Analyst | E2E-AUTH-01 a 04, NF-STRESS-04, NF-SEC-01 a 04, NF-COMPAT-01 | 10 |
 
 *Nota de Responsabilidad Compartida (Criterio de Evaluación):* 
-Aunque la ejecución técnica de los scripts se ha dividido en células de trabajo para optimizar los tiempos del Sprint, **todos los miembros del equipo poseen conocimiento integral y transversal de la arquitectura, los planes y los resultados de todas las fases de prueba**. Ningún miembro está exento de sustentar áreas fuera de su asignación de código principal, garantizando el dominio global del proyecto exigido para la sustentación.
+Aunque la ejecución técnica de los scripts se ha dividido en áreas de especialización para optimizar los tiempos del Sprint, **todos los miembros del equipo poseen conocimiento integral y transversal de la arquitectura, los planes y los resultados de todas las fases de prueba**. Ningún miembro está exento de sustentar áreas fuera de su asignación de código principal, garantizando el dominio global del proyecto exigido para la sustentación.
 
 ---
 
@@ -523,6 +523,5 @@ El Hito 3 se considera completado al 100% cuando se cumplan todos los criterios 
 
 ---
 
-*Documento preparado por: P1 (Fernando Garambel Marin) — Líder QA / Coordinador*  
 *Basado en: Myers (2011), Spillner (2014), Pressman (2010), ISO/IEC/IEEE 29119, ISO/IEC 25010*  
 *Trazabilidad: [[Plan de Pruebas de Sistema E2E]] [[Plan de Pruebas No Funcionales]] [[Plan de Pruebas de Aceptación UAT]]

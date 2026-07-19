@@ -1,10 +1,10 @@
 ### Plan de Pruebas de Sistema E2E
-**Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas
-**Sprint / Hito:** Sprint 4 (Hito 3)
-**Equipo:** La Machaca
-**Herramienta:** Playwright (TypeScript)
-**Versión:** 3.0 (Definitiva)
-**Estado:** 🟢 FINALIZADO Y CERRADO (19 de Julio de 2026)
+- **Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas
+- **Sprint / Hito:** Sprint 4 (Hito 3)
+- **Equipo:** La Machaca
+- **Herramienta:** Playwright (TypeScript)
+- **Versión:** 3.0 (Definitiva)
+- **Estado:** 🟢 FINALIZADO Y CERRADO (19 de Julio de 2026)
 
 ---
 
@@ -290,7 +290,6 @@ El plan de pruebas E2E del Sprint 4 se considera **completado** cuando:
 
 ---
 
-*Documento preparado por: Equipo de Calidad La Machaca*
 *Última revisión: §3.6 añadida — Normas de Estabilidad en CI/CD (v1.1, 19/07/2026)*
 *Basado en: Myers, G. J. (2011). The Art of Software Testing. Wiley.*
 *Trazabilidad: Plan Maestro de Pruebas §3 | ISO/IEC/IEEE 29119-3*

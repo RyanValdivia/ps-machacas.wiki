@@ -1,10 +1,10 @@
 ### Plan de Pruebas No Funcionales
-**Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas
-**Sprint / Hito:** Sprint 4 (Hito 3)
-**Equipo:** La Machaca
-**Herramientas:** Locust (Python) · pytest
-**Versión:** 3.0 (Definitiva)
-**Estado:** 🟢 FINALIZADO Y CERRADO (19 de Julio de 2026)
+- **Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas
+- **Sprint / Hito:** Sprint 4 (Hito 3)
+- **Equipo:** La Machaca
+- **Herramientas:** Locust (Python) · pytest
+- **Versión:** 3.0 (Definitiva)
+- **Estado:** 🟢 FINALIZADO Y CERRADO (19 de Julio de 2026)
 
 ---
 
@@ -320,6 +320,5 @@ De acuerdo con la teoría de pruebas de Spillner, la ejecución de este plan de 
 
 ---
 
-*Documento preparado por: P1 (Fernando Garambel) — Líder / Coordinador*
 *Basado en: Spillner, A. (2014). Software Testing Foundations. dpunkt.verlag.*
 *Trazabilidad: Plan Maestro de Pruebas 3.3 | ISO/IEC/IEEE 29119-3 | ISO/IEC 25010 (Performance, Security)*
