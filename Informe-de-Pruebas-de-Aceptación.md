@@ -18,7 +18,7 @@
 | **Fecha de ejecución** | 08 de Julio de 2026 |
 | **Hora de sesión** | 7:00 pm |
 | **Usuario validador** | Cristina Palo Peña |
-| **Versión del informe** | 1.0 |
+| **Versión del informe** | 2.0 |
 
 ---
 
