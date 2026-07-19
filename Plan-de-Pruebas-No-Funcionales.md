@@ -186,7 +186,7 @@ Django REST Framework usa **Django ORM** para todas las consultas, lo que propor
 | **NF-STRESS-02** | Carga | `GET /api/products/?search=...` | Tomar flujo E2E-INV-02 (búsqueda con filtros) y ejecutarlo con 100 usuarios concurrentes | 100 | 3 min | P95 ≤ 2s · 0 timeouts |
 | **NF-STRESS-03** | Race Condition | `POST /api/sales/ventas/` (mismo producto) | 10 usuarios intentan comprar simultáneamente un producto con stock = 1 | 10 | 30 seg | **Exactamente 1 venta exitosa** · Stock final = 0 · 9 rechazadas con HTTP 400 |
 | **NF-STRESS-04** | Pico de carga | `POST /api/user/token/` | Tomar flujo E2E-AUTH-01 (login) y ejecutarlo con 100 usuarios concurrentes en oleada | 100 | 1 min | P95 ≤ 2s · 100% tokens válidos · Error rate < 1% |
-| **NF-STRESS-05** | Carga sostenida | `GET /api/sales/ventas/estadisticas_dashboard/` | 20 gerentes consultando dashboard durante 5 minutos continuos | 20 | 5 min | P95 ≤ 5s · Sin memory leaks |
+| **NF-STRESS-05** | Carga sostenida | `GET /api/sales/ventas/estadisticas_dashboard/` | 20 gerentes consultando dashboard durante 5 minutos continuos | 20 | 5 min | P95 ≤ 5s · RAM no incrementa más de 150MB |
 
 > **Verificación especial NF-STRESS-03 (race condition):**
 > Después de ejecutar la prueba, verificar el stock final directamente en la base de datos:
@@ -220,13 +220,16 @@ Estas pruebas verifican atributos de calidad complementarios a la funcionalidad 
 | ID | Subcaracterística ISO 25010 | Escenario | Criterio de Éxito |
 |---|---|---|---|
 | **NF-VOL-01** | Rendimiento — Comportamiento temporal ante volumen | Inyectar 100,000 registros de productos en PostgreSQL mediante script `seed_masivo.py`. Medir tiempo de respuesta de `GET /api/products/?search=...` con catálogo masivo | Respuesta < 3s · Sin degradación significativa respecto al catálogo estándar |
-| **NF-SOAK-01** | Fiabilidad — Madurez bajo uso prolongado | 5 usuarios concurrentes ejecutando flujo mixto (login + búsqueda + venta) durante 30 minutos continuos con Locust | Sin degradación de latencia P95 · Uso de memoria estable (sin crecimiento sostenido) medido con `docker stats` |
+| **NF-SOAK-01** | Fiabilidad — Madurez bajo uso prolongado | 5 usuarios concurrentes ejecutando flujo mixto (login + búsqueda + venta) durante 30 minutos continuos con Locust | Sin degradación de latencia P95 · RAM no incrementa más de 150MB medido con `docker stats` |
 | **NF-REC-01** | Fiabilidad — Recuperabilidad | Durante ejecución de carga con 10 usuarios, ejecutar `docker stop postgres && docker start postgres`. Verificar integridad transaccional | Sin registros inconsistentes · Transacciones incompletas revertidas · Sistema operativo tras reinicio |
 | **NF-COMPAT-01** | Compatibilidad — Coexistencia en navegadores | Ejecutar la suite E2E completa (17 tests) en Chromium, Firefox y WebKit mediante `npx playwright test` | 100% de tests aprobados en los tres navegadores |
 
 ---
 
 ## 6. Métricas y Criterios de Aceptación
+
+* **SLA de Referencia (Baseline):** Las métricas P50 y P95 obtenidas bajo estrés se compararán contra una línea base en reposo de 1 usuario concurrente, donde el P95 esperado debe ser ≤ 500ms.
+* **Hardware de Certificación:** Dado que las pruebas de carga son relativas a la infraestructura, los resultados se certifican sobre una máquina base con mínimo 4 Cores CPU y 8GB RAM.
 
 ### Tabla de resultados a completar (Locust)
 
@@ -277,6 +280,17 @@ python manage.py runserver 0.0.0.0:8000
 
 ---
 
+## 7.5 Criterios de Entrada (Definition of Ready)
+
+De acuerdo con la teoría de pruebas de Spillner, la ejecución de este plan de pruebas no funcionales está condicionada al cumplimiento estricto de las siguientes precondiciones para evitar ejecuciones infructuosas:
+
+1. **Disponibilidad del Backend:** La API debe estar desplegada y respondiendo con HTTP 200 en el entorno localhost/VPS.
+2. **Disponibilidad de Datos (Seed):** El script generador `seed_masivo.py` (con ~100,000 registros para NF-VOL-01) debe haberse ejecutado exitosamente.
+3. **Cuentas Base:** Los usuarios semilla (`gerente1`, `vendedor1`, etc.) deben existir con la contraseña estandarizada `Admin123!`.
+4. **Infraestructura:** Las herramientas Locust y Pytest deben estar instaladas en la máquina host.
+
+---
+
 ## 8. Criterios de Salida
 
 ### Definition of Done para este plan
@@ -288,6 +302,16 @@ python manage.py runserver 0.0.0.0:8000
 - [ ] Tabla de métricas §6 completada con valores reales
 - [ ] Gráficas de rendimiento de Locust exportadas para el IEEE
 - [ ] Resultados documentados en el **Informe de Pruebas No Funcionales** (documento separado)
+
+---
+
+## 9. Gestión de Riesgos de Pruebas (IEEE 29119-3)
+
+| Riesgo del Proceso | Probabilidad | Impacto | Estrategia de Mitigación |
+| :--- | :--- | :--- | :--- |
+| **R1. Caída del entorno local:** El contenedor del backend colapsa durante la prueba sostenida con Locust, bloqueando la ejecución. | Media | Alto | Monitorización continua con `docker stats`; reinicio automático de contenedores en caso de fallo crítico. |
+| **R2. Cuello de botella de red:** La latencia inestable de la conexión Wi-Fi altera las métricas reales del software. | Alta | Medio | Ejecutar los workers de Locust en localhost (loopback) aislando el rendimiento del software de la latencia de la red externa. |
+| **R3. Ausencia de datos masivos:** El entorno no cuenta con el volumen de datos necesario, invalidando la prueba NF-VOL-01. | Baja | Alto | Automatizar la inyección de datos masivos como un Criterio de Entrada estricto antes de iniciar el cronograma. |
 
 ---
 
