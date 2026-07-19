@@ -1,10 +1,10 @@
 ### Plan de Pruebas de Sistema E2E
-**Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas
-**Sprint / Hito:** Sprint 4 (Hito 3)
-**Equipo:** La Machaca
-**Herramienta:** Playwright (TypeScript)
-**Versión:** 3.0 (Definitiva)
-**Estado:** 🟢 FINALIZADO Y CERRADO (19 de Julio de 2026)
+* **Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas
+* **Sprint / Hito:** Sprint 4 (Hito 3)
+* **Equipo:** La Machaca
+* **Herramienta:** Playwright (TypeScript)
+* **Versión:** 3.0 (Definitiva)
+* **Estado:** 🟢 FINALIZADO Y CERRADO (19 de Julio de 2026)
 
 ---
 
