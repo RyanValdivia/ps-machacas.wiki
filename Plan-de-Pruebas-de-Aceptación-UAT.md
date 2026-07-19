@@ -1,18 +1,10 @@
-# Plan de Pruebas de Aceptación — UAT (User Acceptance Testing)
-## RegistraMe — Sprint 4 (Hito 3)
-
----
-
-| Campo | Detalle |
-|---|---|
-| **Proyecto** | RegistraMe — Sistema de Gestión para Ópticas |
-| **Curso** | Pruebas de Software — EPIS-UNSA 2026-A |
-| **Sprint** | Sprint 4 / Hito 3 |
-| **Tipo de Prueba** | Pruebas de Aceptación — UAT (Prueba Beta Híbrida / Alpha Extendida) |
-| **Responsable de coordinación** | P3 Fabiana Francinet Pacheco Palo (@FabbPP) |
-| **Supervisor** | P1 Fernando Garambel Marin (@FernandoGarambelM) |
-| **Fecha de creación** | 08 de Julio de 2026 |
-| **Versión** | 1.0 |
+### Plan de Pruebas de Aceptación UAT
+**Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas
+**Sprint / Hito:** Sprint 4 (Hito 3)
+**Equipo:** La Machaca
+**Modo:** Prueba Beta Híbrida / Alpha Extendida
+**Versión:** 3.0 (Definitiva)
+**Estado:** 🟢 FINALIZADO Y CERRADO (19 de Julio de 2026)
 
 ---
 

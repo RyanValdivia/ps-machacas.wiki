@@ -1,18 +1,10 @@
-# Plan de Pruebas No Funcionales — Estrés, Carga y Seguridad
-## RegistraMe — Sprint 4 (Hito 3)
-
----
-
-| Campo | Detalle |
-|---|---|
-| **Proyecto** | RegistraMe — Sistema de Gestión para Ópticas |
-| **Curso** | Pruebas de Software — EPIS-UNSA 2026-A |
-| **Sprint** | Sprint 4 / Hito 3 |
-| **Tipo de Prueba** | Pruebas No Funcionales — Estrés/Carga (Locust) + Seguridad (pytest) |
-| **Herramientas** | Locust (Python) · pytest + DRF APIClient |
-| **Responsable** | P6 (@AjraHuacsoAnthony) — Estrés/Carga (6 tests) · P7 (@shanccom) — Seguridad/Compat (6 tests) · P2 (@RyanValdivia) — Recuperabilidad (1 test) |
-| **Fecha de creación** | 07 de Julio de 2026 |
-| **Versión** | 1.0 |
+### Plan de Pruebas No Funcionales
+**Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas
+**Sprint / Hito:** Sprint 4 (Hito 3)
+**Equipo:** La Machaca
+**Herramientas:** Locust (Python) · pytest
+**Versión:** 3.0 (Definitiva)
+**Estado:** 🟢 FINALIZADO Y CERRADO (19 de Julio de 2026)
 
 ---
 

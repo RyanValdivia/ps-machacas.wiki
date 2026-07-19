@@ -1,19 +1,10 @@
-# Plan de Pruebas de Sistema — Pruebas Funcionales E2E
-## RegistraMe — Sprint 4 (Hito 3)
-
----
-
-| Campo | Detalle |
-|---|---|
-| **Proyecto** | RegistraMe — Sistema de Gestión para Ópticas |
-| **Curso** | Pruebas de Software — EPIS-UNSA 2026-A |
-| **Sprint** | Sprint 4 / Hito 3 |
-| **Tipo de Prueba** | Pruebas de Sistema — End-to-End (E2E) Funcionales |
-| **Herramienta** | Playwright (TypeScript) |
-| **Responsables** | P4 (@Choflis) — POS y Caja · P5 (@DeniseHuacani) — Inventario y Clientes · P7 (@shanccom) — Autenticación |
-| **Fecha de creación** | 07 de Julio de 2026 |
-| **Versión** | 1.1 |
-| **Última modificación** | 19 de Julio de 2026 |
+### Plan de Pruebas de Sistema E2E
+**Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas
+**Sprint / Hito:** Sprint 4 (Hito 3)
+**Equipo:** La Machaca
+**Herramienta:** Playwright (TypeScript)
+**Versión:** 3.0 (Definitiva)
+**Estado:** 🟢 FINALIZADO Y CERRADO (19 de Julio de 2026)
 
 ---
 

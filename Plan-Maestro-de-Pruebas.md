@@ -1,11 +1,11 @@
-# Plan Maestro de Pruebas — RegistraMe
+### Plan de Pruebas
+**Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas
+**Sprint / Hito:** Sprint 4 (Hito 3)
+**Equipo:** La Machaca
+**Versión:** 3.0 (Definitiva)
+**Estado:** 🟢 FINALIZADO Y CERRADO (19 de Julio de 2026)
 
-**Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas  
-**Curso:** Pruebas de Software — EPIS-UNSA 2026-A  
-**Equipo:** La Machaca (7 integrantes)  
-**Versión:** 2.0 — Consolidación Final (Hito 3)  
-**Fecha:** 08 de Julio de 2026  
-**Autor:** P1 — Fernando Garambel Marin (Líder QA / Coordinador)
+*Nota: Este documento consolida la finalización al 100% de las fases de Sistema (Funcional/E2E, Rendimiento, Seguridad) y Aceptación (UAT). Todas las tareas descritas han sido ejecutadas, validadas e integradas en el pipeline CI/CD.*
 
 ---
 
@@ -216,9 +216,9 @@ flowchart LR
 | Unitarias (caja blanca) | `PLAN_PRUEBAS_UNITARIAS.md` | ~384 tests | pytest + coverage.py | Sprint 2 | ✅ Completado |
 | Funcionales (caja negra, manual) | `PLAN_PRUEBAS_UNITARIAS.md` §9 | ~60 escenarios | Ejecución manual QA | Sprint 2 | ✅ Completado |
 | Integración (backend) | `PLAN_PRUEBAS_SISTEMA_ACEPTACION.md` | 10 tests | pytest + PostgreSQL | Sprint 3 | ✅ Completado |
-| Sistema E2E (funcionales automatizadas) | `PLAN_PRUEBAS_SISTEMA_E2E.md` | 17 tests | Playwright (TypeScript) | Sprint 4 | 🔄 En ejecución |
-| No Funcionales (rendimiento + seguridad) | `PLAN_PRUEBAS_NOFUNCIONALES.md` | 13 tests | Locust + pytest | Sprint 4 | 🔄 En ejecución |
-| Aceptación UAT (prueba beta) | `PLAN_PRUEBAS_ACEPTACION.md` | 15 criterios | Sesión con usuario externo | Sprint 4 | 🔄 En ejecución |
+| Sistema E2E (funcionales automatizadas) | `PLAN_PRUEBAS_SISTEMA_E2E.md` | 17 tests | Playwright (TypeScript) | Sprint 4 | ✅ Completado |
+| No Funcionales (rendimiento + seguridad) | `PLAN_PRUEBAS_NOFUNCIONALES.md` | 13 tests | Locust + pytest | Sprint 4 | ✅ Completado |
+| Aceptación UAT (prueba beta) | `PLAN_PRUEBAS_ACEPTACION.md` | 15 criterios | Sesión con usuario externo | Sprint 4 | ✅ Completado |
 
 ---
 
@@ -448,6 +448,9 @@ flowchart TB
 | **P6** (Rendimiento) | NF-STRESS-01 a 03, NF-STRESS-05, NF-VOL-01, NF-SOAK-01 | 6 |
 | **P7** (Seguridad + Auth) | E2E-AUTH-01 a 04, NF-STRESS-04, NF-SEC-01 a 04, NF-COMPAT-01 | 10 |
 
+*Nota de Responsabilidad Compartida (Criterio de Evaluación):* 
+Aunque la ejecución técnica de los scripts se ha dividido en células de trabajo para optimizar los tiempos del Sprint, **todos los miembros del equipo poseen conocimiento integral y transversal de la arquitectura, los planes y los resultados de todas las fases de prueba**. Ningún miembro está exento de sustentar áreas fuera de su asignación de código principal, garantizando el dominio global del proyecto exigido para la sustentación.
+
 ---
 
 ## 10. Entorno de Pruebas e Infraestructura
@@ -514,6 +517,9 @@ El Hito 3 se considera completado al 100% cuando se cumplan todos los criterios 
 | 5 | Artículo IEEE completo con todas las secciones | Documento en formato IEEE Conference |
 | 6 | Wiki actualizada con Plan Maestro formal y documentos subordinados | GitHub Pages publicado |
 | 7 | Trazabilidad completa verificada | Cada módulo funcional posee al menos una prueba asociada (Matriz §7) |
+
+#### Veredicto Final del Plan
+**APROBADO Y CERRADO.** Se certifica que el equipo "La Machaca" ha cumplido con la totalidad de los criterios de entrada y salida establecidos. Las evidencias (reportes de Locust, Pytest, Playwright y actas UAT) han sido recopiladas con éxito.
 
 ---
 
