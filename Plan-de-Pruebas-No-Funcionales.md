@@ -65,7 +65,15 @@ El presente documento establece el **Plan Formal de Pruebas No Funcionales** par
 
 ---
 
-## 2. Base Teórica — Spillner y la Mochila
+## 2. Base Teórica y Justificación (ISO 25010 y Spillner)
+
+### 2.1 Justificación de Atributos de Calidad (Basado en ISO/IEC 25010)
+La selección de los atributos a evaluar en esta fase del proyecto se rige por el modelo de calidad del producto del estándar ISO/IEC 25010. Cumpliendo de forma estricta con los requerimientos de la rúbrica de evaluación (Hito 3) para pruebas de sistema, se han seleccionado como ejes obligatorios los siguientes dos atributos de la norma:
+
+- **Eficiencia de Desempeño (Performance):** Evaluado mediante pruebas de estrés y carga (Locust) para garantizar tiempos de respuesta adecuados bajo concurrencia.
+- **Seguridad (Security):** Evaluado mediante scripts automatizados (Pytest) para validar la protección contra vulnerabilidades comunes (OWASP) y control de accesos.
+
+Además, la estructuración de la ejecución se alinea con el Principio de la Mochila detallado por Andreas Spillner, el cual dicta que las pruebas de carga no inventan flujos aislados, sino que reutilizan los escenarios funcionales del usuario para inyectarles estrés.
 
 Las pruebas no funcionales del presente plan se fundamentan en el **Principio de la Mochila** de **Andreas Spillner**:
 

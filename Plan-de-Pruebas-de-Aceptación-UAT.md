@@ -50,6 +50,11 @@ La sesión UAT cubre los 15 escenarios de negocio más críticos del sistema Reg
 
 ## 2. Base Teórica — Pressman y la Prueba Beta
 
+### 2.1 Justificación de la Prueba de Aceptación (Basado en R. Pressman)
+A diferencia de las pruebas de sistema que realizan la "Verificación" (¿construimos bien el producto?), las Pruebas de Aceptación documentadas en este plan ejecutan la "Validación": es decir, responden a la pregunta de si construimos el producto correcto que satisface las necesidades reales del cliente.
+
+Siguiendo los principios de Ingeniería de Software de Roger Pressman, esta sesión se ejecuta bajo la modalidad de Prueba Beta Híbrida (Alpha Extendida) para adaptarse a las restricciones de entorno. Asimismo, se aplica el principio de Aceptación Condicional (Triaje); esto significa que si el sistema presenta problemas menores pero cumple con la operatividad crítica del negocio (11/12 criterios), el usuario puede aceptarlo bajo la condición de que el equipo desarrolle un parche correctivo (hotfix), garantizando que el software pueda entrar en operación sin demoras injustificadas.
+
 Las pruebas de aceptación del presente plan se fundamentan en **Roger Pressman (2010)**:
 
 > *"La validación responde a la pregunta: ¿construimos el producto correcto? La prueba beta debe realizarse por los usuarios finales en su propio entorno, no por los desarrolladores."*

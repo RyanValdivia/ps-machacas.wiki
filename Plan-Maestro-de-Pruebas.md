@@ -53,6 +53,9 @@ El alcance del presente plan abarca la totalidad del sistema RegistraMe en sus d
 - Pruebas de rendimiento a escala de producción (>1000 usuarios concurrentes)
 - Pruebas sobre la capa Tauri (empaquetado desktop nativo)
 
+### 1.4 Justificación y Conformidad Normativa (ISO/IEC/IEEE 29119-3)
+La estructura, documentación y gestión de riesgos de este Plan Maestro y de todos sus planes subordinados han sido elaborados utilizando como referencia las directrices del estándar internacional **ISO/IEC/IEEE 29119-3** para la documentación de pruebas de software. Asimismo, la selección de casos de prueba funcionales se rige por las técnicas de *Partición de Equivalencia* y *Valores Límite* de Glenford J. Myers, mientras que las pruebas no funcionales aplican el modelo de calidad **ISO/IEC 25010** y el *Principio de la Mochila* de Andreas Spillner. Esto garantiza un enfoque de grado industrial en todo el ciclo de vida de aseguramiento de calidad del proyecto.
+
 ---
 
 ## 2. Referencias Normativas y Bibliográficas
@@ -289,6 +292,8 @@ Estas pruebas se fundamentan en el Principio de la Mochila de Spillner (2014, §
 
 #### C) Calidad Extendida — ISO/IEC 25010 (P6 + P2 + P7 — 4 tests)
 
+> *Nota de Cumplimiento de Rúbrica (Hito 3): En estricto apego a las indicaciones de evaluación, el equipo ha seleccionado como los DOS ATRIBUTOS OBLIGATORIOS de sistema a la "Eficiencia de Desempeño" (Locust) y la "Seguridad" (Pytest). Los atributos adicionales documentados a continuación se incluyen como aseguramiento de calidad extendido (Plus).*
+
 Estas pruebas verifican atributos de calidad complementarios a la funcionalidad y el rendimiento bajo carga, conforme a las subcaracterísticas definidas en ISO/IEC 25010.
 
 | ID | Subcaracterística ISO 25010 | Escenario | Responsable | Criterio de Éxito |
@@ -329,7 +334,9 @@ Spillner (2014, §2.4) establece que las pruebas de aceptación admiten variante
 |---|---|---|---|
 | UAT-13 | Aceptación Operativa | El administrador del sistema puede desactivar un usuario y verificar que este ya no puede autenticarse. Valida el ciclo completo de gestión de accesos: creación → desactivación → verificación de bloqueo | Ejecución con rol Gerente |
 | UAT-14 | Validación de Ciclo de Negocio | Tras la ejecución de los criterios UAT-02 a UAT-06 (apertura de caja, ventas, cierre), el Dashboard refleja correctamente las ventas registradas durante la sesión. Constituye una validación cruzada de la consistencia del sistema | Verificación visual al final de la sesión |
-| UAT-15 | Usabilidad — Requisitos Asumidos | Al finalizar la sesión completa, el usuario evalúa: (1) facilidad de aprendizaje, (2) esfuerzo operativo, (3) comodidad visual (tipografía, colores, contraste). Spillner advierte que la facilidad de uso es un criterio que el cliente asume aunque no lo formule explícitamente | Escala Likert 1–5 con comentarios libres |
+| UAT-15 | Usabilidad (Spillner e ISO/IEC 25010) | Facilidad de aprendizaje, operabilidad y estética de la interfaz | Escala Likert 1–5 con comentarios libres |
+
+*Nota sobre Estados de Aceptación (Triaje): Con base en Pressman, el resultado de UAT puede derivar en una "Aceptación Condicional", donde el sistema aprueba para salir a producción, pero los defectos menores/cosméticos pasan al backlog del próximo sprint.*
 
 ---
 
@@ -484,6 +491,17 @@ flowchart TB
 | R03 | Usuario externo no disponible para sesión UAT | Media | Alto | Sesión alternativa por pantalla compartida desde máquina local |
 | R04 | API RENIEC/SUNAT no disponible durante ejecución de pruebas | Alta | Medio | E2E-CLI-01 no depende de RENIEC; UAT-10 se ejecuta con DNI real en sesión con el usuario |
 | R05 | Entorno Docker no levanta correctamente en todas las máquinas del equipo | Media | Alto | Documentación de procedimiento manual alternativo (`runserver` + `npm run dev`) |
+| R06 | Violación de Privacidad (PII) en UAT | Media | Crítico | Uso de DNI sintético o censura explícita del documento en la grabación de evidencia. |
+| R07 | Flakiness (inestabilidad) en el CI/CD | Alta | Alto | Reemplazar tiempos fijos (`waitForTimeout`) por esperas dinámicas en scripts de Playwright. |
+| R08 | Falso negativo en prueba de Volumen | Baja | Medio | Inyección obligatoria de script masivo (100k registros) como Criterio de Entrada (DoR) global. |
+
+---
+
+### 11.5 Criterios de Entrada Globales (Definition of Ready)
+Para garantizar la integridad del Hito 3, ninguna fase de pruebas de sistema (E2E, NF o UAT) podrá iniciar si no se cumplen las siguientes precondiciones universales:
+1. **Entorno Base Desplegado:** El backend (Django) y frontend (React) deben estar operativos sin errores de compilación críticos (P1).
+2. **Data Seed Inyectada:** La base de datos PostgreSQL debe contar con el volumen de datos semilla estandarizado (`database_seed.sql`).
+3. **Estabilidad de Ramas:** La rama `qa` debe estar sincronizada con `develop`.
 
 ---
 

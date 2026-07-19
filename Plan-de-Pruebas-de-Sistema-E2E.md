@@ -54,7 +54,13 @@ Las pruebas E2E cubren los cuatro flujos de negocio críticos del sistema:
 
 ---
 
-## 2. Base Teórica — Filosofía de Myers
+## 2. Base Teórica y Justificación (Filosofía de Myers)
+
+### 2.1 Justificación del Diseño de Casos de Prueba (Basado en G. J. Myers)
+El diseño de los escenarios funcionales E2E de este plan no se ha realizado de forma empírica o aleatoria. Se ha fundamentado estrictamente en la teoría de diseño de pruebas de caja negra establecida por Glenford J. Myers en su obra *The Art of Software Testing*. Para optimizar la cobertura y minimizar la redundancia de las pruebas, se aplicaron dos técnicas principales:
+
+- **Partición de Equivalencia (PE):** Se dividieron los datos de entrada en clases válidas e inválidas para reducir el número de casos de prueba necesarios sin comprometer la calidad.
+- **Análisis de Valores Límite (AVL):** Como establece Myers, la mayor cantidad de errores se ocultan en las fronteras de las condiciones de entrada. Por ello, se diseñaron pruebas específicas en los límites (ej. stock = 1, montos de abono = saldo exacto), asegurando que el sistema maneje correctamente los extremos.
 
 Las pruebas de sistema del presente plan se fundamentan en la filosofía de **Glenford Myers (2011)**, quien establece:
 
