@@ -1,9 +1,9 @@
 ### Plan de Pruebas
-**Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas
-**Sprint / Hito:** Sprint 4 (Hito 3)
-**Equipo:** La Machaca
-**Versión:** 3.0 (Definitiva)
-**Estado:** 🟢 FINALIZADO Y CERRADO (19 de Julio de 2026)
+* **Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas
+* **Sprint / Hito:** Sprint 4 (Hito 3)
+* **Equipo:** La Machaca
+* **Versión:** 3.0 (Definitiva)
+* **Estado:** 🟢 FINALIZADO Y CERRADO (19 de Julio de 2026)
 
 *Nota: Este documento consolida la finalización al 100% de las fases de Sistema (Funcional/E2E, Rendimiento, Seguridad) y Aceptación (UAT). Todas las tareas descritas han sido ejecutadas, validadas e integradas en el pipeline CI/CD.*
 
