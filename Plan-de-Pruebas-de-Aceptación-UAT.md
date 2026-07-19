@@ -8,7 +8,7 @@
 | **Proyecto** | RegistraMe — Sistema de Gestión para Ópticas |
 | **Curso** | Pruebas de Software — EPIS-UNSA 2026-A |
 | **Sprint** | Sprint 4 / Hito 3 |
-| **Tipo de Prueba** | Pruebas de Aceptación — UAT (Prueba Beta Formal) |
+| **Tipo de Prueba** | Pruebas de Aceptación — UAT (Prueba Beta Híbrida / Alpha Extendida) |
 | **Responsable de coordinación** | P3 Fabiana Francinet Pacheco Palo (@FabbPP) |
 | **Supervisor** | P1 Fernando Garambel Marin (@FernandoGarambelM) |
 | **Fecha de creación** | 08 de Julio de 2026 |

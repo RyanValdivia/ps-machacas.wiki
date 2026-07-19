@@ -151,7 +151,7 @@ La Partición de Equivalencia divide el dominio de entrada en **clases** donde t
 |---|---|---|---|
 | Tipos de montura (por material) | {Acetato, Metal, TR90, Titanio, Nylon, ...} (~100 variantes en catálogo) | Montura "PEGASUS" (Metal) en E2E-POS-02 | 99 variantes — el flujo de venta es idéntico independientemente del material |
 | Formas de pago | {Efectivo, Yape, Visa, Transferencia, Plin, Mixto} | Efectivo en E2E-POS-02; Parcial en E2E-POS-04 | 4 formas restantes — el endpoint `POST /api/sales/ventas/` procesa todas con la misma lógica de negocio |
-| Roles de usuario (por nivel de acceso) | Clase A: {Gerente(0), Supervisor(1)}, Clase B: {Cajero(2), Vendedor(2)}, Clase C: {Logística(3)}, Clase D: {Optómetra(4)} | `admin`(0) para Clase A, `vendedor1`(2) para Clase B | El rol Cajero no se prueba separadamente — comparte nivel 2 con Vendedor |
+| Roles de usuario (por nivel de acceso) | Clase A: {Gerente(0), Supervisor(1)}, Clase B: {Cajero(2), Vendedor(2)}, Clase C: {Logística(3)}, Clase D: {Optómetra(4)} | `gerente1`(0) para Clase A, `vendedor1`(2) para Clase B | El rol Cajero no se prueba separadamente — comparte nivel 2 con Vendedor |
 | Productos por categoría | {Monturas(~100 SKUs), Accesorios, Lunas personalizadas} | Una montura en E2E-POS-02, una luna en E2E-POS-03 | Las ~100 monturas individuales del catálogo no requieren pruebas separadas — pertenecen a la misma clase |
 | Tipos de comprobante | {Boleta, Factura, Nota de Venta} | Nota de Venta (generada automáticamente) | El flujo de generación es idéntico para los tres tipos |
 | Módulos funcionales del frontend | {POS, Inventario, Autenticación, Clientes/Recetas, Dashboard, Reportes, Configuración, Ventas} | Un representante E2E por cada módulo con flujo de negocio diferenciado | Los módulos sin lógica de negocio propia no requieren E2E separadas |
@@ -468,6 +468,7 @@ flowchart TB
 | Pruebas de seguridad | pytest + DRF APIClient |
 | CI/CD | GitHub Actions — job `e2e` en `deploy-qa.yml` |
 | Entorno local | Docker Compose (`infra/local/`) |
+| Entorno Beta (UAT) | Servidor VPS remoto / Ngrok para sesión con usuario final |
 | Datos de prueba | `database_seed.sql` (productos, usuarios, cajas) |
 | Reportes E2E | Playwright HTML (`playwright-report/`) |
 | Reportes de carga | Locust HTML (`backend/tests/stress/report_*.html`) |
@@ -476,9 +477,11 @@ flowchart TB
 
 | Usuario | Contraseña | Rol | Nivel | Clase PE |
 |---|---|---|---|---|
-| `admin` | `admin123` | GERENTE | 0 | Clase A |
-| `vendedor1` | `Admin123!` | VENDEDOR | 2 | Clase B |
+| `gerente1` | `Admin123!` | GERENTE | 0 | Clase A |
 | `cajero1` | `Admin123!` | CAJERO | 2 | Clase B |
+| `vendedor1` | `Admin123!` | VENDEDOR | 2 | Clase B |
+| `logistica1` | `Admin123!` | LOGÍSTICA | 3 | Clase C |
+| `optometra1` | `Admin123!` | OPTÓMETRA | 4 | Clase D |
 
 ---
 
