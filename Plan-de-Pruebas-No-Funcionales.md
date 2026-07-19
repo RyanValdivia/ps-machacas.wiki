@@ -1,11 +1,10 @@
 ### Plan de Pruebas No Funcionales
-**Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas
-**Sprint / Hito:** Sprint 4 (Hito 3)
-**Equipo:** La Machaca
-**Herramientas:** Locust (Python) · pytest
-**Versión:** 3.0 (Definitiva)
-**Estado:** 🟢 FINALIZADO Y CERRADO (19 de Julio de 2026)
-
+* **Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas
+* **Sprint / Hito:** Sprint 4 (Hito 3)
+* **Equipo:** La Machaca
+* **Herramientas:** Locust (Python) · pytest
+* **Versión:** 3.0 (Definitiva)
+* **Estado:** 🟢 FINALIZADO Y CERRADO (19 de Julio de 2026)
 ---
 
 ## Índice
