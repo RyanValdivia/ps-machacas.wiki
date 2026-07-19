@@ -185,7 +185,7 @@ _[COMPLETAR: Identificar riesgos que permanecen después de esta sesión UAT. Ej
 |---|---|
 | Mínimo 10 de 12 criterios validados (≥ 83.3 %) | SI |
 | Todos los criterios obligatorios cumplidos (UAT-01, UAT-02, UAT-03, UAT-06, UAT-08, UAT-12) | SI |
-| **Veredicto final UAT** | APROBADO    |
+| **Veredicto final UAT** | APROBADO CONDICIONALMENTE (Con Reservas)   |
 
 ---
 
@@ -193,7 +193,7 @@ _[COMPLETAR: Identificar riesgos que permanecen después de esta sesión UAT. Ej
 
 | ID Incidente | UAT asociado | Severidad | Descripción | Pasos para reproducir | Comportamiento esperado | Comportamiento observado | Estado |
 |--------------|--------------|-----------|-------------|-----------------------|-------------------------|--------------------------|--------|
-| INC-001 | UAT-09 (Gerente gestiona usuarios) | Alta | El sistema permite intentar crear usuarios con correos duplicados sin validación previa | 1. Ir a Configuración → Usuarios 2. Crear un usuario nuevo con un correo ya registrado 3. Guardar | El sistema debería validar la unicidad del correo y mostrar un mensaje de error antes de guardar | El sistema guarda el intento y muestra error solo después, sin advertencia clara en el formulario | Abierto |
+| INC-001 | UAT-09 (Gerente gestiona usuarios) | Media | El sistema permite intentar crear usuarios con correos duplicados sin validación previa | 1. Ir a Configuración → Usuarios 2. Crear un usuario nuevo con un correo ya registrado 3. Guardar | El sistema debería validar la unicidad del correo y mostrar un mensaje de error antes de guardar | El sistema guarda el intento y muestra error solo después, sin advertencia clara en el formulario | Abierto |
 
 
 **Total de incidentes detectados:** 1
@@ -261,6 +261,8 @@ _[COMPLETAR: Identificar riesgos que permanecen después de esta sesión UAT. Ej
 | Navegador web | Brave |
 | Sistema operativo del usuario | Windows 11 |
 
+El sistema fue desplegado en un servidor temporal (VPS/Ngrok) y la usuaria accedió a través de su propia computadora e interactuó directamente con la plataforma, cumpliendo con los criterios formales de una Prueba Beta.
+
 ---
 
 ## 10. Observaciones Textuales del Usuario
@@ -309,11 +311,12 @@ En términos generales, el usuario destacó la **utilidad del sistema para la ge
 | EVID-008 | Imagen | Screenshot — UAT-07: Dashboard de reportes | ![image](https://hackmd.io/_uploads/H1gZYUTmfg.png) | P3 |
 | EVID-009 | Imagen | Screenshot — UAT-08: Gestión de inventario | ![image](https://hackmd.io/_uploads/rJpmYUTmMe.png) | P3 |
 | EVID-010 | Imagen | Screenshot — UAT-09: Gestión de usuarios | ![image](https://hackmd.io/_uploads/SJPtKUpXGx.png) | P3 |
-| EVID-011 | Imagen | Screenshot — UAT-10: Consulta RENIEC | ![image](https://hackmd.io/_uploads/SJ7R58TmMl.png) | P3 |
+| EVID-011 | Imagen | Screenshot — UAT-10: Consulta RENIEC | ![image](https://hackmd.io/_uploads/H1MUAY54fl.png) | P3 |
 | EVID-012 | Imagen | Screenshot — UAT-11: Anulación de venta | ![image](https://hackmd.io/_uploads/Sycgs8amMg.png) | P3 |
 | EVID-013 | Imagen | Screenshot — UAT-12: Acceso restringido | ![image](https://hackmd.io/_uploads/HkTGj86Xzl.png) | P3 |
 | EVID-014 | Documento | Confirmación escrita del usuario (WhatsApp / correo) | ![image](https://hackmd.io/_uploads/ry-UoU6Xfe.png) | P3 |
 
+Nota: En estricto apego a las normativas de Privacidad de Datos (PII), el documento de identidad en EVID-011 ha sido censurado.
 
 ### 11.2 Estado de recopilación
 
@@ -379,5 +382,8 @@ En términos generales, el usuario destacó la **utilidad del sistema para la ge
 | Usuario vendedor | `usuario` / `1234567 |SI |
 | Producto de prueba | "PEGASUS" — montura en stock | SI |
 | Caja disponible | 33 | SI |
-| DNI de prueba | 29653072 | SI |
+| DNI de prueba | 29****** | SI |
+
+
+*Nota: En estricto apego a las normativas de Privacidad de Datos (PII), el documento de identidad ha sido ofuscado en este documento público.*
 
