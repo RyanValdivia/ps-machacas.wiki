@@ -273,22 +273,22 @@ La inclusión de esta ruta responde al principio de PE: el módulo de Prescripci
 
 Estas pruebas se fundamentan en el Principio de la Mochila de Spillner (2014, §5.3): las pruebas no funcionales no diseñan flujos nuevos, sino que toman los flujos funcionales ya especificados en el catálogo E2E y miden su comportamiento bajo condiciones extremas de concurrencia.
 
-| ID | Tipo | Escenario (flujo funcional base) | Usuarios | Duración | Criterio de Éxito |
-|---|---|---|---|---|---|
-| NF-STRESS-01 | Estrés | Flujo E2E-POS-02 × 50 usuarios concurrentes | 50 | 2 min | P95 ≤ 3s · Error rate < 5% |
-| NF-STRESS-02 | Carga | Flujo E2E-INV-02 × 100 usuarios con filtros | 100 | 3 min | P95 ≤ 2s · 0 timeouts |
-| NF-STRESS-03 | Race Condition | 10 usuarios comprando producto con stock = 1 | 10 | 30 seg | Exactamente 1 venta exitosa · Stock final = 0 |
-| NF-STRESS-04 | Pico de carga | Flujo E2E-AUTH-01 × 100 logins simultáneos | 100 | 1 min | P95 ≤ 2s · 100% tokens válidos |
-| NF-STRESS-05 | Carga sostenida | Dashboard × 20 gerentes × 5 minutos | 20 | 5 min | P95 ≤ 5s · Sin degradación de memoria |
+| ID | Tipo | Escenario | Justificación Operativa (Spillner) | Métricas a Capturar | Criterio de Éxito |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **NF-STRESS-01** | Estrés | 50 usuarios concurrentes creando ventas (2 min) | Flujo core de mayor frecuencia diaria en la óptica (Ley de Pareto). | Throughput (req/s), P95 latencia | P95 ≤ 3s, Error rate < 5% |
+| **NF-STRESS-02** | Carga | 100 usuarios buscando productos con filtros combinados | Escenario de mayor costo computacional (consultas complejas de DB). | Latencia, queries/s | P95 ≤ 2s, 0 timeouts |
+| **NF-STRESS-03** | Race Condition | 10 usuarios intentando comprar el mismo producto (stock=1) | Condición de carrera en límite transaccional (Punto crítico de corrupción de datos). | Stock final en BD | Exactamente 1 venta exitosa, stock final = 0 |
+| **NF-STRESS-04** | Pico | 100 logins simultáneos simulando inicio de jornada | Simulación del "Morning Spike" (pico de carga al abrir la óptica a las 9:00 AM). | Tokens emitidos/s | P95 ≤ 2s, 100% tokens válidos |
+| **NF-STRESS-05** | Carga Sostenida | 20 gerentes consultando dashboard durante 5 minutos | Detección de fugas de memoria (Memory leaks) en queries de agregación pesadas. | Latencia promedio, uso de RAM | P95 ≤ 5s, sin memory leaks |
 
 #### B) Seguridad — pytest (P7 — 4 tests)
 
-| ID | Tipo | Escenario | Criterio de Éxito |
-|---|---|---|---|
-| NF-SEC-01 | Autenticación | Acceso a 5 endpoints protegidos sin token JWT | HTTP 401 en todos |
-| NF-SEC-02 | Autorización RBAC | Vendedor (nivel 2) accede a endpoints de Gerente (nivel 0) | HTTP 403 Forbidden |
-| NF-SEC-03 | Token expirado | Uso de access token expirado para acceso a recursos protegidos | HTTP 401 · Refresh token opera correctamente |
-| NF-SEC-04 | Inyección SQL | 4 payloads maliciosos en campo `search` de productos | Sin HTTP 500 · Django ORM sanitiza las consultas |
+| ID | Tipo | Escenario | Vector de Riesgo (OWASP API 2023) | Criterio de Éxito |
+| :--- | :--- | :--- | :--- | :--- |
+| **NF-SEC-01** | Autenticación | Acceder a endpoints sin token JWT | **OWASP API2:2023** (Broken Authentication). | HTTP 401 Unauthorized |
+| **NF-SEC-02** | Autorización | Vendedor (nivel 2) accede a endpoint de Gerente | **OWASP API1:2023** (BOLA - Broken Object Level Authorization). | HTTP 403 Forbidden |
+| **NF-SEC-03** | Expiración | Usar access token expirado | Mitigación de secuestro de sesión (Session Hijacking). | HTTP 401, refresh token operativo |
+| **NF-SEC-04** | Inyección | Payload SQL injection en búsquedas ('; DROP TABLE--) | **OWASP API3:2023** (Injection). Validación del ORM. | Respuesta normal, sin HTTP 500 |
 
 #### C) Calidad Extendida — ISO/IEC 25010 (P6 + P2 + P7 — 4 tests)
 
@@ -309,32 +309,25 @@ La selección de NF-VOL-01 responde a la prescripción de Spillner (2014, §5.3.
 
 ### 6.3 Pruebas de Aceptación UAT — 15 criterios
 
-#### Matriz de Validación UAT — Criterios Funcionales
+#### Matriz de Validación UAT Completa
 
-| ID | Rol | Historia de Usuario | Criterio de Aceptación |
-|---|---|---|---|
-| UAT-01 | Vendedor | Iniciar sesión para acceder al sistema | Login con credenciales válidas y redirección al Dashboard en menos de 5 segundos |
-| UAT-02 | Cajero | Abrir caja para comenzar a registrar ventas | Apertura con monto inicial S/100; el Punto de Venta queda habilitado |
-| UAT-03 | Vendedor | Registrar una venta de monturas | Carrito muestra productos, precio y total; genera comprobante al confirmar pago |
-| UAT-04 | Vendedor | Registrar una venta con lunas personalizadas | Configuración de material, tipo y características con actualización dinámica del precio |
-| UAT-05 | Vendedor | Registrar pagos parciales (adelantos) | Cálculo de saldo pendiente; el pago puede completarse en otro momento |
-| UAT-06 | Cajero | Cerrar caja al final del turno | Balance del turno: ventas registradas, monto esperado vs. declarado, diferencia calculada |
-| UAT-07 | Gerente | Visualizar reportes de ventas | Dashboard con gráficas de ventas por día, vendedor y caja, con datos actualizados |
-| UAT-08 | Logística | Gestionar el inventario de productos | Alta, búsqueda y filtrado de productos con stock en tiempo real |
-| UAT-09 | Gerente | Gestionar usuarios del sistema | CRUD de usuarios con asignación de roles y niveles de acceso funcional |
-| UAT-10 | Vendedor | Consultar datos del cliente por DNI | Consulta a RENIEC con autocompletado de nombres |
-| UAT-11 | Vendedor | Anular una venta registrada por error | Devolución de stock y marca de la venta como ANULADA con motivo obligatorio |
-| UAT-12 | Gerente | Impedir acceso no autorizado | Un usuario con rol Vendedor no puede acceder a Reportes ni Configuración |
-
-#### Criterios de Aceptación Extendidos — Variantes de Spillner (§2.4)
-
-Spillner (2014, §2.4) establece que las pruebas de aceptación admiten variantes complementarias a la validación funcional del usuario final. Los siguientes criterios responden a estas variantes:
-
-| ID | Variante de Aceptación | Criterio | Método de verificación |
-|---|---|---|---|
-| UAT-13 | Aceptación Operativa | El administrador del sistema puede desactivar un usuario y verificar que este ya no puede autenticarse. Valida el ciclo completo de gestión de accesos: creación → desactivación → verificación de bloqueo | Ejecución con rol Gerente |
-| UAT-14 | Validación de Ciclo de Negocio | Tras la ejecución de los criterios UAT-02 a UAT-06 (apertura de caja, ventas, cierre), el Dashboard refleja correctamente las ventas registradas durante la sesión. Constituye una validación cruzada de la consistencia del sistema | Verificación visual al final de la sesión |
-| UAT-15 | Usabilidad (Spillner e ISO/IEC 25010) | Facilidad de aprendizaje, operabilidad y estética de la interfaz | Escala Likert 1–5 con comentarios libres |
+| ID | Justificación de Negocio (Pressman) / Variante | Criterio de Aceptación | Validado (Sí/No) | Firma/Observaciones |
+| :--- | :--- | :--- | :--- | :--- |
+| **UAT-01** | **Punto de entrada crítico:** sin esto, el sistema es inoperable para la óptica. | El sistema permite login con credenciales válidas y redirige al Dashboard | | |
+| **UAT-02** | **Precondición financiera estricta** para iniciar las operaciones diarias. | Al abrir caja con monto inicial, el sistema habilita el Punto de Venta | | |
+| **UAT-03** | **Core Business Value:** Proceso principal de generación de ingresos. | El carrito muestra productos, precios, calcula totales y genera comprobante | | |
+| **UAT-04** | **Complejidad de precios:** Validación del producto de mayor complejidad (lógica de negocio profunda). | Permite configurar tipo y material de luna con actualización dinámica del precio | | |
+| **UAT-05** | **Gestión de deuda:** Soporte a la casuística financiera recurrente y de alto riesgo. | El sistema calcula el saldo pendiente y permite completar el pago en otro momento | | |
+| **UAT-06** | **Prevención de fraude** y cuadre de liquidez real del negocio. | El cierre muestra balance esperado vs declarado, alertando diferencias | | |
+| **UAT-07** | **Toma de decisiones:** Validación de los datos clave para el nivel gerencial. | Dashboard muestra gráficas de ventas por día, vendedor y caja actualizadas | | |
+| **UAT-08** | **Prevención de pérdida de activos:** Control del recurso más valioso de la óptica. | Permite agregar, buscar y filtrar productos mostrando stock en tiempo real | | |
+| **UAT-09** | **Control operativo:** Delegación segura de responsabilidades a empleados. | CRUD de usuarios con asignación estricta de roles y niveles de acceso | | |
+| **UAT-10** | **Eficiencia operativa:** Ahorro de tiempo en el onboarding de clientes. | Al ingresar un DNI, consulta RENIEC y autocompleta nombres automáticamente | | |
+| **UAT-11** | **Excepción de negocio crítica:** Manejo de reembolsos y restauraciones de inventario. | Anulación devuelve stock exacto y marca venta como ANULADA con motivo | | |
+| **UAT-12** | **Segregación de Funciones (SoD)** para máxima seguridad operativa interna. | Un usuario nivel Vendedor no puede acceder a Reportes ni Configuración | | |
+| **UAT-13** | **Seguridad Operativa (Spillner):** Validación de ciclo de vida completo de accesos. | El administrador puede desactivar un usuario y verificar que este pierde el acceso | | |
+| **UAT-14** | **Confiabilidad de Datos (Spillner):** Validación cruzada de consistencia del sistema. | Tras registrar ventas, el Dashboard refleja exactamente el balance de la sesión | | |
+| **UAT-15** | **Usabilidad (ISO 25010):** Facilidad de aprendizaje y operabilidad en entorno real. | Evaluación positiva en escala Likert 1–5 con comentarios cualitativos libres | | |
 
 *Nota sobre Estados de Aceptación (Triaje): Con base en Pressman, el resultado de UAT puede derivar en una "Aceptación Condicional", donde el sistema aprueba para salir a producción, pero los defectos menores/cosméticos pasan al backlog del próximo sprint.*
 

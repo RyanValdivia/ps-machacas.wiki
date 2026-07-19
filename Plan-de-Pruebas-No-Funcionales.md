@@ -184,6 +184,11 @@ Django REST Framework usa **Django ORM** para todas las consultas, lo que propor
 
 ## 5. Catálogo de Casos de Prueba No Funcionales
 
+##### Justificación de los Escenarios Seleccionados
+A diferencia de las pruebas funcionales que usan Partición de Equivalencia y Valores Límite, la selección de estos casos no funcionales se justifica así:
+1. **Casos de Estrés:** Justificados mediante el *Principio de la Mochila de Spillner*. No se inventaron flujos nuevos; se tomaron las Rutas Críticas Funcionales y se les inyectó carga para garantizar operatividad.
+2. **Casos de Seguridad:** Justificados bajo el atributo de *Seguridad de la ISO/IEC 25010*, enfocándose en el mapeo directo de vulnerabilidades OWASP API Top 10 (2023).
+
 ### 5.1 Pruebas de Estrés y Carga
 
 **Responsable:** P6 (@AjraHuacsoAnthony) — NF-STRESS-01, 02, 03, 05 | P7 (@shanccom) — NF-STRESS-04

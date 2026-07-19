@@ -122,6 +122,9 @@ Las pruebas de aceptación del presente plan se fundamentan en **Roger Pressman 
 
 > **Instrucciones para completar:** La columna "Validado" se marca ✅ si el usuario confirma que el criterio se cumple, ❌ si no se cumple (anotar el defecto en "Observaciones").
 
+##### Justificación de los Criterios Seleccionados
+La selección de estos escenarios se fundamenta en la teoría de validación de negocio de *Roger Pressman*. Representan estrictamente la "Ruta Crítica del Negocio"; si estos flujos fallan, la óptica es inoperable. Se priorizó el valor comercial y financiero por encima de configuraciones secundarias.
+
 | ID | Rol del Usuario | Historia de Usuario | Criterio de Aceptación | Pasos a ejecutar por el usuario | Validado | Observaciones del Usuario |
 |---|---|---|---|---|---|---|
 | **UAT-01** | Vendedor | Como **vendedor**, quiero iniciar sesión para acceder al sistema | El sistema permite login con credenciales válidas y redirige al Dashboard en menos de 5 segundos | 1. Abrir el sistema 2. Ingresar usuario y contraseña 3. Clic en "Entrar" | ⬜ | |
