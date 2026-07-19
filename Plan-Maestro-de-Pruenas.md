@@ -1,4 +1,4 @@
-### Plan de Pruebas de Sistema
+### Plan Maestro de Pruenas
 * **Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas
 * **Sprint / Hito:** Sprint 4 (Hito 3)
 * **Equipo:** La Machaca
