@@ -70,7 +70,7 @@ Las pruebas de aceptación del presente plan se fundamentan en **Roger Pressman 
 | **¿Quién la hace?** | El equipo de desarrollo | El usuario final real |
 | **¿Dónde?** | En el entorno del desarrollador | En el entorno del usuario |
 | **¿Qué busca?** | Defectos antes de liberar al usuario | Validar que el software cumple las expectativas del negocio |
-| **En este proyecto** | Las pruebas E2E y de integración | **Esta sesión UAT (híbrida si es local)** |
+| **En este proyecto** | Las pruebas E2E y de integración | **Prueba Beta Híbrida (Alpha Extendida)**: Se realizará en el VPS (Producción). Si por fuerza mayor se usa localhost por Google Meet, se asume teóricamente como Alpha Extendida guiada. |
 
 ---
 
@@ -140,7 +140,7 @@ Spillner (2014, §2.4) establece que las pruebas de aceptación admiten variante
 |---|---|---|---|---|---|---|
 | **UAT-13** | Gerente | **Aceptación Operativa** | El administrador puede desactivar un usuario y verificar que este ya no puede autenticarse. Valida el ciclo completo: creación → desactivación → verificación de bloqueo | 1. Ir a Configuración → Usuarios 2. Seleccionar usuario creado en UAT-09 3. Desactivar/suspender usuario 4. Intentar login con ese usuario | ⬜ | |
 | **UAT-14** | Gerente | **Validación de Ciclo de Negocio** | Tras la ejecución de UAT-02 a UAT-06, el Dashboard refleja correctamente las ventas registradas durante la sesión. Validación cruzada de consistencia del sistema | 1. Ir a Dashboard 2. Verificar que las ventas registradas en la sesión aparecen en las gráficas 3. Comparar totales | ⬜ | |
-| **UAT-15** | Todos | **Usabilidad — Requisitos Asumidos** | El usuario evalúa la facilidad de uso del sistema tras la sesión completa | Al finalizar la sesión, responder: (1) Facilidad de aprendizaje (1–5), (2) Esfuerzo operativo (1–5), (3) Comodidad visual: tipografía, colores, contraste (1–5). Comentarios libres | ⬜ | |
+| **UAT-15** | Todos | **Usabilidad (Spillner e ISO/IEC 25010)**<br>*Atributo normativo:* Facilidad de aprendizaje, operabilidad y estética de la interfaz. | El usuario evalúa la facilidad de uso del sistema tras la sesión completa | Al finalizar la sesión, responder: (1) Facilidad de aprendizaje (1–5), (2) Esfuerzo operativo (1–5), (3) Comodidad visual: tipografía, colores, contraste (1–5). Comentarios libres | ⬜ | |
 
 ---
 
@@ -154,6 +154,14 @@ Spillner (2014, §2.4) establece que las pruebas de aceptación admiten variante
 | Pagos y Anulaciones | UAT-05 o UAT-11 deben validarse (al menos uno) |
 | Aceptación Extendida | UAT-13, UAT-14 y UAT-15 son complementarios; su validación refuerza la calidad del proceso |
 | **Resultado global** | Mínimo 10 de 12 criterios funcionales (UAT-01 a UAT-12) para considerar el UAT aprobado. Los criterios extendidos (UAT-13 a UAT-15) se documentan independientemente del resultado global |
+
+##### Estados de Aceptación del Sistema (Basado en Pressman)
+Según la teoría de Ingeniería de Software de Roger Pressman, el resultado final de la sesión UAT se clasificará en uno de los siguientes tres estados formales:
+* **Aceptación Total:** Se cumplen los criterios mínimos, sin defectos o con observaciones menores.
+* **Aceptación Condicional (Triaje de Defectos):** Se cumplen los criterios mínimos, pero se detectan defectos que se clasificarán mediante triaje:
+  * *Defectos Bloqueantes:* Impiden el flujo crítico de negocio. Se requiere un *Hotfix* inmediato.
+  * *Defectos Cosméticos/Medios:* Errores visuales o administrativos. Se envían al Backlog del próximo sprint y el software se acepta con reservas.
+* **Rechazo:** No se alcanza el mínimo de criterios funcionales, impidiendo la operatividad del negocio.
 
 ---
 
@@ -174,6 +182,10 @@ Spillner (2014, §2.4) establece que las pruebas de aceptación admiten variante
 - **URL de prueba:** Sistema desplegado en VPS o corriendo localmente en máquina de P3 compartida por Google Meet.
 - **Herramienta de Grabación:** Google Meet, Zoom u OBS Studio configurado para grabar toda la sesión de validación.
 
+##### ⚠️ Protocolo de Privacidad y Manejo de PII (Personally Identifiable Information)
+Para la ejecución del caso **UAT-10 (Consulta RENIEC)** durante la sesión grabada, queda estrictamente prohibido el uso de un documento de identidad real del usuario u otra persona sin su consentimiento expreso. 
+* **Mitigación:** El usuario deberá utilizar un "DNI de prueba". Si el usuario ingresa un DNI real propio, el equipo se compromete a censurar/difuminar ese fragmento de pantalla en el Anexo y grabaciones.
+
 ---
 
 ## 7. Registro de Evidencias
@@ -189,7 +201,15 @@ Las siguientes evidencias deben recopilarse durante la sesión:
 
 ---
 
-## 8. Criterios de Salida y Firma
+## 8. Criterios de Entrada (Definition of Ready)
+La sesión de UAT con el usuario externo está estrictamente condicionada a:
+1. **Entorno Estable:** El sistema debe estar desplegado en el servidor Beta/VPS y sin errores bloqueantes (P1/P2).
+2. **Datos Semilla (Seed):** La base de datos debe contener los usuarios de prueba activos (`gerente1`, `vendedor1`).
+3. **Disponibilidad:** Confirmación de asistencia del usuario externo para una sesión ininterrumpida.
+
+---
+
+## 9. Criterios de Salida y Firma
 
 ### Definition of Done para este plan
 
@@ -210,4 +230,12 @@ Las siguientes evidencias deben recopilarse durante la sesión:
 > *"Yo, [Nombre del usuario], confirmo haber participado en la sesión de validación del sistema RegistraMe el día [fecha], y valido que los criterios marcados como aprobados en la Matriz UAT cumplen con mis expectativas de negocio."*
 
 Esta confirmación puede recibirse por mensaje de WhatsApp, correo electrónico o firma en documento digital. **Adjuntarla como evidencia al informe.**
+
+---
+
+## 10. Gestión de Riesgos de Pruebas UAT (IEEE 29119-3)
+| Riesgo del Proceso | Probabilidad | Impacto | Estrategia de Mitigación |
+| :--- | :--- | :--- | :--- |
+| **R1. Caída del Entorno Beta:** El servidor VPS colapsa durante la sesión. | Baja | Crítico | Mantener un entorno localhost de contingencia levantado con la misma data seed. |
+| **R2. Datos Contaminados:** Pruebas previas ensuciaron el inventario. | Alta | Medio | Ejecutar el script `database_seed.sql` para limpiar la BD exactamente 1 hora antes de la sesión. |
 
