@@ -56,6 +56,22 @@ En esta sección se presentan las evidencias obtenidas durante la ejecución de 
 
 ## 3.1. Pruebas de Estrés y Carga
 
+### Resumen de métricas (P6 — @AjraHuacsoAnthony)
+
+| ID | Usuarios | Duración | P50 | P95 | P99 | Error Rate | RPS | Estado |
+|----|:--------:|:--------:|----:|----:|----:|:----------:|----:|:------:|
+| NF-STRESS-01 | 50 | 2 min | 310 ms | 720 ms | 11 s | 0 % | 10.6 | Aprobado |
+| NF-STRESS-02 | 100 | 3 min | 15 s | 46 s | 49 s | 0 % | 4.7 | No aprobado |
+| NF-STRESS-03 | 10 | 7 s | 3.7 s | 3.8 s | N/A | 0 % | 2.7 | Aprobado |
+| NF-STRESS-05 | 20 | 5 min | 5 s | 11 s | 18 s | 0 % | 0.95 | No aprobado |
+| NF-SPIKE-01 | 200 | 6 min | N/A | 91 s | 102 s | 0 % | 2.9 | No aprobado |
+| NF-VOL-01 | 50 | 3 min | 15 s | 33 s | 39 s | 0 % | 2.6 | No aprobado |
+| NF-SOAK-01 | 5 | 30 min | 270 ms | 1 s | 1.6 s | 0 % | 1.3 | Aprobado |
+
+El P95 de NF-STRESS-01 corresponde al endpoint `POST /api/sales/ventas/`. En NF-STRESS-03, los usuarios completan un intento y Locust finaliza en unos 7 s. El P95 de NF-STRESS-05 corresponde a `estadisticas_dashboard`. En NF-SPIKE-01, el P95 de 91 s corresponde a la fase de pico.
+
+Reportes HTML en `backend/tests/stress/report_*.html`.
+
 ### 3.1.1. NF-STRESS-01: Ventas Concurrentes
 
 **Objetivo**
@@ -109,32 +125,38 @@ class VentasConcurrentesUser(HttpUser):
 **Ejecución**
 
 ```bash
-locust -f tests/stress/locustfile_pos.py --tags NF-STRESS-01 \
-       --users 50 --spawn-rate 10 --run-time 2m \
-       --html tests/stress/report_pos.html --headless \
-       --host http://localhost:8000
+cd backend/tests/stress
+.\run.ps1 -Test 01 -Mode headless
 ```
 
 **Evidencia**
 
-**Figura X.** Ejecución de la prueba NF-STRESS-01 en Locust.
+**Figura 1.** Configuración de la prueba NF-STRESS-01 en Locust.
 
-> *Aquí insertar la captura del dashboard de Locust.*
+*(Insertar captura: Locust UI, 50 users, spawn 10, host localhost:8000.)*
+
+**Figura 2.** Resultados de la prueba NF-STRESS-01 al finalizar.
+
+*(Insertar captura: Statistics/Charts al finalizar o reporte report_stress_01.html.)*
 
 **Resultados**
 
 | Métrica | Valor |
 |---------|------:|
-| Solicitudes ejecutadas | Por determinar |
-| Solicitudes fallidas | Por determinar |
-| P95 | Por determinar |
-| Error Rate | Por determinar |
-| Throughput (RPS) | Por determinar |
-| Estado | Por determinar |
+| Duración | 2 min |
+| Solicitudes ejecutadas (total) | 1 273 |
+| Solicitudes fallidas | 0 |
+| P50 | 310 ms |
+| P95 (global) | 4 900 ms |
+| P95 (`POST /api/sales/ventas/ [NF-STRESS-01]`) | 720 ms |
+| P99 | 11 000 ms |
+| Error Rate | 0 % |
+| Throughput (RPS) | 10.6 req/s |
+| Estado | Aprobado |
 
 **Conclusión**
 
-*Pendiente de redactar tras la ejecución de la prueba.*
+Con 50 usuarios concurrentes durante 2 minutos, el endpoint de creación de ventas registró 1 190 solicitudes exitosas sin fallos (error rate 0 %). El P95 del POST de ventas fue 720 ms, por debajo del criterio de 3 s del plan. El P95 global incluye logins y recargas de pool; la evaluación se basa en el endpoint de ventas. El escenario cumple NF-STRESS-01.
 
 ### 3.1.2. NF-STRESS-02: Búsquedas Concurrentes
 
@@ -191,32 +213,42 @@ El script `seed_masivo.py` utiliza Django ORM para crear productos con 34 marcas
 **Ejecución**
 
 ```bash
-locust -f tests/stress/locustfile_inventory.py \
-       --users 100 --spawn-rate 10 --run-time 3m \
-       --html tests/stress/report_inventory.html --headless \
-       --host http://localhost:8000
+python tests/stress/seed_masivo.py --count 1000
+
+cd backend/tests/stress
+.\run.ps1 -Test 02 -Mode headless
 ```
 
 **Evidencia**
 
-**Figura X.** Ejecución de la prueba NF-STRESS-02 en Locust.
+**Figura 3.** Configuración de la prueba NF-STRESS-02 en Locust.
 
-> *Aquí insertar la captura del dashboard de Locust.*
+*(Insertar captura: Locust UI, 100 users, spawn 10, tras seed de 1 000 productos.)*
+
+**Figura 4.** Resultados de la prueba NF-STRESS-02 al finalizar.
+
+*(Insertar captura: Statistics/Charts o reporte report_stress_02.html.)*
 
 **Resultados**
 
 | Métrica | Valor |
 |---------|------:|
-| Solicitudes ejecutadas | Por determinar |
-| Solicitudes fallidas | Por determinar |
-| P95 | Por determinar |
-| Timeouts | Por determinar |
-| Throughput (RPS) | Por determinar |
-| Estado | Por determinar |
+| Duración | 2 min 59 s |
+| Solicitudes ejecutadas (total) | 835 |
+| Solicitudes fallidas | 0 |
+| P50 | 15 000 ms |
+| P95 (global) | 46 000 ms |
+| P95 búsqueda variada | 44 000 ms |
+| P95 búsqueda por marca | 45 000 ms |
+| P95 paginación | 46 000 ms |
+| Timeouts | 0 |
+| Error Rate | 0 % |
+| Throughput (RPS) | 4.7 req/s |
+| Estado | No aprobado |
 
 **Conclusión**
 
-*Pendiente de redactar tras la ejecución de la prueba.*
+La prueba con 100 usuarios sobre un catálogo de 1 000+ productos no registró fallos ni timeouts (error rate 0 %), pero las latencias de búsqueda superaron el criterio P95 ≤ 2 s: el percentil 95 global fue 46 s. El sistema permanece funcional bajo carga, pero no cumple el objetivo de tiempo de respuesta para NF-STRESS-02.
 
 ### 3.1.3. NF-STRESS-03: Condición de Carrera del Stock
 
@@ -298,37 +330,47 @@ ORDER BY p."prodCod" DESC;
 **Ejecución**
 
 ```bash
-locust -f tests/stress/locustfile_pos.py --tags NF-STRESS-03 \
-       --users 10 --spawn-rate 10 --run-time 30s \
-       --html tests/stress/report_pos.html --headless \
-       --host http://localhost:8000
-
-python tests/stress/seed_masivo.py --verificar-stock
+cd backend/tests/stress
+.\setup_nf03.ps1
+.\run.ps1 -Test 03 -Mode headless
+python seed_masivo.py --verificar-stock
 ```
 
 **Evidencia**
 
-**Figura X.** Ejecución de la prueba NF-STRESS-03 en Locust.
+**Figura 5.** Configuración de la prueba NF-STRESS-03 en Locust.
 
-> *Aquí insertar la captura del dashboard de Locust.*
+*(Insertar captura: Locust UI, 10 users, tras setup_nf03.ps1.)*
 
-**Figura Y.** Resultado de la consulta SQL de verificación de stock.
+**Figura 6.** Resultados de la prueba NF-STRESS-03 al finalizar.
 
-> *Aquí insertar la captura de la salida de seed_masivo.py --verificar-stock.*
+*(Insertar captura: Statistics o reporte report_stress_03.html.)*
+
+**Figura 7.** Verificación de stock final en base de datos.
+
+*(Insertar captura: salida de seed_masivo.py --verificar-stock, prodStock=0, ventas=1.)*
 
 **Resultados**
 
 | Métrica | Valor esperado | Valor obtenido |
 |---------|:--------------:|:--------------:|
-| Ventas exitosas (HTTP 201) | 1 | Por determinar |
-| Ventas rechazadas (HTTP 400) | 9 | Por determinar |
-| Otros errores | 0 | Por determinar |
-| Stock final del producto | 0 | Por determinar |
-| Estado | - | Por determinar |
+| Duración de la corrida | 30 s (máx.) | 7 s |
+| Intentos POST race condition | 10 | 10 |
+| Ventas exitosas (HTTP 201) | 1 | 1 |
+| Ventas rechazadas (HTTP 400) | 9 | 9 |
+| Otros errores | 0 | 0 |
+| P50 (`POST … [NF-STRESS-03-race]`) | N/A | 3 700 ms |
+| P95 (`POST … [NF-STRESS-03-race]`) | N/A | 3 800 ms |
+| Stock final del producto (prodCod 100020) | 0 | 0 |
+| Ventas registradas en BD | 1 | 1 |
+| Error Rate (Locust) | N/A | 0 % |
+| Estado | Aprobado | Aprobado |
+
+Los 10 usuarios ejecutan un único intento de compra y se detienen; Locust finaliza en unos 7 s, antes del límite de 30 s configurado.
 
 **Conclusión**
 
-*Pendiente de redactar tras la ejecución de la prueba.*
+Tras corregir el filtrado de clases de usuario en `locustfile_pos.py`, la re-ejecución registró 10 intentos concurrentes sobre el producto 100020 (stock inicial = 1). Locust reportó 1 venta exitosa y 9 rechazadas por stock insuficiente, con 0 % de error rate (los HTTP 400 se contabilizan como respuesta válida). La verificación SQL confirmó stock final = 0 y 1 venta registrada. El escenario cumple el criterio de integridad de stock para NF-STRESS-03.
 
 ### 3.1.4. NF-STRESS-04: Pico de 100 Logins Simultáneos
 
@@ -358,7 +400,7 @@ Estado | No aprobado
 
 **Conclusión**
 
-Durante la ejecución del escenario NF-STRESS-04 se procesaron **81 707** solicitudes de autenticación con un **throughput de 12.7 solicitudes por segundo**. Sin embargo, el sistema presentó un **17 % de solicitudes fallidas** y un **P95 de 8 800 ms**, valores que superan los criterios de aceptación establecidos en el Plan de Pruebas No Funcionales (P95 ≤ 2 s y Error Rate < 1 %). Por ello, el escenario **no cumple** con los requisitos de rendimiento definidos para un pico de 100 inicios de sesión simultáneos.
+Durante la ejecución del escenario NF-STRESS-04 se procesaron 2 528 solicitudes de autenticación con un throughput de 13.3 req/s. El sistema presentó 421 solicitudes fallidas (16.7 %) y un P95 de 7 400 ms, por encima de los criterios del plan (P95 ≤ 2 s, Error Rate < 1 %). El escenario no cumple los requisitos de rendimiento. Responsable: P7 (@shanccom).
 
 ### 3.1.5. NF-STRESS-05: Carga Sostenida del Dashboard
 
@@ -407,34 +449,40 @@ class DashboardConcurrenteUser(HttpUser):
 **Ejecución**
 
 ```bash
-locust -f tests/stress/locustfile_pos.py --tags NF-STRESS-05 \
-       --users 25 --spawn-rate 5 --run-time 5m \
-       --html tests/stress/report_pos.html --headless \
-       --host http://localhost:8000
+cd backend/tests/stress
+.\run.ps1 -Test 05 -Mode headless
 ```
 
 **Evidencia**
 
-**Figura X.** Ejecución de la prueba NF-STRESS-05 en Locust.
+**Figura 8.** Configuración de la prueba NF-STRESS-05 en Locust.
 
-> *Aquí insertar la captura del dashboard de Locust.*
+*(Insertar captura: Locust UI, 20 users, spawn 5.)*
+
+**Figura 9.** Resultados de la prueba NF-STRESS-05 al finalizar.
+
+*(Insertar captura: Statistics/Charts o reporte report_stress_05.html.)*
 
 **Resultados**
 
 | Métrica | Valor |
 |---------|------:|
-| Solicitudes ejecutadas | Por determinar |
-| Solicitudes fallidas | Por determinar |
-| P95 (dashboard) | Por determinar |
-| P95 (ventas del día) | Por determinar |
-| P95 (creación de ventas) | Por determinar |
-| Error Rate | Por determinar |
-| Throughput (RPS) | Por determinar |
-| Estado | Por determinar |
+| Duración | 4 min 59 s |
+| Solicitudes ejecutadas (total) | 283 |
+| Solicitudes fallidas | 0 |
+| P50 | 5 000 ms |
+| P95 (global) | 13 000 ms |
+| P95 (`estadisticas_dashboard`) | 11 000 ms |
+| P95 (`ventas/del_dia`) | 18 000 ms |
+| P95 (creación de ventas) | 7 200 ms |
+| P99 | 18 000 ms |
+| Error Rate | 0 % |
+| Throughput (RPS) | 0.95 req/s |
+| Estado | No aprobado |
 
 **Conclusión**
 
-*Pendiente de redactar tras la ejecución de la prueba.*
+Durante 5 minutos con 20 usuarios consultando el dashboard y generando ventas, el sistema mantuvo 0 % de error rate (283 solicitudes sin fallos). El P95 del dashboard fue 11 s, por encima del criterio de 5 s. Las consultas a ventas del día presentaron P95 de 18 s. No cumple el objetivo de latencia del dashboard bajo carga sostenida.
 
 ### 3.1.6. NF-SPIKE-01: Pico y Persistencia
 
@@ -484,32 +532,45 @@ Cada respuesta se registra en la fase correspondiente utilizando `_classify_phas
 **Ejecución**
 
 ```bash
-locust -f tests/stress/locustfile_spike.py \
-       --users 200 --spawn-rate 7 --run-time 6m \
-       --html tests/stress/report_spike.html --headless \
-       --host http://localhost:8000
+cd backend/tests/stress
+.\run.ps1 -Test spike -Mode headless
 ```
 
 **Evidencia**
 
-**Figura X.** Ejecución de la prueba NF-SPIKE-01 en Locust.
+**Figura 15.** Configuración de la prueba NF-SPIKE-01 en Locust.
 
-> *Aquí insertar la captura del dashboard de Locust.*
+*(Insertar captura: Locust UI, 200 users, spawn 7.)*
+
+**Figura 16.** Resultados de NF-SPIKE-01 al finalizar.
+
+*(Insertar captura: Statistics/Charts o reporte report_spike.html.)*
 
 **Resultados**
 
 | Métrica | Fase Rampa (0-45s) | Fase Pico (45s-6m) |
 |---------|:------------------:|:------------------:|
-| Solicitudes ejecutadas | Por determinar | Por determinar |
-| Solicitudes fallidas | Por determinar | Por determinar |
-| P95 | Por determinar | Por determinar |
-| Error Rate | Por determinar | Por determinar |
-| Throughput (RPS) | Por determinar | Por determinar |
-| Estado | Por determinar | Por determinar |
+| Solicitudes ejecutadas | 8 | 616 |
+| Solicitudes fallidas | 0 | 0 |
+| P95 | 24 991 ms | 91 165 ms |
+| Error Rate | 0 % | 0 % |
+| Throughput (RPS) | — | 2.85 (global) |
+| Estado | No aprobado (P95 pico) |
+
+| Métrica global | Valor |
+|----------------|------:|
+| Duración total | 6 min |
+| Solicitudes totales | 1 024 |
+| P95 global | 102 000 ms |
+| P95 búsquedas (SPIKE) | 91 000 ms |
+| P95 ventas (SPIKE) | 73 000 ms |
+| P95 dashboard (SPIKE) | 105 000 ms |
+| Error Rate | 0 % |
+| Sistema caído | No |
 
 **Conclusión**
 
-*Pendiente de redactar tras la ejecución de la prueba.*
+La prueba de pico con 200 usuarios demostró que el sistema siguió respondiendo (1 024 solicitudes, 0 % de error rate, sin caída). El P95 en fase de pico fue 91 s, por encima del criterio de 8 s. La latencia pasó de 25 s en rampa a 91 s en pico. Cumple resiliencia; no cumple latencia en pico.
 
 ---
 
@@ -728,51 +789,48 @@ class VolumeTestUser(HttpUser):
 **Preparación**
 
 ```bash
-# Generar catálogo de 100,000 productos
 python tests/stress/seed_masivo.py --count 100000
-```
 
-**Ejecución**
-
-```bash
-# Prueba de volumen (catálogo de 100k)
-locust -f tests/stress/locustfile_volume.py \
-       --users 50 --spawn-rate 10 --run-time 3m \
-       --html tests/stress/report_volume.html --headless \
-       --host http://localhost:8000
-
-# Línea base (catálogo normal ~1000, ejecutar con BD sin los 100k)
-locust -f tests/stress/locustfile_volume.py \
-       --users 50 --spawn-rate 10 --run-time 3m \
-       --html tests/stress/report_volume_baseline.html --headless \
-       --host http://localhost:8000 --tag baseline
+cd backend/tests/stress
+.\run.ps1 -Test vol -Mode headless
+.\run.ps1 -Test vol-base -Mode headless
 ```
 
 **Evidencia**
 
-**Figura X.** Ejecución de la prueba NF-VOL-01 en Locust (catálogo de 100k).
+**Figura 10.** Configuración de la prueba NF-VOL-01 en Locust (catálogo masivo).
 
-> *Aquí insertar la captura del dashboard de Locust.*
+*(Insertar captura: Locust UI, 50 users, tras seed de 100 000 productos.)*
 
-**Figura Y.** Ejecución de la prueba NF-VOL-01 línea base (catálogo ~1000).
+**Figura 11.** Resultados de NF-VOL-01 al finalizar (catálogo masivo).
 
-> *Aquí insertar la captura del dashboard de Locust.*
+*(Insertar captura: Statistics/Charts o reporte report_volume.html.)*
+
+**Figura 11b.** Línea base NF-VOL-01 (búsqueda por marca).
+
+*(Insertar captura: reporte report_volume_baseline.html.)*
+
+La línea base se ejecutó sobre el mismo catálogo masivo, limitada a búsqueda por marca.
 
 **Resultados**
 
-| Métrica | Catálogo ~1000 (base) | Catálogo 100,000 (volumen) | Variación |
+| Métrica | Catálogo ~1000 (base) | Catálogo 100 000 (volumen) | Variación |
 |---------|:---------------------:|:--------------------------:|:---------:|
-| Solicitudes ejecutadas | Por determinar | Por determinar | - |
-| P95 global | Por determinar | Por determinar | - |
-| P95 búsqueda pesada | Por determinar | Por determinar | - |
-| P95 filtros combinados | Por determinar | Por determinar | - |
-| P95 paginación profunda | Por determinar | Por determinar | - |
-| Error Rate | Por determinar | Por determinar | - |
-| Estado | Por determinar | Por determinar | - |
+| Solicitudes ejecutadas | 913 | 473 | -49 % |
+| P50 | 6 200 ms | 15 000 ms | +142 % |
+| P95 global | 25 000 ms | 33 000 ms | +32 % |
+| P95 búsqueda por marca | 8 400 ms | 28 000 ms | +233 % |
+| P95 búsqueda genérica | N/A | 26 000 ms | — |
+| P95 filtros combinados | N/A | 31 000 ms | — |
+| P95 solo filtros | N/A | 35 000 ms | — |
+| P95 paginación profunda | N/A | 21 000 ms | — |
+| Error Rate | 0 % | 0 % | — |
+| Throughput (RPS) | 5.1 | 2.6 | -49 % |
+| Estado | No aprobado | No aprobado | - |
 
 **Conclusión**
 
-*Pendiente de redactar tras la ejecución de la prueba.*
+Con 100 000 productos, el P95 global (33 s) supera el umbral de 3 s del plan. La línea base de búsqueda por marca registró P95 de 8.4 s (913 solicitudes), frente a 28 s en la suite completa sobre 100k. Ambas corridas tuvieron 0 % de error rate. NF-VOL-01 no cumple el criterio temporal.
 
 ### 3.3.2. NF-SOAK-01: Estabilidad bajo Uso Prolongado
 
@@ -829,55 +887,82 @@ El monitoreo de memoria se realiza externamente mediante `docker stats` en una t
 **Ejecución**
 
 ```bash
-# Terminal 1: Monitoreo de recursos
+# Terminal 1
 docker stats --format "table {{.Name}}\t{{.MemUsage}}\t{{.CPUPerc}}"
 
-# Terminal 2: Prueba de resistencia
-locust -f tests/stress/locustfile_soak.py \
-       --users 5 --spawn-rate 1 --run-time 30m \
-       --html tests/stress/report_soak.html --headless \
-       --host http://localhost:8000
+# Terminal 2
+cd backend/tests/stress
+.\run.ps1 -Test soak -Mode headless
 ```
 
 **Evidencia**
 
-**Figura X.** Ejecución de la prueba NF-SOAK-01 en Locust.
+**Figura 12.** Configuración de la prueba NF-SOAK-01 en Locust.
 
-> *Aquí insertar la captura del dashboard de Locust.*
+*(Insertar captura: Locust UI, 5 users, duración 30 min.)*
 
-**Figura Y.** Monitoreo de memoria con docker stats durante la prueba.
+**Figura 13.** Resultados de NF-SOAK-01 al finalizar.
 
-> *Aquí insertar la captura de docker stats mostrando el consumo de memoria.*
+*(Insertar captura: Statistics/Charts o reporte report_soak.html.)*
+
+**Figura 14.** Monitoreo de memoria con docker stats.
+
+*(Insertar captura: docker stats durante la prueba.)*
 
 **Resultados**
 
-| Ventana | Tiempo | Requests | P95 (ms) | Avg (ms) | Max (ms) | Fallos |
-|:-------:|:------:|:--------:|:--------:|:--------:|:--------:|:------:|
-| 1 (0-5 min) | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar |
-| 2 (5-10 min) | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar |
-| 3 (10-15 min) | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar |
-| 4 (15-20 min) | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar |
-| 5 (20-25 min) | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar |
-| 6 (25-30 min) | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar | Por determinar |
+| Ventana | Tiempo | Requests (aprox.) | P95 (ms) | Avg (ms) | Max P95 (ms) | Fallos |
+|:-------:|:------:|:-------------------:|:--------:|:--------:|:------------:|:------:|
+| 1 (0-5 min) | 20:35–20:40 | ~385 | 1 128 | 717 | 3 100 | 0 |
+| 2 (5-10 min) | 20:40–20:45 | ~385 | 816 | 521 | 2 800 | 0 |
+| 3 (10-15 min) | 20:45–20:50 | ~385 | 790 | 479 | 1 700 | 0 |
+| 4 (15-20 min) | 20:50–20:55 | ~385 | 678 | 447 | 2 100 | 0 |
+| 5 (20-25 min) | 20:55–21:00 | ~385 | 557 | 416 | 1 100 | 0 |
+| 6 (25-30 min) | 21:00–21:05 | ~388 | 589 | 394 | 1 200 | 0 |
 
 | Métrica global | Valor |
 |----------------|------:|
-| Solicitudes totales | Por determinar |
-| P95 global | Por determinar |
-| Degradación (P95 ventana 1 vs 6) | Por determinar |
-| Crecimiento de memoria | Por determinar |
-| Estado | Por determinar |
+| Duración | 29 min 58 s |
+| Solicitudes totales | 2 313 |
+| P50 global | 270 ms |
+| P95 global | 1 000 ms |
+| P99 global | 1 600 ms |
+| Degradación (P95 ventana 1 vs 6) | -48 % (1 128 ms a 589 ms) |
+| Error Rate | 0 % |
+| Throughput (RPS) | 1.3 req/s |
+| Crecimiento de memoria | No documentado (sin captura docker stats) |
+| Estado | Aprobado |
 
 **Conclusión**
 
-*Pendiente de redactar tras la ejecución de la prueba.*
+Durante 30 minutos con 5 usuarios ejecutando búsqueda, venta y dashboard, el sistema procesó 2 313 solicitudes con 0 % de error rate. El P95 disminuyó entre la primera y la última ventana de 5 minutos (1 128 ms a 589 ms). El P95 global (1 s) cumple el criterio de estabilidad. No se adjuntó evidencia de memoria con docker stats (Figura 14).
 
 ### 3.3.3. NF-REC-01: Recuperabilidad
 
-- **Objetivo**
-- **Evidencia**
-- **Resultados**
-- **Conclusión**
+**Objetivo**
+
+Verificar la capacidad del sistema para recuperarse tras una interrupción abrupta del servicio PostgreSQL durante carga concurrente, preservando la integridad transaccional (sin stock negativo ni ventas inconsistentes).
+
+**Implementación**
+
+Escenario automatizado en el pipeline CI (`deploy-qa.yml`): carga Locust con 10 usuarios, `docker stop` del contenedor PostgreSQL, espera 30 s, `docker start`, verificación HTTP 200 en login y consulta SQL (`verify_nf_rec_01.sql`).
+
+**Evidencia**
+
+*(Insertar evidencia del artifact CI nf-rec-01-evidence: logs Postgres, login tras reinicio, verify_nf_rec_01.sql.)*
+
+**Resultados**
+
+| Métrica | Valor |
+|---------|-------|
+| Responsable | P2 (@RyanValdivia) |
+| Ejecución local | No realizada por P6 |
+| Evidencia | Pipeline QA / artifact `nf-rec-01-evidence` |
+| Estado | *Pendiente de integrar por P2* |
+
+**Conclusión**
+
+*Pendiente de redactar por P2 tras validar el artifact de CI.*
 
 ### 3.3.4. NF-COMPAT-01: Compatibilidad entre Navegadores
 **Objetivo**
@@ -888,15 +973,11 @@ Validar la correcta coexistencia y el funcionamiento del sistema en los principa
 
 > *Figura. Ejecución de la prueba E2E en Playwright mostrando la falla de redirección.*
 
-![Evidencia Playwright](
-<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/996f73a9-c67a-488e-ac95-8ee52636213f" />
-)
+<img width="1280" height="720" alt="Evidencia Playwright auth-roles" src="https://github.com/user-attachments/assets/996f73a9-c67a-488e-ac95-8ee52636213f" />
 
-> *Evidencia multimedia: A continuación, el video de la ejecución (`.webm`) generado automáticamente por Playwright donde el sistema no redirige correctamente al usuario, provocando el timeout.*
+> *Evidencia multimedia: video `.webm` de Playwright (timeout por redirección).*
 
-![Video de ejecución](
-[74e8e6321b2bae504c866555ac7ec31a3a37b5eb.webm](https://github.com/user-attachments/assets/c6fd97d8-19a6-4fb6-9f50-fd2975b6b99a)
-)
+[Video de ejecución Playwright](https://github.com/user-attachments/assets/c6fd97d8-19a6-4fb6-9f50-fd2975b6b99a)
 
 
 **Resultados**
@@ -913,4 +994,4 @@ A continuación, se presentan los resultados obtenidos tras ejecutar la suite co
 
 Se ejecutó la suite de pruebas en los entornos disponibles (Chromium y Firefox), logrando una alta tasa de aprobación. Ambos navegadores fallaron **únicamente en el mismo escenario** (bloqueo de rutas no autorizadas para usuarios de nivel 2). Debido a que el comportamiento es idéntico en ambos motores, se concluye que **no existen defectos de compatibilidad frontend**. El error detectado corresponde a un defecto funcional de la aplicación (o de la aserción de la prueba) y no a un problema de interpretación del navegador. 
 
-Por otro lado, la ejecución local en WebKit se vio interrumpida por la ausencia de librerías nativas requeridas por Playwright en el sistema operativo anfitrión. Su validación definitiva se apoya en el pipeline de Integración Continua (QA), el cual sí aprovisiona dichas dependencias (`ubuntu-latest`).
+Por otro lado, la ejecución local en WebKit se vio interrumpida por la ausencia de librerías nativas requeridas por Playwright en el sistema operativo anfitrión. Su validación definitiva se apoya en el pipeline de Integración Continua (QA), el cual aprovisiona dichas dependencias (`ubuntu-latest`).
