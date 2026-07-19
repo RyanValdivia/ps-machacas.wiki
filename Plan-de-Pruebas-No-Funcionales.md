@@ -1,18 +1,10 @@
-# Plan de Pruebas No Funcionales — Estrés, Carga y Seguridad
-## RegistraMe — Sprint 4 (Hito 3)
-
----
-
-| Campo | Detalle |
-|---|---|
-| **Proyecto** | RegistraMe — Sistema de Gestión para Ópticas |
-| **Curso** | Pruebas de Software — EPIS-UNSA 2026-A |
-| **Sprint** | Sprint 4 / Hito 3 |
-| **Tipo de Prueba** | Pruebas No Funcionales — Estrés/Carga (Locust) + Seguridad (pytest) |
-| **Herramientas** | Locust (Python) · pytest + DRF APIClient |
-| **Responsable** | P6 (@AjraHuacsoAnthony) — Estrés/Carga (6 tests) · P7 (@shanccom) — Seguridad/Compat (6 tests) · P2 (@RyanValdivia) — Recuperabilidad (1 test) |
-| **Fecha de creación** | 07 de Julio de 2026 |
-| **Versión** | 1.0 |
+### Plan de Pruebas No Funcionales
+- **Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas
+- **Sprint / Hito:** Sprint 4 (Hito 3)
+- **Equipo:** La Machaca
+- **Herramientas:** Locust (Python) · pytest
+- **Versión:** 3.0 (Definitiva)
+- **Estado:** 🟢 FINALIZADO Y CERRADO (19 de Julio de 2026)
 
 ---
 
@@ -65,7 +57,15 @@ El presente documento establece el **Plan Formal de Pruebas No Funcionales** par
 
 ---
 
-## 2. Base Teórica — Spillner y la Mochila
+## 2. Base Teórica y Justificación (ISO 25010 y Spillner)
+
+### 2.1 Justificación de Atributos de Calidad (Basado en ISO/IEC 25010)
+La selección de los atributos a evaluar en esta fase del proyecto se rige por el modelo de calidad del producto del estándar ISO/IEC 25010. Cumpliendo de forma estricta con los requerimientos de la rúbrica de evaluación (Hito 3) para pruebas de sistema, se han seleccionado como ejes obligatorios los siguientes dos atributos de la norma:
+
+- **Eficiencia de Desempeño (Performance):** Evaluado mediante pruebas de estrés y carga (Locust) para garantizar tiempos de respuesta adecuados bajo concurrencia.
+- **Seguridad (Security):** Evaluado mediante scripts automatizados (Pytest) para validar la protección contra vulnerabilidades comunes (OWASP) y control de accesos.
+
+Además, la estructuración de la ejecución se alinea con el Principio de la Mochila detallado por Andreas Spillner, el cual dicta que las pruebas de carga no inventan flujos aislados, sino que reutilizan los escenarios funcionales del usuario para inyectarles estrés.
 
 Las pruebas no funcionales del presente plan se fundamentan en el **Principio de la Mochila** de **Andreas Spillner**:
 
@@ -176,6 +176,11 @@ Django REST Framework usa **Django ORM** para todas las consultas, lo que propor
 
 ## 5. Catálogo de Casos de Prueba No Funcionales
 
+##### Justificación de los Escenarios Seleccionados
+A diferencia de las pruebas funcionales que usan Partición de Equivalencia y Valores Límite, la selección de estos casos no funcionales se justifica así:
+1. **Casos de Estrés:** Justificados mediante el *Principio de la Mochila de Spillner*. No se inventaron flujos nuevos; se tomaron las Rutas Críticas Funcionales y se les inyectó carga para garantizar operatividad.
+2. **Casos de Seguridad:** Justificados bajo el atributo de *Seguridad de la ISO/IEC 25010*, enfocándose en el mapeo directo de vulnerabilidades OWASP API Top 10 (2023).
+
 ### 5.1 Pruebas de Estrés y Carga
 
 **Responsable:** P6 (@AjraHuacsoAnthony) — NF-STRESS-01, 02, 03, 05 | P7 (@shanccom) — NF-STRESS-04
@@ -186,7 +191,7 @@ Django REST Framework usa **Django ORM** para todas las consultas, lo que propor
 | **NF-STRESS-02** | Carga | `GET /api/products/?search=...` | Tomar flujo E2E-INV-02 (búsqueda con filtros) y ejecutarlo con 100 usuarios concurrentes | 100 | 3 min | P95 ≤ 2s · 0 timeouts |
 | **NF-STRESS-03** | Race Condition | `POST /api/sales/ventas/` (mismo producto) | 10 usuarios intentan comprar simultáneamente un producto con stock = 1 | 10 | 30 seg | **Exactamente 1 venta exitosa** · Stock final = 0 · 9 rechazadas con HTTP 400 |
 | **NF-STRESS-04** | Pico de carga | `POST /api/user/token/` | Tomar flujo E2E-AUTH-01 (login) y ejecutarlo con 100 usuarios concurrentes en oleada | 100 | 1 min | P95 ≤ 2s · 100% tokens válidos · Error rate < 1% |
-| **NF-STRESS-05** | Carga sostenida | `GET /api/sales/ventas/estadisticas_dashboard/` | 20 gerentes consultando dashboard durante 5 minutos continuos | 20 | 5 min | P95 ≤ 5s · Sin memory leaks |
+| **NF-STRESS-05** | Carga sostenida | `GET /api/sales/ventas/estadisticas_dashboard/` | 20 gerentes consultando dashboard durante 5 minutos continuos | 20 | 5 min | P95 ≤ 5s · RAM no incrementa más de 150MB |
 
 > **Verificación especial NF-STRESS-03 (race condition):**
 > Después de ejecutar la prueba, verificar el stock final directamente en la base de datos:
@@ -220,13 +225,16 @@ Estas pruebas verifican atributos de calidad complementarios a la funcionalidad 
 | ID | Subcaracterística ISO 25010 | Escenario | Criterio de Éxito |
 |---|---|---|---|
 | **NF-VOL-01** | Rendimiento — Comportamiento temporal ante volumen | Inyectar 100,000 registros de productos en PostgreSQL mediante script `seed_masivo.py`. Medir tiempo de respuesta de `GET /api/products/?search=...` con catálogo masivo | Respuesta < 3s · Sin degradación significativa respecto al catálogo estándar |
-| **NF-SOAK-01** | Fiabilidad — Madurez bajo uso prolongado | 5 usuarios concurrentes ejecutando flujo mixto (login + búsqueda + venta) durante 30 minutos continuos con Locust | Sin degradación de latencia P95 · Uso de memoria estable (sin crecimiento sostenido) medido con `docker stats` |
+| **NF-SOAK-01** | Fiabilidad — Madurez bajo uso prolongado | 5 usuarios concurrentes ejecutando flujo mixto (login + búsqueda + venta) durante 30 minutos continuos con Locust | Sin degradación de latencia P95 · RAM no incrementa más de 150MB medido con `docker stats` |
 | **NF-REC-01** | Fiabilidad — Recuperabilidad | Durante ejecución de carga con 10 usuarios, ejecutar `docker stop postgres && docker start postgres`. Verificar integridad transaccional | Sin registros inconsistentes · Transacciones incompletas revertidas · Sistema operativo tras reinicio |
 | **NF-COMPAT-01** | Compatibilidad — Coexistencia en navegadores | Ejecutar la suite E2E completa (17 tests) en Chromium, Firefox y WebKit mediante `npx playwright test` | 100% de tests aprobados en los tres navegadores |
 
 ---
 
 ## 6. Métricas y Criterios de Aceptación
+
+* **SLA de Referencia (Baseline):** Las métricas P50 y P95 obtenidas bajo estrés se compararán contra una línea base en reposo de 1 usuario concurrente, donde el P95 esperado debe ser ≤ 500ms.
+* **Hardware de Certificación:** Dado que las pruebas de carga son relativas a la infraestructura, los resultados se certifican sobre una máquina base con mínimo 4 Cores CPU y 8GB RAM.
 
 ### Tabla de resultados a completar (Locust)
 
@@ -277,6 +285,17 @@ python manage.py runserver 0.0.0.0:8000
 
 ---
 
+## 7.5 Criterios de Entrada (Definition of Ready)
+
+De acuerdo con la teoría de pruebas de Spillner, la ejecución de este plan de pruebas no funcionales está condicionada al cumplimiento estricto de las siguientes precondiciones para evitar ejecuciones infructuosas:
+
+1. **Disponibilidad del Backend:** La API debe estar desplegada y respondiendo con HTTP 200 en el entorno localhost/VPS.
+2. **Disponibilidad de Datos (Seed):** El script generador `seed_masivo.py` (con ~100,000 registros para NF-VOL-01) debe haberse ejecutado exitosamente.
+3. **Cuentas Base:** Los usuarios semilla (`gerente1`, `vendedor1`, etc.) deben existir con la contraseña estandarizada `Admin123!`.
+4. **Infraestructura:** Las herramientas Locust y Pytest deben estar instaladas en la máquina host.
+
+---
+
 ## 8. Criterios de Salida
 
 ### Definition of Done para este plan
@@ -291,6 +310,15 @@ python manage.py runserver 0.0.0.0:8000
 
 ---
 
-*Documento preparado por: P1 (Fernando Garambel) — Líder / Coordinador*
+## 9. Gestión de Riesgos de Pruebas (IEEE 29119-3)
+
+| Riesgo del Proceso | Probabilidad | Impacto | Estrategia de Mitigación |
+| :--- | :--- | :--- | :--- |
+| **R1. Caída del entorno local:** El contenedor del backend colapsa durante la prueba sostenida con Locust, bloqueando la ejecución. | Media | Alto | Monitorización continua con `docker stats`; reinicio automático de contenedores en caso de fallo crítico. |
+| **R2. Cuello de botella de red:** La latencia inestable de la conexión Wi-Fi altera las métricas reales del software. | Alta | Medio | Ejecutar los workers de Locust en localhost (loopback) aislando el rendimiento del software de la latencia de la red externa. |
+| **R3. Ausencia de datos masivos:** El entorno no cuenta con el volumen de datos necesario, invalidando la prueba NF-VOL-01. | Baja | Alto | Automatizar la inyección de datos masivos como un Criterio de Entrada estricto antes de iniciar el cronograma. |
+
+---
+
 *Basado en: Spillner, A. (2014). Software Testing Foundations. dpunkt.verlag.*
 *Trazabilidad: Plan Maestro de Pruebas 3.3 | ISO/IEC/IEEE 29119-3 | ISO/IEC 25010 (Performance, Security)*

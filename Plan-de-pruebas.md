@@ -1,512 +1,107 @@
-# Plan de Pruebas - RegistraMe
-
-**Proyecto:** RegistraMe: Sistema de Gestión Integral para Ópticas  
-**Curso:** Pruebas de Software — EPIS-UNSA 2026-A  
-**Equipo:** La Machaca  
-**Versión:** 2.0  
-**Fecha:** 08 de Julio de 2026  
-**Autor:** Equipo de Calidad La Machaca  
-**Coordinador:** P1: Fernando Garambel Marin  
-
----
+# Plan de Pruebas
 
 ## Índice
 
-1. [Propósito y Alcance](#1-propósito-y-alcance)
-2. [Referencias Normativas y Bibliográficas](#2-referencias-normativas-y-bibliográficas)
-3. [Objeto Bajo Prueba — Arquitectura de RegistraMe](#3-objeto-bajo-prueba--arquitectura-de-registrame)
-4. [Estrategia de Selección y Descarte de Casos de Prueba](#4-estrategia-de-selección-y-descarte-de-casos-de-prueba)
-5. [Niveles de Prueba y Documentos Subordinados](#5-niveles-de-prueba-y-documentos-subordinados)
-6. [Catálogo Consolidado de Pruebas — Sprint 4 (Hito 3)](#6-catálogo-consolidado-de-pruebas--sprint-4-hito-3)
-7. [Matriz de Trazabilidad](#7-matriz-de-trazabilidad)
-8. [Análisis de Cobertura y Justificación de Completitud](#8-análisis-de-cobertura-y-justificación-de-completitud)
-9. [Organización del Equipo y Responsabilidades](#9-organización-del-equipo-y-responsabilidades)
-10. [Entorno de Pruebas e Infraestructura](#10-entorno-de-pruebas-e-infraestructura)
-11. [Riesgos y Mitigación](#11-riesgos-y-mitigación)
-12. [Criterios de Salida](#12-criterios-de-salida)
+- [Objetivo General](#objetivo-general)
+- [Alcance](#alcance)
+- [Estrategia General de Pruebas](#estrategia-general-de-pruebas)
+- [Módulos del Sistema](#módulos-del-sistema)
+- [Criterios de Entrada](#criterios-de-entrada)
+- [Criterios de Salida](#criterios-de-salida)
+- [Criterios de Aceptación](#criterios-de-aceptación)
 
 ---
 
-## 1. Propósito y Alcance
-
-### 1.1 Propósito
-
-El presente Plan Maestro constituye el documento rector que gobierna la totalidad de la actividad de verificación y validación del proyecto RegistraMe durante su ciclo de vida de calidad. Su propósito es establecer la estrategia global de pruebas, justificar la selección y descarte de casos de prueba mediante técnicas analíticas formales, definir los niveles de verificación y validación aplicados, y asignar responsabilidades entre los integrantes del equipo.
-
-Este documento opera como **plan paraguas** (IEEE 29119-3) bajo el cual se articulan los siguientes planes subordinados:
+# Objetivo General
 
-- Plan de Pruebas Unitarias y Funcionales (Sprint 2)
-- Plan de Pruebas de Integración (Sprint 3)
-- Plan de Pruebas de Sistema E2E (Sprint 4)
-- Plan de Pruebas No Funcionales (Sprint 4)
-- Plan de Pruebas de Aceptación UAT (Sprint 4)
+El presente Plan de Pruebas establece la estrategia general para verificar la calidad del sistema **RegistraMe**. Su propósito es definir los lineamientos, alcance, tipos de pruebas, ambientes, herramientas y criterios que serán utilizados para validar el correcto funcionamiento del software durante su desarrollo.
 
-### 1.2 Alcance
 
-El alcance del presente plan abarca la totalidad del sistema RegistraMe en sus dos capas arquitectónicas:
+# Alcance
 
-**Backend (Django REST Framework):** 10 módulos — `users`, `products`, `sales`, `cash`, `clients`, `categories`, `suppliers`, `sequences`, `opticalCenter`, `external_services`.
+Las actividades de prueba contempladas en este plan abarcan los principales procesos funcionales del sistema, incluyendo la validación de componentes individuales, la integración entre módulos y la verificación de requisitos funcionales.
 
-**Frontend (React + Vite):** 8 páginas — Login, Dashboard, Sale-Point (con subrutas open-cash, close-cash), Sales, Inventory, Prescriptions, Reports (con subruta cash), Settings (con subrutas users, supliers, cash, general).
+Las pruebas estarán orientadas a garantizar:
 
-### 1.3 Fuera de Alcance
+- Correcto funcionamiento de los módulos.
+- Integridad de los datos almacenados.
+- Comunicación entre componentes.
+- Cumplimiento de requisitos funcionales.
+- Estabilidad del sistema.
 
-- Pruebas de penetración avanzadas (OWASP Top 10 completo)
-- Pruebas de rendimiento a escala de producción (>1000 usuarios concurrentes)
-- Pruebas sobre la capa Tauri (empaquetado desktop nativo)
+# Estrategia General de Pruebas
 
----
+La estrategia de validación se desarrollará de manera incremental durante los distintos hitos del proyecto.
 
-## 2. Referencias Normativas y Bibliográficas
+Las pruebas se ejecutarán en tres niveles:
 
-| Ref. | Documento | Aplicación en este plan |
-| ------ | ------ | ------ |
-| **[Myers12]** | Myers, G. J., Sandler, C., & Badgett, T. (2012). *The Art of Software Testing*, 3rd ed. John Wiley & Sons. | Filosofía de pruebas destructivas (§4), Partición de Equivalencia (Cap. 4), Análisis de Valores Límite (Cap. 4) |
-| **[Spillner21]** | Spillner, A., & Linz, T. (2021). *Software Testing Foundations*, 5th ed. Rocky Nook. | Principio de la Mochila para pruebas no funcionales (§5.3), Pruebas de volumen y estabilidad, Variantes de aceptación operativa |
-| **[Pressman19]** | Pressman, R., & Maxim, B. (2019). *Software Engineering: A Practitioner's Approach*, 9th ed. McGraw-Hill. | Distinción entre prueba Alpha y Beta, Validación y Aceptación con usuario final |
-| **[IEEE29119-3]**| ISO/IEC/IEEE 29119-3:2021. *Software Testing — Part 3: Test Documentation*. | Estructura del plan de pruebas maestro, informes y niveles de prueba |
-| **[IEEE29119-4]**| ISO/IEC/IEEE 29119-4:2021. *Software Testing — Part 4: Test Techniques*. | Técnicas de diseño de casos para Playwright: PE y AVL |
-| **[ISO25010]** | ISO/IEC 25010:2023. *Systems and software quality models*. | Características de calidad para pruebas Locust: rendimiento, seguridad, compatibilidad y recuperabilidad |
+## Pruebas Unitarias
 
----
+Validan el comportamiento de componentes individuales de manera aislada.
 
-## 3. Objeto Bajo Prueba — Arquitectura de RegistraMe
+Ver documento: [[Plan de Pruebas Unitarias]]
 
-### 3.1 Arquitectura General
+## Pruebas de Integración
 
-```mermaid
-flowchart TB
-    subgraph Frontend["Frontend — React 19 + Vite + TailwindCSS"]
-        Login["/  Login"]
-        Dashboard["/dashboard"]
-        SalePoint["/sale-point"]
-        Sales["/sales"]
-        Inventory["/inventory"]
-        Prescriptions["/prescriptions"]
-        Reports["/reports"]
-        Settings["/settings"]
-    end
+Verifican la interacción entre frontend, backend y base de datos.
 
-    subgraph Backend["Backend — Django 5.2 + DRF"]
-        Users["users/ — JWT + Roles"]
-        Cash["cash/ — Caja + Aperturas"]
-        SalesAPI["sales/ — Ventas + Detalles"]
-        Products["products/ — Productos + Lunas"]
-        Clients["clients/ — Clientes"]
-        External["proxy/ — DNI/RUC RENIEC"]
-        Suppliers["suppliers/ — Proveedores"]
-        Categories["categories/ — Categorías"]
-        Sequences["sequences/ — Correlativos"]
-        OpticalCenter["opticalcenter/ — Centro Óptico"]
-    end
+Ver documento: [[Plan de Pruebas de Integración]]
 
-    subgraph DB["Base de Datos"]
-        PostgreSQL["PostgreSQL 15"]
-    end
+## Pruebas Funcionales
 
-    Frontend --> Backend
-    Backend --> DB
-```
+Validan que el sistema cumpla los requisitos definidos por el cliente y los casos de uso establecidos.
 
-### 3.2 Sistema de Roles y Niveles de Acceso
+Ver documentos:
 
-| Rol | Nivel | Rutas Frontend Permitidas | Clase de Equivalencia (PE) |
-|---|---|---|---|
-| GERENTE | 0 | Todas las rutas | Clase A — Acceso total |
-| SUPERVISOR | 1 | Todas excepto POS directo | Clase A — Acceso total |
-| CAJERO/VENDEDOR | 2 | Dashboard, Sale-Point, Sales | Clase B — Acceso operativo |
-| LOGÍSTICA | 3 | Dashboard, Inventory | Clase C — Acceso inventario |
-| OPTÓMETRA | 4 | Dashboard, Prescriptions | Clase D — Acceso clínico |
+- [[Diseño de Pruebas Funcionales]]
+- [[Informe de Pruebas Funcionales]]
 
-Los roles Cajero y Vendedor comparten nivel 2, conformando una única clase de equivalencia. Se selecciona un solo representante (`vendedor1`) para las pruebas de esta clase.
+# Módulos del Sistema
 
-### 3.3 Endpoints API Críticos
+Las actividades de prueba cubrirán los principales módulos funcionales del sistema RegistraMe.
 
-| Endpoint | Método | Módulo | Nivel requerido |
-|---|---|---|---|
-| `POST /api/user/token/` | POST | users | Público |
-| `POST /api/sales/ventas/` | POST | sales | 0,1,2 |
-| `GET /api/products/?search=` | GET | products | 0,1,2,3 |
-| `POST /api/cash/opening/` | POST | cash | 0,1,2 |
-| `POST /api/cash/opening/{id}/close/` | POST | cash | 0,1,2 |
-| `GET /api/sales/ventas/estadisticas_dashboard/` | GET | sales | 0,1 |
-| `GET /api/clients/` | GET | clients | 0,1,2,4 |
+| Módulo | Funcionalidades Principales |
+|---------|---------|
+| Usuarios y Autenticación | Inicio de sesión, gestión de usuarios y control de permisos |
+| Dashboard | Visualización de indicadores y accesos rápidos |
+| Punto de Venta | Registro de ventas y emisión de comprobantes |
+| Inventario | Gestión de productos y control de stock |
+| Clientes y Recetas | Registro de clientes y administración de recetas ópticas |
+| Categorías | Administración de categorías de productos |
+| Proveedores | Gestión y mantenimiento de proveedores |
+| Caja | Apertura, cierre y control de movimientos financieros |
+| Configuración de Óptica | Parámetros generales y personalización del negocio |
 
----
 
-## 4. Estrategia de Selección y Descarte de Casos de Prueba
+# Criterios de Entrada
 
-El catálogo de pruebas del Sprint 4 fue diseñado mediante la aplicación sistemática de dos técnicas analíticas de caja negra que permiten maximizar la detección de defectos con el mínimo número de casos necesarios. Estas técnicas no reducen la calidad del proceso de verificación, sino que concentran el esfuerzo en los puntos de mayor probabilidad de error.
+Antes de iniciar las pruebas deberá cumplirse lo siguiente:
 
-### 4.1 Partición de Equivalencia (PE) — [Myers11, Cap. 4] · [IEEE29119-4, §B.1]
+- Requisitos funcionales aprobados.
+- Código fuente disponible.
+- Entorno de pruebas configurado.
+- Base de datos operativa.
+- Casos de prueba definidos.
+- Módulos desarrollados y desplegados en ambiente de pruebas.
 
-La Partición de Equivalencia divide el dominio de entrada en **clases** donde todos los valores de una misma clase producen un comportamiento funcionalmente equivalente del sistema. Se selecciona un único representante de cada clase, descartándose los demás como redundantes.
 
-> *"Si un caso de prueba de una clase de equivalencia detecta un defecto, se espera que todos los demás casos de esa clase también lo detecten. Por lo tanto, solo se necesita un representante de cada clase."* — Myers (2011), p. 51.
+# Criterios de Salida
 
-**Aplicación en RegistraMe:**
+La fase de pruebas se considerará concluida cuando:
 
-| Dominio de entrada | Clases de Equivalencia identificadas | Representante seleccionado | Casos descartados por redundancia |
-|---|---|---|---|
-| Tipos de montura (por material) | {Acetato, Metal, TR90, Titanio, Nylon, ...} (~100 variantes en catálogo) | Montura "PEGASUS" (Metal) en E2E-POS-02 | 99 variantes — el flujo de venta es idéntico independientemente del material |
-| Formas de pago | {Efectivo, Yape, Visa, Transferencia, Plin, Mixto} | Efectivo en E2E-POS-02; Parcial en E2E-POS-04 | 4 formas restantes — el endpoint `POST /api/sales/ventas/` procesa todas con la misma lógica de negocio |
-| Roles de usuario (por nivel de acceso) | Clase A: {Gerente(0), Supervisor(1)}, Clase B: {Cajero(2), Vendedor(2)}, Clase C: {Logística(3)}, Clase D: {Optómetra(4)} | gerente1(0) para Clase A, vendedor1(2) para Clase B | El rol Cajero no se prueba separadamente — comparte nivel 2 con Vendedor |
-| Productos por categoría | {Monturas(~100 SKUs), Accesorios, Lunas personalizadas} | Una montura en E2E-POS-02, una luna en E2E-POS-03 | Las ~100 monturas individuales del catálogo no requieren pruebas separadas — pertenecen a la misma clase |
-| Tipos de comprobante | {Boleta, Factura, Nota de Venta} | Nota de Venta (generada automáticamente) | El flujo de generación es idéntico para los tres tipos |
-| Módulos funcionales del frontend | {POS, Inventario, Autenticación, Clientes/Recetas, Dashboard, Reportes, Configuración, Ventas} | Un representante E2E por cada módulo con flujo de negocio diferenciado | Los módulos sin lógica de negocio propia no requieren E2E separadas |
+- Todas las pruebas planificadas hayan sido ejecutadas.
+- Los defectos críticos hayan sido corregidos.
+- Los resultados hayan sido documentados.
+- Se hayan generado los informes correspondientes.
+- No existan errores bloqueantes pendientes.
 
-### 4.2 Análisis de Valores Límite (AVL) — [Myers11, Cap. 4] · [IEEE29119-4, §B.2]
+# Criterios de Aceptación
 
-Los defectos de software se concentran desproporcionadamente en las fronteras del dominio de entrada. El AVL complementa a la PE enfocándose exactamente en el límite y justo fuera del límite. La omisión de los valores intermedios del "camino feliz" es consecuencia directa de la PE, no del AVL.
+El sistema será considerado apto para avanzar a etapas posteriores cuando:
 
-> *"Boundary Value Analysis tiene mayor beneficio por costo que cualquier otra técnica de diseño de casos de prueba. Los defectos tienden a congregarse en las fronteras del dominio."* — Myers (2011), p. 59.
-
-**Aplicación en RegistraMe:**
-
-| Variable bajo prueba | Valor en el límite | Valor fuera del límite | Prueba asociada |
-|---|---|---|---|
-| Stock del producto | stock = 1 (mínimo para venta exitosa) | Solicitar stock+1 unidades → rechazo esperado | E2E-POS-02, E2E-INV-03 |
-| Monto de adelanto en venta | adelanto = S/0 (sin adelanto) | adelanto = total exacto → transición a estado PAGADO | E2E-POS-04 |
-| Monto de apertura de caja | S/0 (caja sin efectivo inicial) | — | E2E-POS-01 |
-| Credenciales de login | Campos vacíos (longitud = 0) | — | E2E-AUTH-01 |
-| RUC de proveedor | Formato inválido (dígitos insuficientes) | — | E2E-INV-04 |
-| Monto declarado al cierre de caja | S/0 (declarar caja vacía) | — | E2E-POS-06 |
-| Concurrencia sobre recurso compartido (stock=1) | 1 usuario simultáneo (éxito) | 10 usuarios simultáneos → exactamente 1 éxito, 9 rechazos | NF-STRESS-03 |
-| DNI de cliente | DNI nuevo (aceptación esperada) | DNI ya existente en BD → rechazo por constraint de unicidad | E2E-CLI-01 |
-
-### 4.3 Resultado del Proceso de Selección
-
-La aplicación sistemática de PE y AVL sobre el dominio funcional de RegistraMe produce un catálogo de **45 pruebas** distribuidas en tres niveles (sistema E2E, no funcionales y aceptación). Cada caso de prueba del catálogo satisface al menos una de las siguientes condiciones:
-
-1. Es el **representante único** de una clase de equivalencia no cubierta por otro caso
-2. Ejercita un **valor límite** en una frontera del dominio de entrada
-3. Verifica una **transición de estado** crítica del flujo de negocio
-4. Mide un **atributo de calidad no funcional** definido por ISO/IEC 25010
-
-Los casos que no satisfacen ninguna de estas condiciones fueron descartados como redundantes. Este enfoque cumple el principio fundamental de Myers (2011, p. 6):
-
-> *"Una prueba exitosa es aquella que descubre un error no detectado hasta ese momento."*
-
----
-
-## 5. Niveles de Prueba y Documentos Subordinados
-
-El aseguramiento de calidad de RegistraMe se estructura en cinco niveles de prueba, ejecutados progresivamente a lo largo de los 4 sprints del proyecto:
-
-```mermaid
-flowchart LR
-    subgraph H2["Hito 2 — Sprint 2"]
-        PU["Pruebas Unitarias<br/>~384 tests · pytest"]
-        PF["Pruebas Funcionales<br/>~60 escenarios · Manual"]
-    end
-
-    subgraph H3["Hito 3 — Sprint 3-4"]
-        PI["Pruebas de Integración<br/>10 tests · pytest"]
-        PE2E["Pruebas de Sistema E2E<br/>17 tests · Playwright"]
-        PNF["Pruebas No Funcionales<br/>13 tests · Locust + pytest"]
-        PUAT["Pruebas de Aceptación<br/>15 criterios · UAT Beta"]
-    end
-
-    PU --> PI --> PE2E --> PNF --> PUAT
-```
-
-| Nivel | Documento Subordinado | Cantidad | Herramienta | Sprint | Estado |
-|---|---|---|---|---|---|
-| Unitarias (caja blanca) | `PLAN_PRUEBAS_UNITARIAS` | ~384 tests | pytest + coverage.py | Sprint 2 | ✅ Completado |
-| Funcionales (caja negra, manual) | `PLAN_PRUEBAS_FUNCIONALES` | ~60 escenarios | Ejecución manual QA | Sprint 2 | ✅ Completado |
-| Integración (backend) | `PLAN_PRUEBAS_SISTEMA_ACEPTACION` | 10 tests | pytest + PostgreSQL | Sprint 3 | ✅ Completado |
-| Sistema E2E (funcionales automatizadas) | `PLAN_PRUEBAS_SISTEMA_E2E` | 17 tests | Playwright (TypeScript) | Sprint 4 | 🔄 En ejecución |
-| No Funcionales (rendimiento + seguridad) | `PLAN_PRUEBAS_NOFUNCIONALES` | 13 tests | Locust + pytest | Sprint 4 | 🔄 En ejecución |
-| Aceptación UAT (prueba beta) | `PLAN_PRUEBAS_ACEPTACION` | 15 criterios | Sesión con usuario externo | Sprint 4 | 🔄 En ejecución |
-
----
-
-## 6. Catálogo Consolidado de Pruebas — Sprint 4 (Hito 3)
-
-### 6.1 Pruebas de Sistema E2E — Funcionales (Playwright) — 17 tests
-
-#### Ruta Crítica 1: POS y Gestión de Caja (P4 — 7 tests)
-
-| ID | Nombre | Técnica de selección | Prioridad |
-|---|---|---|---|
-| E2E-POS-01 | Apertura de caja exitosa | AVL: monto S/0 · PE: representante del flujo de apertura | 🔴 Alta |
-| E2E-POS-02 | Venta simple de montura | PE: 1 representante de ~100 monturas · AVL: stock = 1 | 🔴 Alta |
-| E2E-POS-03 | Venta con luna personalizada | PE: clase distinta a montura (producto configurable) | 🔴 Alta |
-| E2E-POS-04 | Venta con pago parcial | AVL: adelanto = S/0, adelanto = total exacto | 🟡 Media |
-| E2E-POS-05 | Pago de saldo pendiente | Transición de estados: PARCIAL → PAGADO | 🟡 Media |
-| E2E-POS-06 | Cierre de caja con balance | AVL: monto declarado = S/0 | 🔴 Alta |
-| E2E-POS-07 | Anulación de venta | Transición de estados: PAGADO → ANULADO + devolución de stock | 🟡 Media |
-
-#### Ruta Crítica 2: Catálogo e Inventario (P5 — 4 tests)
-
-| ID | Nombre | Técnica de selección | Prioridad |
-|---|---|---|---|
-| E2E-INV-01 | Registro de montura nueva | AVL: stock = 0 al crear | 🔴 Alta |
-| E2E-INV-02 | Búsqueda y filtrado de productos | PE: búsqueda vacía vs. con término | 🟡 Media |
-| E2E-INV-03 | Validación stock insuficiente | AVL: stock = 1 (éxito), stock + 1 = 2 (rechazo) | 🔴 Alta |
-| E2E-INV-04 | Gestión de proveedores | AVL: RUC con formato inválido | 🟢 Baja |
-
-#### Ruta Crítica 3: Autenticación y Control de Acceso (P7 — 4 tests)
-
-| ID | Nombre | Técnica de selección | Prioridad |
-|---|---|---|---|
-| E2E-AUTH-01 | Login exitoso | AVL: credenciales en blanco | 🔴 Alta |
-| E2E-AUTH-02 | Login fallido | PE: clase inválida de credenciales | 🔴 Alta |
-| E2E-AUTH-03 | Bloqueo por nivel de acceso | PE: representante de Clase B accediendo a ruta de Clase A | 🔴 Alta |
-| E2E-AUTH-04 | Persistencia de sesión JWT | Verificación de token en localStorage tras recarga | 🟡 Media |
-
-#### Ruta Crítica 4: Gestión de Clientes y Recetas Clínicas (P5 — 2 tests)
-
-| ID | Nombre | Técnica de selección | Prioridad |
-|---|---|---|---|
-| E2E-CLI-01 | Registro de cliente con DNI duplicado | AVL: frontera de unicidad en constraint de BD | 🟡 Media |
-| E2E-CLI-02 | Registro de receta óptica | PE: módulo clínico — clase funcional diferenciada del módulo comercial | 🟡 Media |
-
-La inclusión de esta ruta responde al principio de PE: el módulo de Prescripciones (`/prescriptions`) representa una clase funcional diferenciada —el dominio clínico de la óptica— con lógica de negocio, modelos de datos y permisos de acceso (nivel 4 — Optómetra) distintos a los módulos comerciales ya cubiertos por las rutas 1 a 3.
-
----
-
-### 6.2 Pruebas No Funcionales — 13 tests
-
-#### A) Estrés y Carga — Locust (P6 + P7 — 5 tests)
-
-Estas pruebas se fundamentan en el Principio de la Mochila de Spillner (2014, §5.3): las pruebas no funcionales no diseñan flujos nuevos, sino que toman los flujos funcionales ya especificados en el catálogo E2E y miden su comportamiento bajo condiciones extremas de concurrencia.
-
-| ID | Tipo | Escenario (flujo funcional base) | Usuarios | Duración | Criterio de Éxito |
-|---|---|---|---|---|---|
-| NF-STRESS-01 | Estrés | Flujo E2E-POS-02 × 50 usuarios concurrentes | 50 | 2 min | P95 ≤ 3s · Error rate < 5% |
-| NF-STRESS-02 | Carga | Flujo E2E-INV-02 × 100 usuarios con filtros | 100 | 3 min | P95 ≤ 2s · 0 timeouts |
-| NF-STRESS-03 | Race Condition | 10 usuarios comprando producto con stock = 1 | 10 | 30 seg | Exactamente 1 venta exitosa · Stock final = 0 |
-| NF-STRESS-04 | Pico de carga | Flujo E2E-AUTH-01 × 100 logins simultáneos | 100 | 1 min | P95 ≤ 2s · 100% tokens válidos |
-| NF-STRESS-05 | Carga sostenida | Dashboard × 20 gerentes × 5 minutos | 20 | 5 min | P95 ≤ 5s · Sin degradación de memoria |
-
-#### B) Seguridad — pytest (P7 — 4 tests)
-
-| ID | Tipo | Escenario | Criterio de Éxito |
-|---|---|---|---|
-| NF-SEC-01 | Autenticación | Acceso a 5 endpoints protegidos sin token JWT | HTTP 401 en todos |
-| NF-SEC-02 | Autorización RBAC | Vendedor (nivel 2) accede a endpoints de Gerente (nivel 0) | HTTP 403 Forbidden |
-| NF-SEC-03 | Token expirado | Uso de access token expirado para acceso a recursos protegidos | HTTP 401 · Refresh token opera correctamente |
-| NF-SEC-04 | Inyección SQL | 4 payloads maliciosos en campo `search` de productos | Sin HTTP 500 · Django ORM sanitiza las consultas |
-
-#### C) Calidad Extendida — ISO/IEC 25010 (P6 + P2 + P7 — 4 tests)
-
-Estas pruebas verifican atributos de calidad complementarios a la funcionalidad y el rendimiento bajo carga, conforme a las subcaracterísticas definidas en ISO/IEC 25010.
-
-| ID | Subcaracterística ISO 25010 | Escenario | Responsable | Criterio de Éxito |
-|---|---|---|---|---|
-| NF-VOL-01 | Rendimiento — Comportamiento temporal ante volumen | Inyección de 100,000 registros de productos en PostgreSQL. Medición del tiempo de respuesta de `GET /api/products/?search=...` con catálogo masivo | P6 | Respuesta < 3s · Sin degradación significativa respecto al catálogo estándar |
-| NF-SOAK-01 | Fiabilidad — Madurez bajo uso prolongado | 5 usuarios concurrentes ejecutando flujo mixto (login + búsqueda + venta) durante 30 minutos continuos | P6 | Sin degradación de latencia P95 · Uso de memoria estable (sin crecimiento sostenido) |
-| NF-REC-01 | Fiabilidad — Recuperabilidad | Durante ejecución de carga con 10 usuarios, interrupción abrupta del servicio de base de datos (`docker stop postgres`). Reinicio tras 30 segundos. Verificación de integridad transaccional | P2 | Sin registros inconsistentes · Transacciones incompletas revertidas por el SGBD · Sistema operativo tras reinicio |
-| NF-COMPAT-01 | Compatibilidad — Coexistencia en navegadores | Ejecución de la suite E2E completa en los tres motores de renderizado: Chromium, Firefox y WebKit | P7 | 100% de tests aprobados en los tres navegadores |
-
-La selección de NF-VOL-01 responde a la prescripción de Spillner (2014, §5.3.2) de observar el comportamiento del sistema en función del volumen de datos, dimensión ortogonal a la concurrencia medida en NF-STRESS-01 a 05. La prueba NF-SOAK-01 permite detectar fugas de memoria que únicamente se manifiestan bajo uso prolongado, fenómeno no capturable en pruebas de estrés de duración inferior a 5 minutos. NF-REC-01 verifica la integridad transaccional del SGBD ante fallos de infraestructura, conforme a la recomendación de Myers (2011) de que los sistemas con bases de datos relacionales deben demostrar capacidad de recuperación. NF-COMPAT-01 se implementa con esfuerzo marginal dado que el archivo `playwright.config.ts` del proyecto ya configura los tres motores de navegador.
-
----
-
-### 6.3 Pruebas de Aceptación UAT — 15 criterios
-
-#### Matriz de Validación UAT — Criterios Funcionales
-
-| ID | Rol | Historia de Usuario | Criterio de Aceptación |
-|---|---|---|---|
-| UAT-01 | Vendedor | Iniciar sesión para acceder al sistema | Login con credenciales válidas y redirección al Dashboard en menos de 5 segundos |
-| UAT-02 | Cajero | Abrir caja para comenzar a registrar ventas | Apertura con monto inicial S/100; el Punto de Venta queda habilitado |
-| UAT-03 | Vendedor | Registrar una venta de monturas | Carrito muestra productos, precio y total; genera comprobante al confirmar pago |
-| UAT-04 | Vendedor | Registrar una venta con lunas personalizadas | Configuración de material, tipo y características con actualización dinámica del precio |
-| UAT-05 | Vendedor | Registrar pagos parciales (adelantos) | Cálculo de saldo pendiente; el pago puede completarse en otro momento |
-| UAT-06 | Cajero | Cerrar caja al final del turno | Balance del turno: ventas registradas, monto esperado vs. declarado, diferencia calculada |
-| UAT-07 | Gerente | Visualizar reportes de ventas | Dashboard con gráficas de ventas por día, vendedor y caja, con datos actualizados |
-| UAT-08 | Logística | Gestionar el inventario de productos | Alta, búsqueda y filtrado de productos con stock en tiempo real |
-| UAT-09 | Gerente | Gestionar usuarios del sistema | CRUD de usuarios con asignación de roles y niveles de acceso funcional |
-| UAT-10 | Vendedor | Consultar datos del cliente por DNI | Consulta a RENIEC con autocompletado de nombres |
-| UAT-11 | Vendedor | Anular una venta registrada por error | Devolución de stock y marca de la venta como ANULADA con motivo obligatorio |
-| UAT-12 | Gerente | Impedir acceso no autorizado | Un usuario con rol Vendedor no puede acceder a Reportes ni Configuración |
-
-#### Criterios de Aceptación Extendidos — Variantes de Spillner (§2.4)
-
-Spillner (2014, §2.4) establece que las pruebas de aceptación admiten variantes complementarias a la validación funcional del usuario final. Los siguientes criterios responden a estas variantes:
-
-| ID | Variante de Aceptación | Criterio | Método de verificación |
-|---|---|---|---|
-| UAT-13 | **Aceptación Operativa (Accesos)** | El administrador del sistema puede desactivar un usuario y verificar que este ya no puede autenticarse. (Depende de la ejecución previa de UAT-09) | Ejecución con rol Gerente |
-| UAT-14 | **Validación de Ciclo de Negocio** | Tras la ejecución de los criterios UAT-02 a UAT-06 (apertura de caja, ventas, cierre), el Dashboard refleja correctamente las ventas registradas durante la sesión. Constituye una validación cruzada de la consistencia del sistema | Verificación visual al final de la sesión |
-| UAT-15 | **Usabilidad (Spillner)** | Al finalizar la sesión completa, el usuario evalúa: (1) facilidad de aprendizaje, (2) esfuerzo operativo, (3) comodidad visual (tipografía, colores, contraste). Spillner advierte que la facilidad de uso es un criterio que el cliente asume aunque no lo formule explícitamente | Escala Likert 1–5 con comentarios libres |
-
----
-
-## 7. Matriz de Trazabilidad
-
-### 7.1 Módulos Backend — Cobertura por Nivel de Prueba
-
-| Módulo Backend | Unitarias (S2) | Integración (S3) | E2E Sistema (S4) | No Funcional (S4) | UAT (S4) |
-|---|---|---|---|---|---|
-| `users` (JWT, Roles) | 61 tests | INT-05, INT-08 | E2E-AUTH-01 a 04 | NF-STRESS-04, NF-SEC-01 a 04, NF-SOAK-01 | UAT-01, UAT-09, UAT-12, UAT-13 |
-| `sales` (Ventas) | 67 tests | INT-01 a 04 | E2E-POS-02 a 07 | NF-STRESS-01, NF-STRESS-03, NF-STRESS-05, NF-REC-01, NF-SOAK-01 | UAT-03 a 07, UAT-11 |
-| `products` (Inventario) | 46 tests | INT-01, INT-02 | E2E-INV-01 a 03, E2E-POS-02 | NF-STRESS-02, NF-VOL-01, NF-SOAK-01 | UAT-08 |
-| `cash` (Caja) | 48 tests | INT-03, INT-04 | E2E-POS-01, E2E-POS-06 | — | UAT-02, UAT-06, UAT-14 |
-| `clients` (Clientes) | 36 tests | — | E2E-CLI-01, E2E-CLI-02 | — | UAT-10 |
-| `suppliers` (Proveedores) | 38 tests | — | E2E-INV-04 | — | — |
-| `categories` (Categorías) | 28 tests | — | (implícito en E2E-INV-01) | — | — |
-| `external_services` (DNI/RUC) | 12 tests | INT-06, INT-07, INT-09, INT-10 | (implícito en UAT-10) | — | UAT-10 |
-| `sequences` (Correlativos) | 11 tests | INT-05 | (implícito en E2E-POS-02) | — | — |
-| `opticalCenter` (Config) | 14 tests | — | — | — | — |
-
-### 7.2 Páginas Frontend — Cobertura E2E y UAT
-
-| Página Frontend | Pruebas E2E | Pruebas UAT |
-|---|---|---|
-| `/` (Login) | E2E-AUTH-01, E2E-AUTH-02 | UAT-01 |
-| `/dashboard` | (indirecto: E2E-AUTH-01 redirige a esta ruta) | UAT-07, UAT-14 |
-| `/sale-point` | E2E-POS-01 a 07 | UAT-02 a 06 |
-| `/sales` | E2E-POS-05, E2E-POS-07 | UAT-11 |
-| `/inventory` | E2E-INV-01 a 03 | UAT-08 |
-| `/prescriptions` | E2E-CLI-01, E2E-CLI-02 | UAT-10 |
-| `/reports` | (cubierto por NF-STRESS-05 y UAT-07) | UAT-07 |
-| `/settings` | E2E-AUTH-03, E2E-INV-04 | UAT-09, UAT-12, UAT-13 |
-| **Global (Todas)** | NF-COMPAT-01 (Cross-Browser) | UAT-15 (Usabilidad global) |
-
----
-
-## 8. Análisis de Cobertura y Justificación de Completitud
-
-El presente análisis evalúa la suficiencia del catálogo de pruebas del Sprint 4 mediante la verificación de tres criterios de completitud: cobertura de módulos del sistema, cobertura de páginas de la interfaz de usuario, y cobertura de atributos de calidad conforme a ISO/IEC 25010.
-
-### 8.1 Cobertura de Módulos del Backend
-
-Los 10 módulos del backend cuentan con cobertura de pruebas unitarias (~384 tests, Sprint 2). De estos, 6 módulos poseen adicionalmente cobertura en al menos dos niveles superiores (integración, sistema E2E, no funcional o aceptación), y los 4 restantes (`suppliers`, `categories`, `sequences`, `opticalCenter`) se caracterizan por contener lógica de negocio de baja complejidad (validaciones de formato, generación de correlativos secuenciales, operaciones CRUD sin flujos transaccionales complejos), lo cual hace que su cobertura unitaria sea suficiente para el nivel de riesgo que representan.
-
-El módulo `opticalCenter`, al implementar un patrón Singleton con operaciones exclusivamente de lectura y configuración, no presenta flujos de usuario que justifiquen una prueba E2E independiente.
-
-### 8.2 Cobertura de Páginas del Frontend
-
-De las 8 páginas del frontend, 7 cuentan con al menos una prueba E2E directa o un criterio UAT que las ejercita. La página `/reports` no contiene lógica de negocio propia; es exclusivamente una vista de lectura de datos ya procesados por el backend. Por tanto, queda cubierta indirectamente por la prueba de carga sostenida NF-STRESS-05 (que ejercita el endpoint `estadisticas_dashboard` durante 5 minutos) y por el criterio de aceptación UAT-07.
-
-### 8.3 Cobertura de Atributos de Calidad — ISO/IEC 25010
-
-| Característica ISO 25010 | Subcaracterística verificada | Pruebas que la cubren |
-|---|---|---|
-| **Adecuación Funcional** | Completitud funcional, corrección | E2E-POS-01 a 07, E2E-INV-01 a 04, E2E-AUTH-01 a 04, E2E-CLI-01 a 02 |
-| **Eficiencia de Desempeño** | Comportamiento temporal, capacidad | NF-STRESS-01 a 05, NF-VOL-01 |
-| **Compatibilidad** | Coexistencia | NF-COMPAT-01 |
-| **Usabilidad** | Facilidad de aprendizaje, operabilidad, estética | UAT-15 |
-| **Fiabilidad** | Madurez, tolerancia a fallos, recuperabilidad | NF-SOAK-01, NF-REC-01 |
-| **Seguridad** | Confidencialidad, integridad, autenticidad | NF-SEC-01 a 04, E2E-AUTH-03 |
-| **Mantenibilidad** | — | No verificable mediante pruebas dinámicas (requiere análisis estático) |
-| **Portabilidad** | — | Fuera de alcance (empaquetado Tauri no se prueba) |
-
-Seis de las ocho características de calidad definidas por ISO/IEC 25010 se encuentran cubiertas por al menos una prueba del catálogo. Las dos características restantes (Mantenibilidad y Portabilidad) quedan fuera del alcance del presente plan: la primera requiere análisis estático de código, no pruebas dinámicas; la segunda concierne al empaquetado Tauri, excluido del alcance según §1.3.
-
-### 8.4 Conclusión
-
-El catálogo de 45 pruebas del Sprint 4 (17 E2E + 13 NF + 15 UAT), complementado por las 384 pruebas unitarias y 10 pruebas de integración de sprints anteriores, proporciona cobertura verificable sobre la totalidad de los módulos del backend, la práctica totalidad de las páginas del frontend, y seis de las ocho características de calidad de ISO/IEC 25010. La aplicación de las técnicas de Partición de Equivalencia y Análisis de Valores Límite garantiza que cada caso de prueba del catálogo aporta valor no redundante al proceso de verificación, y que los casos no incluidos fueron descartados por pertenecer a clases de equivalencia ya representadas.
-
----
-
-## 9. Organización del Equipo y Responsabilidades
-
-```mermaid
-flowchart TB
-    P1["👤 P1 — Líder QA / Coordinador / IEEE"]
-
-    subgraph C0["Célula 0: Infraestructura"]
-        P2["👤 P2 — DevOps + Recuperabilidad"]
-    end
-
-    subgraph C1["Célula 1: Aceptación"]
-        P3["👤 P3 — Contacto con Usuario Externo"]
-    end
-
-    subgraph C2["Célula 2: E2E POS y Caja"]
-        P4["👤 P4 — 7 tests Playwright"]
-    end
-
-    subgraph C3["Célula 3: E2E Inventario y Clientes"]
-        P5["👤 P5 — 6 tests Playwright"]
-    end
-
-    subgraph C4["Célula 4: Rendimiento y Carga"]
-        P6["👤 P6 — 6 tests Locust"]
-    end
-
-    subgraph C5["Célula 5: Seguridad y Autenticación"]
-        P7["👤 P7 — 10 tests"]
-    end
-
-    P1 --> C0
-    P1 --> C1
-    P1 --> C2
-    P1 --> C3
-    P1 --> C4
-    P1 --> C5
-```
-
-| Persona | Pruebas asignadas | Total |
-|---|---|---|
-| **P1** (Líder) | Coordinación general, artículo IEEE, revisión cruzada, supervisión UAT | — |
-| **P2** (DevOps) | NF-REC-01 | 1 |
-| **P3** (UAT) | UAT-01 a UAT-15 | 15 |
-| **P4** (POS) | E2E-POS-01 a 07 | 7 |
-| **P5** (Inventario + Clientes) | E2E-INV-01 a 04, E2E-CLI-01, E2E-CLI-02 | 6 |
-| **P6** (Rendimiento) | NF-STRESS-01 a 03, NF-STRESS-05, NF-VOL-01, NF-SOAK-01 | 6 |
-| **P7** (Seguridad + Auth) | E2E-AUTH-01 a 04, NF-STRESS-04, NF-SEC-01 a 04, NF-COMPAT-01 | 10 |
-
----
-
-## 10. Entorno de Pruebas e Infraestructura
-
-| Componente | Detalle |
-|---|---|
-| Backend | Django 5.2.10 + PostgreSQL 15 |
-| Frontend | React 19 + Vite + TailwindCSS |
-| Framework E2E | Playwright Test Runner (TypeScript) — Chromium, Firefox, WebKit |
-| Herramienta de carga | Locust 2.x (Python) |
-| Pruebas de seguridad | pytest + DRF APIClient |
-| CI/CD | GitHub Actions — job `e2e` en `deploy-qa.yml` |
-| Entorno local | Docker Compose (`infra/local/`) |
-| Datos de prueba | `database_seed.sql` (productos, usuarios, cajas) |
-| Reportes E2E | Playwright HTML (`playwright-report/`) |
-| Reportes de carga | Locust HTML (`backend/tests/stress/report_*.html`) |
-
-##### Usuarios de Prueba (Seed)
-| Usuario | Contraseña | Rol | Nivel | Clase PE |
-| ------ | ------ | ------ | ------ | ------ |
-| gerente1 | Admin123! | GERENTE | 0 | Clase A |
-| cajero1 | Admin123! | CAJERO | 2 | Clase B |
-| vendedor1 | Admin123! | VENDEDOR | 2 | Clase B |
-| logistica1 | Admin123! | LOGÍSTICA | 3 | Clase C |
-| optometra1 | Admin123! | OPTÓMETRA | 4 | Clase D |
-
----
-
-## 11. Riesgos y Mitigación
-
-| ID | Riesgo | Probabilidad | Impacto | Mitigación |
-|---|---|---|---|---|
-| R01 | Cambios en selectores HTML del frontend invaliden tests Playwright | Alta | Alto | Helper `auth.ts` centralizado; uso de selectores robustos basados en `data-testid` |
-| R02 | NF-STRESS-03 no detecte race condition real (falso positivo) | Media | Alto | Verificación del stock final directamente en base de datos mediante query SQL post-prueba |
-| R03 | Usuario externo no disponible para sesión UAT | Media | Alto | Sesión alternativa por pantalla compartida desde máquina local |
-| R04 | API RENIEC/SUNAT no disponible durante ejecución de pruebas | Alta | Medio | E2E-CLI-01 no depende de RENIEC; UAT-10 se ejecuta con DNI real en sesión con el usuario |
-| R05 | Entorno Docker no levanta correctamente en todas las máquinas del equipo | Media | Alto | Documentación de procedimiento manual alternativo (`runserver` + `npm run dev`) |
-
----
-
-## 12. Criterios de Salida
-
-El Hito 3 se considera completado al 100% cuando se cumplan todos los criterios siguientes:
-
-| # | Criterio | Método de verificación |
-|---|---|---|
-| 1 | 17 tests E2E implementados y aprobados en Playwright | `cd frontend && npx playwright test` → 17 passed |
-| 2 | 13 pruebas no funcionales ejecutadas con evidencia documentada | Reportes HTML de Locust + salida de pytest |
-| 3 | 15 criterios UAT documentados (12 ejecutados con el usuario, con un mínimo de 10 aprobados + 3 identificados extendidos) | Matriz UAT firmada por usuario externo |
-| 4 | Pipeline CI/CD verde: push a rama `qa` ejecuta pytest + playwright + build | GitHub Actions job `e2e` aprobado |
-| 5 | Artículo IEEE completo con todas las secciones | Documento en formato IEEE Conference |
-| 6 | Wiki actualizada con Plan Maestro formal y documentos subordinados | GitHub Pages publicado |
-| 7 | Trazabilidad completa verificada | Cada módulo funcional posee al menos una prueba asociada (Matriz §7) |
-
----
-
-*Documento preparado por: Equio de Calidad La Machaca*  
-*Basado en: Myers (2011), Spillner (2014), Pressman (2010), ISO/IEC/IEEE 29119, ISO/IEC 25010*  
-*Trazabilidad: [[Plan de Pruebas de Sistema E2E]] [[Plan de Pruebas No Funcionales]] [[Plan de Pruebas de Aceptación UAT]]
+- Las funcionalidades críticas operen correctamente.
+- No existan defectos de severidad crítica.
+- La persistencia de datos sea correcta.
+- La comunicación entre módulos funcione adecuadamente.
+- Los resultados de las pruebas sean satisfactorios.
+- Se alcance una cobertura mínima del 85%.

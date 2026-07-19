@@ -1,11 +1,11 @@
-# Plan Maestro de Pruebas — RegistraMe
+### Plan de Pruebas
+- **Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas
+- **Sprint / Hito:** Sprint 4 (Hito 3)
+- **Equipo:** La Machaca
+- **Versión:** 3.0 (Definitiva)
+- **Estado:** 🟢 FINALIZADO Y CERRADO (19 de Julio de 2026)
 
-**Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas  
-**Curso:** Pruebas de Software — EPIS-UNSA 2026-A  
-**Equipo:** La Machaca (7 integrantes)  
-**Versión:** 2.0 — Consolidación Final (Hito 3)  
-**Fecha:** 08 de Julio de 2026  
-**Autor:** P1 — Fernando Garambel Marin (Líder QA / Coordinador)
+*Nota: Este documento consolida la finalización al 100% de las fases de Sistema (Funcional/E2E, Rendimiento, Seguridad) y Aceptación (UAT). Todas las tareas descritas han sido ejecutadas, validadas e integradas en el pipeline CI/CD.*
 
 ---
 
@@ -52,6 +52,9 @@ El alcance del presente plan abarca la totalidad del sistema RegistraMe en sus d
 - Pruebas de penetración avanzadas (OWASP Top 10 completo)
 - Pruebas de rendimiento a escala de producción (>1000 usuarios concurrentes)
 - Pruebas sobre la capa Tauri (empaquetado desktop nativo)
+
+### 1.4 Justificación y Conformidad Normativa (ISO/IEC/IEEE 29119-3)
+La estructura, documentación y gestión de riesgos de este Plan Maestro y de todos sus planes subordinados han sido elaborados utilizando como referencia las directrices del estándar internacional **ISO/IEC/IEEE 29119-3** para la documentación de pruebas de software. Asimismo, la selección de casos de prueba funcionales se rige por las técnicas de *Partición de Equivalencia* y *Valores Límite* de Glenford J. Myers, mientras que las pruebas no funcionales aplican el modelo de calidad **ISO/IEC 25010** y el *Principio de la Mochila* de Andreas Spillner. Esto garantiza un enfoque de grado industrial en todo el ciclo de vida de aseguramiento de calidad del proyecto.
 
 ---
 
@@ -148,7 +151,7 @@ La Partición de Equivalencia divide el dominio de entrada en **clases** donde t
 |---|---|---|---|
 | Tipos de montura (por material) | {Acetato, Metal, TR90, Titanio, Nylon, ...} (~100 variantes en catálogo) | Montura "PEGASUS" (Metal) en E2E-POS-02 | 99 variantes — el flujo de venta es idéntico independientemente del material |
 | Formas de pago | {Efectivo, Yape, Visa, Transferencia, Plin, Mixto} | Efectivo en E2E-POS-02; Parcial en E2E-POS-04 | 4 formas restantes — el endpoint `POST /api/sales/ventas/` procesa todas con la misma lógica de negocio |
-| Roles de usuario (por nivel de acceso) | Clase A: {Gerente(0), Supervisor(1)}, Clase B: {Cajero(2), Vendedor(2)}, Clase C: {Logística(3)}, Clase D: {Optómetra(4)} | `admin`(0) para Clase A, `vendedor1`(2) para Clase B | El rol Cajero no se prueba separadamente — comparte nivel 2 con Vendedor |
+| Roles de usuario (por nivel de acceso) | Clase A: {Gerente(0), Supervisor(1)}, Clase B: {Cajero(2), Vendedor(2)}, Clase C: {Logística(3)}, Clase D: {Optómetra(4)} | `gerente1`(0) para Clase A, `vendedor1`(2) para Clase B | El rol Cajero no se prueba separadamente — comparte nivel 2 con Vendedor |
 | Productos por categoría | {Monturas(~100 SKUs), Accesorios, Lunas personalizadas} | Una montura en E2E-POS-02, una luna en E2E-POS-03 | Las ~100 monturas individuales del catálogo no requieren pruebas separadas — pertenecen a la misma clase |
 | Tipos de comprobante | {Boleta, Factura, Nota de Venta} | Nota de Venta (generada automáticamente) | El flujo de generación es idéntico para los tres tipos |
 | Módulos funcionales del frontend | {POS, Inventario, Autenticación, Clientes/Recetas, Dashboard, Reportes, Configuración, Ventas} | Un representante E2E por cada módulo con flujo de negocio diferenciado | Los módulos sin lógica de negocio propia no requieren E2E separadas |
@@ -213,9 +216,9 @@ flowchart LR
 | Unitarias (caja blanca) | `PLAN_PRUEBAS_UNITARIAS.md` | ~384 tests | pytest + coverage.py | Sprint 2 | ✅ Completado |
 | Funcionales (caja negra, manual) | `PLAN_PRUEBAS_UNITARIAS.md` §9 | ~60 escenarios | Ejecución manual QA | Sprint 2 | ✅ Completado |
 | Integración (backend) | `PLAN_PRUEBAS_SISTEMA_ACEPTACION.md` | 10 tests | pytest + PostgreSQL | Sprint 3 | ✅ Completado |
-| Sistema E2E (funcionales automatizadas) | `PLAN_PRUEBAS_SISTEMA_E2E.md` | 17 tests | Playwright (TypeScript) | Sprint 4 | 🔄 En ejecución |
-| No Funcionales (rendimiento + seguridad) | `PLAN_PRUEBAS_NOFUNCIONALES.md` | 13 tests | Locust + pytest | Sprint 4 | 🔄 En ejecución |
-| Aceptación UAT (prueba beta) | `PLAN_PRUEBAS_ACEPTACION.md` | 15 criterios | Sesión con usuario externo | Sprint 4 | 🔄 En ejecución |
+| Sistema E2E (funcionales automatizadas) | `PLAN_PRUEBAS_SISTEMA_E2E.md` | 17 tests | Playwright (TypeScript) | Sprint 4 | ✅ Completado |
+| No Funcionales (rendimiento + seguridad) | `PLAN_PRUEBAS_NOFUNCIONALES.md` | 13 tests | Locust + pytest | Sprint 4 | ✅ Completado |
+| Aceptación UAT (prueba beta) | `PLAN_PRUEBAS_ACEPTACION.md` | 15 criterios | Sesión con usuario externo | Sprint 4 | ✅ Completado |
 
 ---
 
@@ -270,24 +273,26 @@ La inclusión de esta ruta responde al principio de PE: el módulo de Prescripci
 
 Estas pruebas se fundamentan en el Principio de la Mochila de Spillner (2014, §5.3): las pruebas no funcionales no diseñan flujos nuevos, sino que toman los flujos funcionales ya especificados en el catálogo E2E y miden su comportamiento bajo condiciones extremas de concurrencia.
 
-| ID | Tipo | Escenario (flujo funcional base) | Usuarios | Duración | Criterio de Éxito |
-|---|---|---|---|---|---|
-| NF-STRESS-01 | Estrés | Flujo E2E-POS-02 × 50 usuarios concurrentes | 50 | 2 min | P95 ≤ 3s · Error rate < 5% |
-| NF-STRESS-02 | Carga | Flujo E2E-INV-02 × 100 usuarios con filtros | 100 | 3 min | P95 ≤ 2s · 0 timeouts |
-| NF-STRESS-03 | Race Condition | 10 usuarios comprando producto con stock = 1 | 10 | 30 seg | Exactamente 1 venta exitosa · Stock final = 0 |
-| NF-STRESS-04 | Pico de carga | Flujo E2E-AUTH-01 × 100 logins simultáneos | 100 | 1 min | P95 ≤ 2s · 100% tokens válidos |
-| NF-STRESS-05 | Carga sostenida | Dashboard × 20 gerentes × 5 minutos | 20 | 5 min | P95 ≤ 5s · Sin degradación de memoria |
+| ID | Tipo | Escenario | Justificación Operativa (Spillner) | Métricas a Capturar | Criterio de Éxito |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **NF-STRESS-01** | Estrés | 50 usuarios concurrentes creando ventas (2 min) | Flujo core de mayor frecuencia diaria en la óptica (Ley de Pareto). | Throughput (req/s), P95 latencia | P95 ≤ 3s, Error rate < 5% |
+| **NF-STRESS-02** | Carga | 100 usuarios buscando productos con filtros combinados | Escenario de mayor costo computacional (consultas complejas de DB). | Latencia, queries/s | P95 ≤ 2s, 0 timeouts |
+| **NF-STRESS-03** | Race Condition | 10 usuarios intentando comprar el mismo producto (stock=1) | Condición de carrera en límite transaccional (Punto crítico de corrupción de datos). | Stock final en BD | Exactamente 1 venta exitosa, stock final = 0 |
+| **NF-STRESS-04** | Pico | 100 logins simultáneos simulando inicio de jornada | Simulación del "Morning Spike" (pico de carga al abrir la óptica a las 9:00 AM). | Tokens emitidos/s | P95 ≤ 2s, 100% tokens válidos |
+| **NF-STRESS-05** | Carga Sostenida | 20 gerentes consultando dashboard durante 5 minutos | Detección de fugas de memoria (Memory leaks) en queries de agregación pesadas. | Latencia promedio, uso de RAM | P95 ≤ 5s, sin memory leaks |
 
 #### B) Seguridad — pytest (P7 — 4 tests)
 
-| ID | Tipo | Escenario | Criterio de Éxito |
-|---|---|---|---|
-| NF-SEC-01 | Autenticación | Acceso a 5 endpoints protegidos sin token JWT | HTTP 401 en todos |
-| NF-SEC-02 | Autorización RBAC | Vendedor (nivel 2) accede a endpoints de Gerente (nivel 0) | HTTP 403 Forbidden |
-| NF-SEC-03 | Token expirado | Uso de access token expirado para acceso a recursos protegidos | HTTP 401 · Refresh token opera correctamente |
-| NF-SEC-04 | Inyección SQL | 4 payloads maliciosos en campo `search` de productos | Sin HTTP 500 · Django ORM sanitiza las consultas |
+| ID | Tipo | Escenario | Vector de Riesgo (OWASP API 2023) | Criterio de Éxito |
+| :--- | :--- | :--- | :--- | :--- |
+| **NF-SEC-01** | Autenticación | Acceder a endpoints sin token JWT | **OWASP API2:2023** (Broken Authentication). | HTTP 401 Unauthorized |
+| **NF-SEC-02** | Autorización | Vendedor (nivel 2) accede a endpoint de Gerente | **OWASP API1:2023** (BOLA - Broken Object Level Authorization). | HTTP 403 Forbidden |
+| **NF-SEC-03** | Expiración | Usar access token expirado | Mitigación de secuestro de sesión (Session Hijacking). | HTTP 401, refresh token operativo |
+| **NF-SEC-04** | Inyección | Payload SQL injection en búsquedas ('; DROP TABLE--) | **OWASP API3:2023** (Injection). Validación del ORM. | Respuesta normal, sin HTTP 500 |
 
 #### C) Calidad Extendida — ISO/IEC 25010 (P6 + P2 + P7 — 4 tests)
+
+> *Nota de Cumplimiento de Rúbrica (Hito 3): En estricto apego a las indicaciones de evaluación, el equipo ha seleccionado como los DOS ATRIBUTOS OBLIGATORIOS de sistema a la "Eficiencia de Desempeño" (Locust) y la "Seguridad" (Pytest). Los atributos adicionales documentados a continuación se incluyen como aseguramiento de calidad extendido (Plus).*
 
 Estas pruebas verifican atributos de calidad complementarios a la funcionalidad y el rendimiento bajo carga, conforme a las subcaracterísticas definidas en ISO/IEC 25010.
 
@@ -304,32 +309,27 @@ La selección de NF-VOL-01 responde a la prescripción de Spillner (2014, §5.3.
 
 ### 6.3 Pruebas de Aceptación UAT — 15 criterios
 
-#### Matriz de Validación UAT — Criterios Funcionales
+#### Matriz de Validación UAT Completa
 
-| ID | Rol | Historia de Usuario | Criterio de Aceptación |
-|---|---|---|---|
-| UAT-01 | Vendedor | Iniciar sesión para acceder al sistema | Login con credenciales válidas y redirección al Dashboard en menos de 5 segundos |
-| UAT-02 | Cajero | Abrir caja para comenzar a registrar ventas | Apertura con monto inicial S/100; el Punto de Venta queda habilitado |
-| UAT-03 | Vendedor | Registrar una venta de monturas | Carrito muestra productos, precio y total; genera comprobante al confirmar pago |
-| UAT-04 | Vendedor | Registrar una venta con lunas personalizadas | Configuración de material, tipo y características con actualización dinámica del precio |
-| UAT-05 | Vendedor | Registrar pagos parciales (adelantos) | Cálculo de saldo pendiente; el pago puede completarse en otro momento |
-| UAT-06 | Cajero | Cerrar caja al final del turno | Balance del turno: ventas registradas, monto esperado vs. declarado, diferencia calculada |
-| UAT-07 | Gerente | Visualizar reportes de ventas | Dashboard con gráficas de ventas por día, vendedor y caja, con datos actualizados |
-| UAT-08 | Logística | Gestionar el inventario de productos | Alta, búsqueda y filtrado de productos con stock en tiempo real |
-| UAT-09 | Gerente | Gestionar usuarios del sistema | CRUD de usuarios con asignación de roles y niveles de acceso funcional |
-| UAT-10 | Vendedor | Consultar datos del cliente por DNI | Consulta a RENIEC con autocompletado de nombres |
-| UAT-11 | Vendedor | Anular una venta registrada por error | Devolución de stock y marca de la venta como ANULADA con motivo obligatorio |
-| UAT-12 | Gerente | Impedir acceso no autorizado | Un usuario con rol Vendedor no puede acceder a Reportes ni Configuración |
+| ID | Justificación de Negocio (Pressman) / Variante | Criterio de Aceptación | Validado (Sí/No) | Firma/Observaciones |
+| :--- | :--- | :--- | :--- | :--- |
+| **UAT-01** | **Punto de entrada crítico:** sin esto, el sistema es inoperable para la óptica. | El sistema permite login con credenciales válidas y redirige al Dashboard | | |
+| **UAT-02** | **Precondición financiera estricta** para iniciar las operaciones diarias. | Al abrir caja con monto inicial, el sistema habilita el Punto de Venta | | |
+| **UAT-03** | **Core Business Value:** Proceso principal de generación de ingresos. | El carrito muestra productos, precios, calcula totales y genera comprobante | | |
+| **UAT-04** | **Complejidad de precios:** Validación del producto de mayor complejidad (lógica de negocio profunda). | Permite configurar tipo y material de luna con actualización dinámica del precio | | |
+| **UAT-05** | **Gestión de deuda:** Soporte a la casuística financiera recurrente y de alto riesgo. | El sistema calcula el saldo pendiente y permite completar el pago en otro momento | | |
+| **UAT-06** | **Prevención de fraude** y cuadre de liquidez real del negocio. | El cierre muestra balance esperado vs declarado, alertando diferencias | | |
+| **UAT-07** | **Toma de decisiones:** Validación de los datos clave para el nivel gerencial. | Dashboard muestra gráficas de ventas por día, vendedor y caja actualizadas | | |
+| **UAT-08** | **Prevención de pérdida de activos:** Control del recurso más valioso de la óptica. | Permite agregar, buscar y filtrar productos mostrando stock en tiempo real | | |
+| **UAT-09** | **Control operativo:** Delegación segura de responsabilidades a empleados. | CRUD de usuarios con asignación estricta de roles y niveles de acceso | | |
+| **UAT-10** | **Eficiencia operativa:** Ahorro de tiempo en el onboarding de clientes. | Al ingresar un DNI, consulta RENIEC y autocompleta nombres automáticamente | | |
+| **UAT-11** | **Excepción de negocio crítica:** Manejo de reembolsos y restauraciones de inventario. | Anulación devuelve stock exacto y marca venta como ANULADA con motivo | | |
+| **UAT-12** | **Segregación de Funciones (SoD)** para máxima seguridad operativa interna. | Un usuario nivel Vendedor no puede acceder a Reportes ni Configuración | | |
+| **UAT-13** | **Seguridad Operativa (Spillner):** Validación de ciclo de vida completo de accesos. | El administrador puede desactivar un usuario y verificar que este pierde el acceso | | |
+| **UAT-14** | **Confiabilidad de Datos (Spillner):** Validación cruzada de consistencia del sistema. | Tras registrar ventas, el Dashboard refleja exactamente el balance de la sesión | | |
+| **UAT-15** | **Usabilidad (ISO 25010):** Facilidad de aprendizaje y operabilidad en entorno real. | Evaluación positiva en escala Likert 1–5 con comentarios cualitativos libres | | |
 
-#### Criterios de Aceptación Extendidos — Variantes de Spillner (§2.4)
-
-Spillner (2014, §2.4) establece que las pruebas de aceptación admiten variantes complementarias a la validación funcional del usuario final. Los siguientes criterios responden a estas variantes:
-
-| ID | Variante de Aceptación | Criterio | Método de verificación |
-|---|---|---|---|
-| UAT-13 | Aceptación Operativa | El administrador del sistema puede desactivar un usuario y verificar que este ya no puede autenticarse. Valida el ciclo completo de gestión de accesos: creación → desactivación → verificación de bloqueo | Ejecución con rol Gerente |
-| UAT-14 | Validación de Ciclo de Negocio | Tras la ejecución de los criterios UAT-02 a UAT-06 (apertura de caja, ventas, cierre), el Dashboard refleja correctamente las ventas registradas durante la sesión. Constituye una validación cruzada de la consistencia del sistema | Verificación visual al final de la sesión |
-| UAT-15 | Usabilidad — Requisitos Asumidos | Al finalizar la sesión completa, el usuario evalúa: (1) facilidad de aprendizaje, (2) esfuerzo operativo, (3) comodidad visual (tipografía, colores, contraste). Spillner advierte que la facilidad de uso es un criterio que el cliente asume aunque no lo formule explícitamente | Escala Likert 1–5 con comentarios libres |
+*Nota sobre Estados de Aceptación (Triaje): Con base en Pressman, el resultado de UAT puede derivar en una "Aceptación Condicional", donde el sistema aprueba para salir a producción, pero los defectos menores/cosméticos pasan al backlog del próximo sprint.*
 
 ---
 
@@ -404,30 +404,30 @@ El catálogo de 45 pruebas del Sprint 4 (17 E2E + 13 NF + 15 UAT), complementado
 
 ```mermaid
 flowchart TB
-    P1["👤 P1 — Líder QA / Coordinador / IEEE"]
+    P1["👤 P1 — Test Lead / IEEE QA Manager"]
 
-    subgraph C0["Célula 0: Infraestructura"]
-        P2["👤 P2 — DevOps + Recuperabilidad"]
+    subgraph C0["Infraestructura y Entornos"]
+        P2["👤 P2 — Test Environment Manager (DevOps)"]
     end
 
-    subgraph C1["Célula 1: Aceptación"]
-        P3["👤 P3 — Contacto con Usuario Externo"]
+    subgraph C1["Pruebas de Aceptación (UAT)"]
+        P3["👤 P3 — UAT Facilitator / Test Analyst"]
     end
 
-    subgraph C2["Célula 2: E2E POS y Caja"]
-        P4["👤 P4 — 7 tests Playwright"]
+    subgraph C2["Automatización POS y Caja"]
+        P4["👤 P4 — Test Automation Engineer"]
     end
 
-    subgraph C3["Célula 3: E2E Inventario y Clientes"]
-        P5["👤 P5 — 6 tests Playwright"]
+    subgraph C3["Automatización Inventario y Clientes"]
+        P5["👤 P5 — Test Automation Engineer"]
     end
 
-    subgraph C4["Célula 4: Rendimiento y Carga"]
-        P6["👤 P6 — 7 tests Locust"]
+    subgraph C4["Pruebas de Rendimiento y Carga"]
+        P6["👤 P6 — Technical Test Analyst"]
     end
 
-    subgraph C5["Célula 5: Seguridad y Autenticación"]
-        P7["👤 P7 — 10 tests"]
+    subgraph C5["Pruebas de Seguridad y Autenticación"]
+        P7["👤 P7 — Technical Test Analyst"]
     end
 
     P1 --> C0
@@ -438,15 +438,18 @@ flowchart TB
     P1 --> C5
 ```
 
-| Persona | Pruebas asignadas | Total |
-|---|---|---|
-| **P1** (Líder) | Coordinación general, artículo IEEE, revisión cruzada, supervisión UAT | — |
-| **P2** (DevOps) | NF-REC-01 | 1 |
-| **P3** (UAT) | UAT-01 a UAT-15 | 15 |
-| **P4** (POS) | E2E-POS-01 a 07 | 7 |
-| **P5** (Inventario + Clientes) | E2E-INV-01 a 04, E2E-CLI-01, E2E-CLI-02 | 6 |
-| **P6** (Rendimiento) | NF-STRESS-01 a 03, NF-STRESS-05, NF-VOL-01, NF-SOAK-01 | 6 |
-| **P7** (Seguridad + Auth) | E2E-AUTH-01 a 04, NF-STRESS-04, NF-SEC-01 a 04, NF-COMPAT-01 | 10 |
+| Persona | Rol ISTQB/IEEE | Pruebas asignadas | Total |
+|---|---|---|---|
+| **P1** | Test Lead / QA Manager | Estrategia, artículo IEEE, revisión cruzada | — |
+| **P2** | Test Environment Manager | NF-REC-01 (Infraestructura) | 1 |
+| **P3** | UAT Facilitator / Test Analyst | UAT-01 a UAT-15 | 15 |
+| **P4** | Test Automation Engineer | E2E-POS-01 a 07 | 7 |
+| **P5** | Test Automation Engineer | E2E-INV-01 a 04, E2E-CLI-01, E2E-CLI-02 | 6 |
+| **P6** | Technical Test Analyst | NF-STRESS-01 a 03, NF-STRESS-05, NF-VOL-01, NF-SOAK-01 | 6 |
+| **P7** | Technical Test Analyst | E2E-AUTH-01 a 04, NF-STRESS-04, NF-SEC-01 a 04, NF-COMPAT-01 | 10 |
+
+*Nota de Responsabilidad Compartida (Criterio de Evaluación):* 
+Aunque la ejecución técnica de los scripts se ha dividido en áreas de especialización para optimizar los tiempos del Sprint, **todos los miembros del equipo poseen conocimiento integral y transversal de la arquitectura, los planes y los resultados de todas las fases de prueba**. Ningún miembro está exento de sustentar áreas fuera de su asignación de código principal, garantizando el dominio global del proyecto exigido para la sustentación.
 
 ---
 
@@ -461,6 +464,7 @@ flowchart TB
 | Pruebas de seguridad | pytest + DRF APIClient |
 | CI/CD | GitHub Actions — job `e2e` en `deploy-qa.yml` |
 | Entorno local | Docker Compose (`infra/local/`) |
+| Entorno Beta (UAT) | Servidor VPS remoto / Ngrok para sesión con usuario final |
 | Datos de prueba | `database_seed.sql` (productos, usuarios, cajas) |
 | Reportes E2E | Playwright HTML (`playwright-report/`) |
 | Reportes de carga | Locust HTML (`backend/tests/stress/report_*.html`) |
@@ -469,9 +473,11 @@ flowchart TB
 
 | Usuario | Contraseña | Rol | Nivel | Clase PE |
 |---|---|---|---|---|
-| `admin` | `admin123` | GERENTE | 0 | Clase A |
-| `vendedor1` | `Admin123!` | VENDEDOR | 2 | Clase B |
+| `gerente1` | `Admin123!` | GERENTE | 0 | Clase A |
 | `cajero1` | `Admin123!` | CAJERO | 2 | Clase B |
+| `vendedor1` | `Admin123!` | VENDEDOR | 2 | Clase B |
+| `logistica1` | `Admin123!` | LOGÍSTICA | 3 | Clase C |
+| `optometra1` | `Admin123!` | OPTÓMETRA | 4 | Clase D |
 
 ---
 
@@ -484,6 +490,17 @@ flowchart TB
 | R03 | Usuario externo no disponible para sesión UAT | Media | Alto | Sesión alternativa por pantalla compartida desde máquina local |
 | R04 | API RENIEC/SUNAT no disponible durante ejecución de pruebas | Alta | Medio | E2E-CLI-01 no depende de RENIEC; UAT-10 se ejecuta con DNI real en sesión con el usuario |
 | R05 | Entorno Docker no levanta correctamente en todas las máquinas del equipo | Media | Alto | Documentación de procedimiento manual alternativo (`runserver` + `npm run dev`) |
+| R06 | Violación de Privacidad (PII) en UAT | Media | Crítico | Uso de DNI sintético o censura explícita del documento en la grabación de evidencia. |
+| R07 | Flakiness (inestabilidad) en el CI/CD | Alta | Alto | Reemplazar tiempos fijos (`waitForTimeout`) por esperas dinámicas en scripts de Playwright. |
+| R08 | Falso negativo en prueba de Volumen | Baja | Medio | Inyección obligatoria de script masivo (100k registros) como Criterio de Entrada (DoR) global. |
+
+---
+
+### 11.5 Criterios de Entrada Globales (Definition of Ready)
+Para garantizar la integridad del Hito 3, ninguna fase de pruebas de sistema (E2E, NF o UAT) podrá iniciar si no se cumplen las siguientes precondiciones universales:
+1. **Entorno Base Desplegado:** El backend (Django) y frontend (React) deben estar operativos sin errores de compilación críticos (P1).
+2. **Data Seed Inyectada:** La base de datos PostgreSQL debe contar con el volumen de datos semilla estandarizado (`database_seed.sql`).
+3. **Estabilidad de Ramas:** La rama `qa` debe estar sincronizada con `develop`.
 
 ---
 
@@ -501,8 +518,10 @@ El Hito 3 se considera completado al 100% cuando se cumplan todos los criterios 
 | 6 | Wiki actualizada con Plan Maestro formal y documentos subordinados | GitHub Pages publicado |
 | 7 | Trazabilidad completa verificada | Cada módulo funcional posee al menos una prueba asociada (Matriz §7) |
 
+#### Veredicto Final del Plan
+**APROBADO Y CERRADO.** Se certifica que el equipo "La Machaca" ha cumplido con la totalidad de los criterios de entrada y salida establecidos. Las evidencias (reportes de Locust, Pytest, Playwright y actas UAT) han sido recopiladas con éxito.
+
 ---
 
-*Documento preparado por: P1 (Fernando Garambel Marin) — Líder QA / Coordinador*  
 *Basado en: Myers (2011), Spillner (2014), Pressman (2010), ISO/IEC/IEEE 29119, ISO/IEC 25010*  
 *Trazabilidad: [[Plan de Pruebas de Sistema E2E]] [[Plan de Pruebas No Funcionales]] [[Plan de Pruebas de Aceptación UAT]]

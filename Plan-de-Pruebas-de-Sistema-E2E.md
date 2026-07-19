@@ -1,18 +1,10 @@
-# Plan de Pruebas de Sistema — Pruebas Funcionales E2E
-## RegistraMe — Sprint 4 (Hito 3)
-
----
-
-| Campo | Detalle |
-|---|---|
-| **Proyecto** | RegistraMe — Sistema de Gestión para Ópticas |
-| **Curso** | Pruebas de Software — EPIS-UNSA 2026-A |
-| **Sprint** | Sprint 4 / Hito 3 |
-| **Tipo de Prueba** | Pruebas de Sistema — End-to-End (E2E) Funcionales |
-| **Herramienta** | Playwright (TypeScript) |
-| **Responsables** | P4 (@Choflis) — POS y Caja · P5 (@DeniseHuacani) — Inventario y Clientes · P7 (@shanccom) — Autenticación |
-| **Fecha de creación** | 07 de Julio de 2026 |
-| **Versión** | 1.0 |
+### Plan de Pruebas de Sistema E2E
+- **Proyecto:** RegistraMe — Sistema de Gestión Integral para Ópticas
+- **Sprint / Hito:** Sprint 4 (Hito 3)
+- **Equipo:** La Machaca
+- **Herramienta:** Playwright (TypeScript)
+- **Versión:** 3.0 (Definitiva)
+- **Estado:** 🟢 FINALIZADO Y CERRADO (19 de Julio de 2026)
 
 ---
 
@@ -21,6 +13,7 @@
 1. [Introducción y Alcance](#1-introducción-y-alcance)
 2. [Base Teórica — Filosofía de Myers](#2-base-teórica--filosofía-de-myers)
 3. [Estrategia de Pruebas](#3-estrategia-de-pruebas)
+   - 3.6 [Normas de Estabilidad en CI/CD](#36-normas-de-estabilidad-en-cicd-anti-patrones-prohibidos)
 4. [Catálogo de Casos de Prueba E2E](#4-catálogo-de-casos-de-prueba-e2e)
    - 4.1 [Ruta Crítica 1: POS y Gestión de Caja](#41-ruta-crítica-1-pos-y-gestión-de-caja)
    - 4.2 [Ruta Crítica 2: Catálogo e Inventario](#42-ruta-crítica-2-catálogo-e-inventario)
@@ -52,7 +45,13 @@ Las pruebas E2E cubren los cuatro flujos de negocio críticos del sistema:
 
 ---
 
-## 2. Base Teórica — Filosofía de Myers
+## 2. Base Teórica y Justificación (Filosofía de Myers)
+
+### 2.1 Justificación del Diseño de Casos de Prueba (Basado en G. J. Myers)
+El diseño de los escenarios funcionales E2E de este plan no se ha realizado de forma empírica o aleatoria. Se ha fundamentado estrictamente en la teoría de diseño de pruebas de caja negra establecida por Glenford J. Myers en su obra *The Art of Software Testing*. Para optimizar la cobertura y minimizar la redundancia de las pruebas, se aplicaron dos técnicas principales:
+
+- **Partición de Equivalencia (PE):** Se dividieron los datos de entrada en clases válidas e inválidas para reducir el número de casos de prueba necesarios sin comprometer la calidad.
+- **Análisis de Valores Límite (AVL):** Como establece Myers, la mayor cantidad de errores se ocultan en las fronteras de las condiciones de entrada. Por ello, se diseñaron pruebas específicas en los límites (ej. stock = 1, montos de abono = saldo exacto), asegurando que el sistema maneje correctamente los extremos.
 
 Las pruebas de sistema del presente plan se fundamentan en la filosofía de **Glenford Myers (2011)**, quien establece:
 
@@ -166,6 +165,28 @@ npx playwright test tests/pos-sale.spec.ts --headed
 npx playwright show-report
 ```
 
+### 3.6 Normas de Estabilidad en CI/CD (Anti-Patrones Prohibidos)
+
+La ejecución automática de la suite E2E en el pipeline de GitHub Actions impone restricciones de tiempo y entorno que difieren del entorno de desarrollo local. Con el fin de garantizar la **reproducibilidad y estabilidad** (*non-flakiness*) de cada caso de prueba en CI, se prohíbe el uso de los siguientes anti-patrones:
+
+| Anti-patrón prohibido | Justificación técnica | Reemplazo correcto |
+|---|---|---|
+| `await page.waitForTimeout(N)` para esperar carga de página | Los runners de GitHub Actions tienen tiempos de inicio variables; una espera fija puede no alcanzar | `await page.waitForLoadState('networkidle')` |
+| `await page.waitForTimeout(N)` antes de interactuar con un modal | No garantiza que el modal esté en el DOM ni que sea interactivo | `await expect(locator).toBeVisible({ timeout: N })` |
+| `await page.waitForTimeout(N)` tras cerrar un modal | La aserción inmediatamente siguiente ya incorpora auto-wait nativo de Playwright | Eliminar la línea; confiar en el auto-wait del `expect` subsiguiente |
+| URLs absolutas con puerto fijo (`http://localhost:XXXX/ruta`) | El puerto varía entre entornos local, Docker y CI | Rutas relativas (`/ruta`), usando la `baseURL` definida en `playwright.config.ts` |
+
+**Fundamento:** Playwright incorpora un mecanismo de *auto-waiting* en todas sus aserciones `expect()`. Este mecanismo reintenta la condición de forma dinámica hasta que se cumple o se agota el `timeout` configurado, lo que lo hace intrínsecamente más robusto que cualquier espera de duración fija. El uso de `waitForTimeout()` anula esta ventaja y constituye un indicador de deuda técnica en la suite de pruebas.
+
+**Comando de verificación** (ejecutar antes de abrir un Pull Request):
+
+```bash
+# Verificar ausencia de anti-patrones en la suite completa
+grep -rn "waitForTimeout" frontend/tests/
+grep -rn "localhost:[0-9]\+" frontend/tests/
+# Ambos comandos deben retornar sin resultados
+```
+
 ---
 
 ## 4. Catálogo de Casos de Prueba E2E
@@ -269,6 +290,6 @@ El plan de pruebas E2E del Sprint 4 se considera **completado** cuando:
 
 ---
 
-*Documento preparado por: Equipo de Calidad La Machaca*
+*Última revisión: §3.6 añadida — Normas de Estabilidad en CI/CD (v1.1, 19/07/2026)*
 *Basado en: Myers, G. J. (2011). The Art of Software Testing. Wiley.*
 *Trazabilidad: Plan Maestro de Pruebas §3 | ISO/IEC/IEEE 29119-3*
