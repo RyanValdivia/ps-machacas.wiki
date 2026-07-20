@@ -891,11 +891,12 @@ cd backend/tests/stress
 
 **Evidencia**
 
-La prueba se ejecutó en modo headless (30 min). No se utilizó la interfaz web de Locust.
+La prueba se ejecutó en modo headless (30 min). 
 
 **Figura 21.** Resultados de NF-SOAK-01 (`report_soak.html`).
 
-*(Insertar captura: Statistics/Charts de report_soak.html.)*
+<img width="1084" height="867" alt="image" src="https://github.com/user-attachments/assets/47f2c62d-c992-4086-abdf-a1a4e0797754" />
+
 
 **Resultados**
 
