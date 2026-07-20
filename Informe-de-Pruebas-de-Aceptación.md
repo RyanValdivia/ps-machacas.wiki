@@ -345,24 +345,19 @@ Nota: En estricto apego a las normativas de Privacidad de Datos (PII), el docume
 
 
 > Yo, Cristina Melchora Palo Peña confirmo haber participado en la sesión de validación del sistema RegistraMe el día 08/07/2026 y valido que los criterios marcados como aprobados en la Matriz UAT cumplen con mis expectativas de negocio.		
-<div style="text-align:center;">
-  <img src="https://hackmd.io/_uploads/BJuMwuamMx.png" width="200">
+<div style="text-align:right;">
+  <img src="https://hackmd.io/_uploads/BJuMwuamMx.png" width="50">
 </div>
 
-
-
-
-
-
-					
+			
 							
 ### 12.3 Firmas
 
 | Rol | Nombre | Firma / Visto Bueno | Fecha |
 |---|---|---|---|
-| **Coordinador UAT (P3)** | Fabiana Francinet Pacheco Palo | ![image](https://hackmd.io/_uploads/SkSZLa3mMg.png)| 08/07/26 |
-| **Supervisor (P1)** | Fernando Garambel Marin | ![image](https://hackmd.io/_uploads/HJiM8p3mMe.png)| 08/07/26|
-| **Usuario validador** | Cristina Palo Peña|![image](https://hackmd.io/_uploads/BytASpnXfl.png)|08/07/26|
+| **Coordinador UAT (P3)** | Fabiana Francinet Pacheco Palo | <img src="https://hackmd.io/_uploads/SkSZLa3mMg.png" width="80"/> | 08/07/26 |
+| **Supervisor (P1)** | Fernando Garambel Marin | <img src="https://hackmd.io/_uploads/HJiM8p3mMe.png" width="80"/> | 08/07/26 |
+| **Usuario validador** | Cristina Palo Peña | <img src="https://hackmd.io/_uploads/BytASpnXfl.png" width="80"/> | 08/07/26 |
 
  Firma Digital
  https://docs.google.com/spreadsheets/d/12vB3a3kqhhW5SvPnvoOKWkYpsqBtn8CTZTW0u7tYGhs/edit?usp=sharing
