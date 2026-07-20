@@ -18,7 +18,7 @@
 | **Fecha de ejecución** | 08 de Julio de 2026 |
 | **Hora de sesión** | 7:00 pm |
 | **Usuario validador** | Cristina Palo Peña |
-| **Versión del informe** | 2.0 |
+| **Versión del informe** | 1.0 |
 
 ---
 
@@ -68,7 +68,7 @@ Validar que el sistema **RegistraMe** satisface las necesidades reales del negoc
 | **Escenarios no validados** | 1 de 12 |
 | **Umbral mínimo requerido** | 10 de 12 (83.3 %) |
 | **Porcentaje de aprobación** | 91.6% |
-| **Veredicto UAT** | APROBADO CONDICIONALMENTE (Con Reservas) |
+| **Veredicto UAT** | APROBADO |
 
 ### Módulos evaluados
 
@@ -118,7 +118,7 @@ Tras la observaciones y mejoras explicitas para el usuario final
 
 ### 4.4 Riesgos residuales para puesta en producción
 
-Tras la sesión UAT, persisten los siguientes riesgos identificados para la puesta en producción:
+_[COMPLETAR: Identificar riesgos que permanecen después de esta sesión UAT. Ejemplos: funcionalidades no cubiertas, condiciones de borde no probadas, dependencias externas no validadas.]_
 
 | Riesgo | Probabilidad | Impacto | Mitigación sugerida |
 |---|---|---|---|
@@ -207,20 +207,17 @@ Tras la sesión UAT, persisten los siguientes riesgos identificados para la pues
 |---|---|
 | Escenarios planificados | 12 |
 | Escenarios ejecutados | 12 |
-| Escenarios no ejecutados | 0 |
-| Escenarios validados | 11 |
-| Escenarios no validados | 1 (UAT-09) |
-| Porcentaje de ejecución | 100% |
-| Porcentaje de validación | 91.6% |
+| Escenarios no ejecutados (y motivo) | 1 |
+| Porcentaje de ejecución | 91% |
 
 ### 8.2 Cobertura por roles de usuario
 
-| Rol | Escenarios asignados | Ejecutados | Validados |
-|---|---|---|---|
-| Vendedor | UAT-01, UAT-03, UAT-04, UAT-05, UAT-10, UAT-11 | 6/6 (100%) | 6/6 (100%) |
-| Cajero | UAT-02, UAT-06 | 2/2 (100%) | 2/2 (100%) |
-| Gerente | UAT-07, UAT-09, UAT-12 | 3/3 (100%) | 2/3 (66.7%) |
-| Logística | UAT-08 | 1/1 (100%) | 1/1 (100%) |
+| Rol | Escenarios asignados | Ejecutados |
+|---|---|---|
+| Vendedor | UAT-01, UAT-03, UAT-04, UAT-05, UAT-10, UAT-11 | 100% |
+| Cajero | UAT-02, UAT-06 | 100% |
+| Gerente | UAT-07, UAT-09, UAT-12 | 33.3% |
+| Logística | UAT-08 | 100% |
 
 ### 8.3 Duración de la sesión
 
@@ -269,6 +266,8 @@ El sistema fue desplegado en un servidor temporal (VPS/Ngrok) y la usuaria acced
 ---
 
 ## 10. Observaciones Textuales del Usuario
+
+> **Instrucción:** Transcribir literalmente los comentarios relevantes del usuario durante cada escenario. Esta sección corresponde a IEEE 829 §V.D.
 
 ### 10.1 Comentarios por escenario
 
@@ -328,23 +327,9 @@ Nota: En estricto apego a las normativas de Privacidad de Datos (PII), el docume
 | Confirmación escrita del usuario | 1 |✅|  No|
 
 
-## 12. Lecciones Aprendidas
+## 12. Aprobaciones y Firma
 
-1. **Separar ejecución de validación en las métricas.** Todos los escenarios UAT se ejecutaron (12/12), pero uno no fue validado por el usuario (UAT-09). Registrar por separado *ejecutados* y *validados* evita confundir cobertura de prueba con aprobación de negocio.
-
-2. **Involucrar al usuario real desde el diseño de escenarios.** Los comentarios más valiosos (monto obligatorio en apertura de caja, trazabilidad de productos en ventas, búsqueda en inventario) surgieron durante el uso prolongado, no en pruebas técnicas previas.
-
-3. **Validar formularios administrativos con datos duplicados.** UAT-09 demostró que la ausencia de validación anticipada de correos duplicados genera rechazo del criterio y frustración en el usuario; conviene incluir estas reglas en casos de prueba funcionales antes del UAT.
-
-4. **Grabación y evidencias desde el inicio.** Mantener video, capturas por escenario y registro en tiempo real (Google Sheets) facilitó la trazabilidad y la redacción del informe sin depender de la memoria posterior.
-
-5. **Despliegue remoto accesible para el validador.** El acceso vía VPS/Ngrok permitió que la usuaria interactuara desde su propio entorno (Windows 11, Brave), cumpliendo el espíritu de una prueba beta formal sin instalaciones locales complejas.
-
----
-
-## 13. Aprobaciones y Firma
-
-### 13.1 Definition of Done — Verificación final
+### 12.1 Definition of Done — Verificación final
 
 | Criterio | Estado |
 |---|---|
@@ -356,7 +341,7 @@ Nota: En estricto apego a las normativas de Privacidad de Datos (PII), el docume
 | Sección IEEE §V.D redactada con resultados y observaciones |✅|
 | Informe revisado por el supervisor (P1) | ✅ |
 
-### 13.2 Confirmación escrita del usuario
+### 12.2 Confirmación escrita del usuario
 
 
 > Yo, Cristina Melchora Palo Peña confirmo haber participado en la sesión de validación del sistema RegistraMe el día 08/07/2026 y valido que los criterios marcados como aprobados en la Matriz UAT cumplen con mis expectativas de negocio.		
@@ -371,7 +356,7 @@ Nota: En estricto apego a las normativas de Privacidad de Datos (PII), el docume
 
 					
 							
-### 13.3 Firmas
+### 12.3 Firmas
 
 | Rol | Nombre | Firma / Visto Bueno | Fecha |
 |---|---|---|---|
