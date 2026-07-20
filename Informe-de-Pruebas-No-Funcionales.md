@@ -135,11 +135,11 @@ cd backend/tests/stress
 
 **Figura 1.** Configuración de la prueba NF-STRESS-01 en Locust.
 
-*(Insertar captura: Locust UI, 50 users, spawn 10, host localhost:8000.)*
+<img width="1514" height="946" alt="image" src="https://github.com/user-attachments/assets/dcf2f28f-5671-4654-a2aa-6a7cf1078e6e" />
 
 **Figura 2.** Resultados de la prueba NF-STRESS-01 al finalizar.
 
-*(Insertar captura: Statistics/Charts al finalizar o reporte report_stress_01.html.)*
+<img width="1553" height="918" alt="image" src="https://github.com/user-attachments/assets/0b889252-8686-4afb-8d4a-49db877f2f5f" />
 
 **Resultados**
 
@@ -225,11 +225,11 @@ cd backend/tests/stress
 
 **Figura 3.** Configuración de la prueba NF-STRESS-02 en Locust.
 
-*(Insertar captura: Locust UI, 100 users, spawn 10, tras seed de 1 000 productos.)*
+<img width="1524" height="936" alt="image" src="https://github.com/user-attachments/assets/336edf2a-c8cf-4b34-9e91-09cb927b72e2" />
 
 **Figura 4.** Resultados de la prueba NF-STRESS-02 al finalizar.
 
-*(Insertar captura: Statistics/Charts o reporte report_stress_02.html.)*
+<img width="1532" height="942" alt="image" src="https://github.com/user-attachments/assets/3cb4614b-8bf2-46fe-841d-942391e4bf67" />
 
 **Resultados**
 
@@ -342,15 +342,11 @@ python seed_masivo.py --verificar-stock
 
 **Figura 5.** Configuración de la prueba NF-STRESS-03 en Locust.
 
-*(Insertar captura: Locust UI, 10 users, tras setup_nf03.ps1.)*
+<img width="1539" height="629" alt="image" src="https://github.com/user-attachments/assets/905297e3-1d17-42f9-b0eb-141328603bd5" />
 
 **Figura 6.** Resultados de la prueba NF-STRESS-03 al finalizar.
 
-*(Insertar captura: Statistics o reporte report_stress_03.html.)*
-
-**Figura 7.** Verificación de stock final en base de datos.
-
-*(Insertar captura: salida de seed_masivo.py --verificar-stock, prodStock=0, ventas=1.)*
+<img width="1600" height="794" alt="image" src="https://github.com/user-attachments/assets/d9786969-a51e-4456-9e2e-1a8f41976c2e" />
 
 **Resultados**
 
@@ -459,11 +455,11 @@ cd backend/tests/stress
 
 **Figura 8.** Configuración de la prueba NF-STRESS-05 en Locust.
 
-*(Insertar captura: Locust UI, 20 users, spawn 5.)*
+<img width="1527" height="946" alt="image" src="https://github.com/user-attachments/assets/c8e4fbc8-ade2-48ab-8c61-2c7be9f26dbd" />
 
 **Figura 9.** Resultados de la prueba NF-STRESS-05 al finalizar.
 
-*(Insertar captura: Statistics/Charts o reporte report_stress_05.html.)*
+<img width="1520" height="946" alt="image" src="https://github.com/user-attachments/assets/50c65833-2f57-4e0e-921e-9b2ab432f39a" />
 
 **Resultados**
 
@@ -540,13 +536,9 @@ cd backend/tests/stress
 
 **Evidencia**
 
-**Figura 15.** Configuración de la prueba NF-SPIKE-01 en Locust.
-
-*(Insertar captura: Locust UI, 200 users, spawn 7.)*
-
 **Figura 16.** Resultados de NF-SPIKE-01 al finalizar.
 
-*(Insertar captura: Statistics/Charts o reporte report_spike.html.)*
+<img width="1066" height="842" alt="image" src="https://github.com/user-attachments/assets/0293e43c-5ebf-437d-81d4-0791de577ad7" />
 
 **Resultados**
 
@@ -801,17 +793,13 @@ cd backend/tests/stress
 
 **Evidencia**
 
-**Figura 10.** Configuración de la prueba NF-VOL-01 en Locust (catálogo masivo).
-
-*(Insertar captura: Locust UI, 50 users, tras seed de 100 000 productos.)*
-
 **Figura 11.** Resultados de NF-VOL-01 al finalizar (catálogo masivo).
 
-*(Insertar captura: Statistics/Charts o reporte report_volume.html.)*
+<img width="1169" height="914" alt="image" src="https://github.com/user-attachments/assets/9a497409-a358-4b9a-956c-ea15de919ed9" />
 
 **Figura 11b.** Línea base NF-VOL-01 (búsqueda por marca).
 
-*(Insertar captura: reporte report_volume_baseline.html.)*
+<img width="1154" height="914" alt="image" src="https://github.com/user-attachments/assets/ef60ff29-6344-4048-a24d-63fcd52d0907" />
 
 La línea base (`vol-base`) se ejecutó sobre el mismo catálogo de 100 000 productos, limitada a búsqueda por marca.
 
