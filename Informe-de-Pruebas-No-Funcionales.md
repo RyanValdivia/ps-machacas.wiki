@@ -5,7 +5,7 @@ Las pruebas tuvieron como objetivo verificar que el sistema mantenga un comporta
 # 1. Implementación de Escenarios
 
 Como parte del proceso de validación no funcional, se ejecutaron escenarios de carga, estrés y seguridad sobre los principales servicios del sistema. Durante cada ejecución se registraron métricas de rendimiento, tiempos de respuesta, porcentaje de errores y estabilidad general del sistema.
-figura 
+
 ## 1.1. Pruebas de Estrés y Carga
 
 Se implementaron seis escenarios utilizando **Locust**, simulando múltiples usuarios concurrentes sobre los endpoints más críticos del sistema. Cada escenario incluye estrategias de estrés real como pools rotativos de productos, variación de payloads, token refresh, y monitoreo por ventanas de tiempo para detectar degradación progresiva.
@@ -135,11 +135,11 @@ cd backend/tests/stress
 
 **Figura 1.** Configuración de la prueba NF-STRESS-01 en Locust.
 
-<img width="1514" height="946" alt="image" src="https://github.com/user-attachments/assets/dcf2f28f-5671-4654-a2aa-6a7cf1078e6e" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/dcf2f28f-5671-4654-a2aa-6a7cf1078e6e" />
 
 **Figura 2.** Resultados de la prueba NF-STRESS-01 al finalizar.
 
-<img width="1553" height="918" alt="image" src="https://github.com/user-attachments/assets/0b889252-8686-4afb-8d4a-49db877f2f5f" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/0b889252-8686-4afb-8d4a-49db877f2f5f" />
 
 **Resultados**
 
@@ -225,11 +225,11 @@ cd backend/tests/stress
 
 **Figura 3.** Configuración de la prueba NF-STRESS-02 en Locust.
 
-<img width="1524" height="936" alt="image" src="https://github.com/user-attachments/assets/336edf2a-c8cf-4b34-9e91-09cb927b72e2" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/336edf2a-c8cf-4b34-9e91-09cb927b72e2" />
 
 **Figura 4.** Resultados de la prueba NF-STRESS-02 al finalizar.
 
-<img width="1532" height="942" alt="image" src="https://github.com/user-attachments/assets/3cb4614b-8bf2-46fe-841d-942391e4bf67" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/3cb4614b-8bf2-46fe-841d-942391e4bf67" />
 
 **Resultados**
 
@@ -342,11 +342,11 @@ python seed_masivo.py --verificar-stock
 
 **Figura 5.** Configuración de la prueba NF-STRESS-03 en Locust.
 
-<img width="1539" height="629" alt="image" src="https://github.com/user-attachments/assets/905297e3-1d17-42f9-b0eb-141328603bd5" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/905297e3-1d17-42f9-b0eb-141328603bd5" />
 
 **Figura 6.** Resultados de la prueba NF-STRESS-03 al finalizar.
 
-<img width="1600" height="794" alt="image" src="https://github.com/user-attachments/assets/d9786969-a51e-4456-9e2e-1a8f41976c2e" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/d9786969-a51e-4456-9e2e-1a8f41976c2e" />
 
 **Resultados**
 
@@ -380,11 +380,11 @@ Evaluar el rendimiento del servicio de autenticación JWT cuando recibe un pico 
 
 **Figura 7.** Configuración de la prueba NF-STRESS-04 en Locust.
 
-<img alt="image" src="https://github.com/user-attachments/assets/28a2639c-1bb4-4660-b98c-b1b807e34961" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/28a2639c-1bb4-4660-b98c-b1b807e34961" />
 
 **Figura 8.** Resultados de la prueba NF-STRESS-04 al finalizar.
 
-<img alt="image" src="https://github.com/user-attachments/assets/3ec903ad-a6c0-4603-abd0-7de2252d8232" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/3ec903ad-a6c0-4603-abd0-7de2252d8232" />
 
 
 **Resultados**
@@ -458,11 +458,11 @@ cd backend/tests/stress
 
 **Figura 9.** Configuración de la prueba NF-STRESS-05 en Locust.
 
-<img width="1527" height="946" alt="image" src="https://github.com/user-attachments/assets/c8e4fbc8-ade2-48ab-8c61-2c7be9f26dbd" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/c8e4fbc8-ade2-48ab-8c61-2c7be9f26dbd" />
 
 **Figura 10.** Resultados de la prueba NF-STRESS-05 al finalizar.
 
-<img width="1520" height="946" alt="image" src="https://github.com/user-attachments/assets/50c65833-2f57-4e0e-921e-9b2ab432f39a" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/50c65833-2f57-4e0e-921e-9b2ab432f39a" />
 
 **Resultados**
 
@@ -543,7 +543,7 @@ La prueba se ejecutó en modo headless (`.\run.ps1 -Test spike -Mode headless`).
 
 **Figura 11.** Resultados de NF-SPIKE-01 (`report_spike.html`).
 
-<img width="1066" height="842" alt="image" src="https://github.com/user-attachments/assets/0293e43c-5ebf-437d-81d4-0791de577ad7" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/0293e43c-5ebf-437d-81d4-0791de577ad7" />
 
 **Resultados**
 
@@ -585,7 +585,7 @@ Verificar que los endpoints protegidos rechacen solicitudes GET cuando no se pro
 
 **Figura 12.** Ejecución de NFSEC-01 mediante pytest.
 
-<img alt="image" src="https://github.com/user-attachments/assets/760a5ef0-5252-408b-83a9-c008e4226f33" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/760a5ef0-5252-408b-83a9-c008e4226f33" />
 
 **Resultados**
 
@@ -607,7 +607,7 @@ Verificar que las operaciones de creación, modificación y eliminación requier
 
 **Figura 13.** Ejecución de NFSEC-02 mediante pytest.
 
-<img alt="image" src="https://github.com/user-attachments/assets/9c39a842-8a15-49b1-af8a-b28563678900" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/9c39a842-8a15-49b1-af8a-b28563678900" />
 
 
 **Resultados**
@@ -630,7 +630,7 @@ Verificar que un usuario con rol **Vendedor** no pueda acceder al listado de usu
 
 **Figura 14.** Ejecución de NFSEC-03 mediante pytest.
 
-<img alt="image" src="https://github.com/user-attachments/assets/55960dc2-fb96-44eb-8157-5cf61d66b565" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/55960dc2-fb96-44eb-8157-5cf61d66b565" />
 
 
 **Resultados**
@@ -653,7 +653,7 @@ Verificar que un usuario con rol **Vendedor** no pueda consultar el listado de c
 
 **Figura 15.** Ejecución de NFSEC-04 mediante pytest.
 
-<img alt="image" src="https://github.com/user-attachments/assets/16306e22-d007-4a83-80c4-e7cc0203ae70" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/16306e22-d007-4a83-80c4-e7cc0203ae70" />
 
 
 **Resultados**
@@ -676,7 +676,7 @@ Comprobar que el sistema rechace tokens JWT cuya fecha de expiración ya ha sido
 
 **Figura 16.** Ejecución de NFSEC-05 mediante pytest.
 
-<img alt="image" src="https://github.com/user-attachments/assets/1a03044b-a0b8-427f-8e02-3360e26c1ceb" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/1a03044b-a0b8-427f-8e02-3360e26c1ceb" />
 
 **Resultados**
 
@@ -698,7 +698,7 @@ Evaluar la resistencia del sistema frente a intentos de inyección SQL en el par
 
 **Figura 17.** Ejecución de NFSEC-06 mediante pytest.
 
-<img alt="image" src="https://github.com/user-attachments/assets/5f3a7f3c-71af-4bad-b568-c4ff80d0acc3" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/5f3a7f3c-71af-4bad-b568-c4ff80d0acc3" />
 
 
 **Resultados**
@@ -721,7 +721,7 @@ Verificar que el módulo de ventas sea resistente frente a intentos de inyecció
 
 **Figura 18.** Ejecución de NFSEC-07 mediante pytest.
 
-<img alt="image" src="https://github.com/user-attachments/assets/4888bbba-94e9-4037-9d7d-1d8be84fb444" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/4888bbba-94e9-4037-9d7d-1d8be84fb444" />
 
 
 **Resultados**
@@ -802,11 +802,11 @@ Las corridas se ejecutaron en modo headless. La evidencia proviene de los report
 
 **Figura 19.** Resultados de NF-VOL-01 (`report_volume.html`, catálogo masivo).
 
-<img width="1169" height="914" alt="image" src="https://github.com/user-attachments/assets/9a497409-a358-4b9a-956c-ea15de919ed9" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/9a497409-a358-4b9a-956c-ea15de919ed9" />
 
 **Figura 20.** Línea base NF-VOL-01 (`report_volume_baseline.html`, búsqueda por marca).
 
-<img width="1154" height="914" alt="image" src="https://github.com/user-attachments/assets/ef60ff29-6344-4048-a24d-63fcd52d0907" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/ef60ff29-6344-4048-a24d-63fcd52d0907" />
 
 La línea base (`vol-base`) se ejecutó sobre el mismo catálogo de 100 000 productos, limitada a búsqueda por marca.
 
@@ -895,7 +895,7 @@ La prueba se ejecutó en modo headless (30 min).
 
 **Figura 21.** Resultados de NF-SOAK-01 (`report_soak.html`).
 
-<img width="1084" height="867" alt="image" src="https://github.com/user-attachments/assets/47f2c62d-c992-4086-abdf-a1a4e0797754" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/47f2c62d-c992-4086-abdf-a1a4e0797754" />
 
 
 **Resultados**
@@ -956,7 +956,7 @@ Responsable: P2 (@RyanValdivia). Ejecución local no requerida para P6.
 **Evidencia**
 
 **Figura 22.** Job `recoverability` en GitHub Actions (deploy-qa.yml).
-<img width="1919" height="641" alt="image" src="https://github.com/user-attachments/assets/dea7446f-19b5-4e74-a9bc-ff3615b87db3" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/dea7446f-19b5-4e74-a9bc-ff3615b87db3" />
 
 **Resultados**
 
@@ -988,7 +988,7 @@ Validar la correcta coexistencia y el funcionamiento del sistema en los principa
 
 **Figura 25.** Ejecución de la prueba E2E en Playwright (falla de redirección).
 
-<img width="1280" height="720" alt="Evidencia Playwright auth-roles" src="https://github.com/user-attachments/assets/996f73a9-c67a-488e-ac95-8ee52636213f" />
+<img width="900" alt="Evidencia Playwright auth-roles" src="https://github.com/user-attachments/assets/996f73a9-c67a-488e-ac95-8ee52636213f" />
 
 > *Evidencia multimedia: video `.webm` de Playwright (timeout por redirección).*
 
