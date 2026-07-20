@@ -956,9 +956,7 @@ Responsable: P2 (@RyanValdivia). Ejecución local no requerida para P6.
 **Evidencia**
 
 **Figura 22.** Job `recoverability` en GitHub Actions (deploy-qa.yml).
-
 <img width="1919" height="641" alt="image" src="https://github.com/user-attachments/assets/dea7446f-19b5-4e74-a9bc-ff3615b87db3" />
-*(Insertar captura: verify_nf_rec_01_output.txt — 0 filas con stock negativo y 0 ventas con estado inválido.)*
 
 **Resultados**
 
