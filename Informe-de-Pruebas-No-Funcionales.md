@@ -5,7 +5,7 @@ Las pruebas tuvieron como objetivo verificar que el sistema mantenga un comporta
 # 1. Implementación de Escenarios
 
 Como parte del proceso de validación no funcional, se ejecutaron escenarios de carga, estrés y seguridad sobre los principales servicios del sistema. Durante cada ejecución se registraron métricas de rendimiento, tiempos de respuesta, porcentaje de errores y estabilidad general del sistema.
-
+figura 
 ## 1.1. Pruebas de Estrés y Carga
 
 Se implementaron seis escenarios utilizando **Locust**, simulando múltiples usuarios concurrentes sobre los endpoints más críticos del sistema. Cada escenario incluye estrategias de estrés real como pools rotativos de productos, variación de payloads, token refresh, y monitoreo por ventanas de tiempo para detectar degradación progresiva.
@@ -957,14 +957,7 @@ Responsable: P2 (@RyanValdivia). Ejecución local no requerida para P6.
 
 **Figura 22.** Job `recoverability` en GitHub Actions (deploy-qa.yml).
 
-*(Insertar captura: workflow exitoso, pasos docker stop/start y verificación SQL.)*
-
-**Figura 23.** Login HTTP 200 tras reinicio de PostgreSQL.
-
-*(Insertar captura: salida del step “Verificar que el sistema responde tras el reinicio” o contenido de login_after_restart.json.)*
-
-**Figura 24.** Integridad transaccional (`verify_nf_rec_01.sql`).
-
+<img width="1919" height="641" alt="image" src="https://github.com/user-attachments/assets/dea7446f-19b5-4e74-a9bc-ff3615b87db3" />
 *(Insertar captura: verify_nf_rec_01_output.txt — 0 filas con stock negativo y 0 ventas con estado inválido.)*
 
 **Resultados**
