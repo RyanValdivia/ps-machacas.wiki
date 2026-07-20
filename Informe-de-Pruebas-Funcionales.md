@@ -216,8 +216,7 @@ Este bloque detalla la ejecución integral de las pruebas sobre el ciclo de vida
 
 | Condición | Happy Path | Caso 2 | Acción Sistema |
 |-----------|:---:|:---:|----------------|
-| Código Válido | SÍ | SÍ | **Caso 1:** Descuento aplicado.![image](https://hackmd.io/_uploads/Sypf4SOWGx.png)
-|
+| Código Válido | SÍ | SÍ | **Caso 1:** Descuento aplicado.![image](https://hackmd.io/_uploads/Sypf4SOWGx.png)|
 | Descuento $\le$ Precio | SÍ | NO | **Caso 2:** Se coloca el maximo permisible, no acepta unidades mayores ![image](https://hackmd.io/_uploads/SyEEVrdZzg.png) ![image](https://hackmd.io/_uploads/r1EdVBdWfg.png)|
 
     
@@ -347,17 +346,21 @@ Este bloque cubre la ejecución de pruebas sobre la consulta histórica de compr
 
 * **VE-FN13.CP2: Bloqueo de cambio ilegal en estado final**
   ![image](https://hackmd.io/_uploads/SJGS_1OWfe.png)
+  
 
 * **VE-FN14.CP1: Registro de pago parcial (Abono)**
   ![image](https://hackmd.io/_uploads/ryj9OJ_bfe.png)
+  
   ![image](https://hackmd.io/_uploads/SJmhOyObfe.png)
 
 
 * **VE-FN14.CP2: Error por sobrepago de saldo**
   ![image](https://hackmd.io/_uploads/r181F1_-zl.png)
 
+
 * **VE-FN14.CP3: Pago exacto (Saldar cuenta)**
   ![image](https://hackmd.io/_uploads/SJJGF1d-fl.png)
+  
   ![image](https://hackmd.io/_uploads/Sk0fKy_Wzg.png)
 
 
