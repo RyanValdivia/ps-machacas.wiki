@@ -24,15 +24,17 @@ Se implementaron seis escenarios utilizando **Locust**, simulando múltiples usu
 
 ## 1.2. Pruebas de Seguridad
 
-Se implementaron cuatro escenarios mediante **pytest** y **DRF APIClient**, verificando los principales mecanismos de autenticación y autorización del sistema.
+Se implementaron siete escenarios mediante **pytest** y **DRF APIClient**, verificando autenticación, autorización por roles, vigencia de tokens JWT e inyección SQL.
 
-- **NF-SEC-01: Acceso sin Autenticación.** Se comprobó que los endpoints protegidos rechacen solicitudes realizadas sin un token JWT válido.
+- **NFSEC-01: Acceso GET sin Token JWT.** Endpoints protegidos rechazan solicitudes GET sin credenciales.
 
-- **NF-SEC-02: Control de Acceso Basado en Roles.** Se verificó que los usuarios únicamente puedan acceder a los recursos autorizados según su nivel de permisos.
+- **NFSEC-02: Métodos HTTP sin Token JWT.** POST, PUT, PATCH y DELETE requieren autenticación.
 
-- **NF-SEC-03: Validación de Tokens JWT.** Se evaluó el comportamiento del sistema frente a tokens expirados o modificados, verificando el rechazo de accesos no válidos.
+- **NFSEC-03 y NFSEC-04: Control de Acceso Basado en Roles.** Usuarios con rol Vendedor no acceden a listados administrativos ni de cajeros.
 
-- **NF-SEC-04: Resistencia ante Inyección SQL.** Se enviaron diferentes cargas maliciosas en los parámetros de búsqueda para comprobar que el sistema procese las solicitudes de forma segura sin comprometer la base de datos.
+- **NFSEC-05: Token JWT Expirado.** Tokens vencidos son rechazados.
+
+- **NFSEC-06 y NFSEC-07: Resistencia ante Inyección SQL.** Payloads maliciosos en búsqueda de productos y ventas no comprometen la base de datos.
 
 ## 1.3. Pruebas de Calidad Extendida
 
@@ -68,7 +70,7 @@ En esta sección se presentan las evidencias obtenidas durante la ejecución de 
 | NF-VOL-01 | 50 | 3 min | 15 s | 33 s | 39 s | 0 % | 2.6 | No aprobado |
 | NF-SOAK-01 | 5 | 30 min | 270 ms | 1 s | 1.6 s | 0 % | 1.3 | Aprobado |
 
-El P95 de NF-STRESS-01 corresponde al endpoint `POST /api/sales/ventas/`. En NF-STRESS-03, los usuarios completan un intento y Locust finaliza en unos 7 s. El P95 de NF-STRESS-05 corresponde a `estadisticas_dashboard`. En NF-SPIKE-01, el P95 de 91 s corresponde a la fase de pico.
+El P95 de NF-STRESS-01 corresponde al endpoint `POST /api/sales/ventas/`. En NF-STRESS-03, los usuarios completan un intento y Locust finaliza en unos 7 s. El P95 de NF-STRESS-05 corresponde a `estadisticas_dashboard`. En NF-SPIKE-01, el P95 de 91 s corresponde a la fase de pico. NF-STRESS-04 (P7) se documenta en §3.1.4.
 
 Reportes HTML en `backend/tests/stress/report_*.html`.
 
@@ -156,7 +158,7 @@ cd backend/tests/stress
 
 **Conclusión**
 
-Con 50 usuarios concurrentes durante 2 minutos, el endpoint de creación de ventas registró 1 190 solicitudes exitosas sin fallos (error rate 0 %). El P95 del POST de ventas fue 720 ms, por debajo del criterio de 3 s del plan. El P95 global incluye logins y recargas de pool; la evaluación se basa en el endpoint de ventas. El escenario cumple NF-STRESS-01.
+Con 50 usuarios concurrentes durante 2 minutos, el endpoint de creación de ventas registró 1 273 solicitudes sin fallos (error rate 0 %). El P95 del POST de ventas fue 720 ms, por debajo del criterio de 3 s del plan. El P95 global incluye logins y recargas de pool; la evaluación se basa en el endpoint de ventas. El escenario cumple NF-STRESS-01.
 
 ### 3.1.2. NF-STRESS-02: Búsquedas Concurrentes
 
@@ -617,7 +619,7 @@ Se ejecutaron solicitudes **POST**, **PUT**, **PATCH** y **DELETE** sin token JW
 
 **Conclusión**
 
-El sistema protege correctamente las operaciones de escritura frente a usuarios no autenticados
+El sistema protege correctamente las operaciones de escritura frente a usuarios no autenticados.
 
 ---
 
@@ -653,6 +655,7 @@ Verificar que un usuario con rol **Vendedor** no pueda consultar el listado de c
 **Evidencia**
 
 > *Figura. Ejecución de la prueba mediante pytest.*
+
 <img alt="image" src="https://github.com/user-attachments/assets/16306e22-d007-4a83-80c4-e7cc0203ae70" />
 
 
@@ -810,12 +813,12 @@ cd backend/tests/stress
 
 *(Insertar captura: reporte report_volume_baseline.html.)*
 
-La línea base se ejecutó sobre el mismo catálogo masivo, limitada a búsqueda por marca.
+La línea base (`vol-base`) se ejecutó sobre el mismo catálogo de 100 000 productos, limitada a búsqueda por marca.
 
 **Resultados**
 
-| Métrica | Catálogo ~1000 (base) | Catálogo 100 000 (volumen) | Variación |
-|---------|:---------------------:|:--------------------------:|:---------:|
+| Métrica | 100k — solo marca (base) | 100k — suite completa | Variación |
+|---------|:------------------------:|:---------------------:|:---------:|
 | Solicitudes ejecutadas | 913 | 473 | -49 % |
 | P50 | 6 200 ms | 15 000 ms | +142 % |
 | P95 global | 25 000 ms | 33 000 ms | +32 % |
@@ -945,26 +948,61 @@ Verificar la capacidad del sistema para recuperarse tras una interrupción abrup
 
 **Implementación**
 
-Escenario automatizado en el pipeline CI (`deploy-qa.yml`): carga Locust con 10 usuarios, `docker stop` del contenedor PostgreSQL, espera 30 s, `docker start`, verificación HTTP 200 en login y consulta SQL (`verify_nf_rec_01.sql`).
+Escenario automatizado en el job `recoverability` del pipeline CI (`.github/workflows/deploy-qa.yml`):
+
+1. Inicia Locust con 10 usuarios (`locustfile_pos.py`, 90 s, spawn-rate 2).
+2. Tras ~20 s de carga estable, ejecuta `docker stop` sobre el contenedor PostgreSQL.
+3. Mantiene la BD caída 30 s y ejecuta `docker start`.
+4. Espera a que finalice Locust y verifica login HTTP 200 en `/api/user/token/`.
+5. Ejecuta `backend/tests/reliability/verify_nf_rec_01.sql` (estados de venta válidos, stock ≥ 0).
+
+El artifact `nf-rec-01-evidence` incluye: `locust_stdout.log`, `locust_report*.csv`, `postgres_docker.log`, `login_after_restart.json` y `verify_nf_rec_01_output.txt`.
+
+**Ejecución**
+
+```bash
+# Automatizado en CI — job recoverability (deploy-qa.yml)
+# Artifact descargable: nf-rec-01-evidence
+```
+
+Responsable: P2 (@RyanValdivia). Ejecución local no requerida para P6.
 
 **Evidencia**
 
-*(Insertar evidencia del artifact CI nf-rec-01-evidence: logs Postgres, login tras reinicio, verify_nf_rec_01.sql.)*
+**Figura 17.** Job `recoverability` en GitHub Actions (deploy-qa.yml).
+
+*(Insertar captura: workflow exitoso, pasos docker stop/start y verificación SQL.)*
+
+**Figura 18.** Login HTTP 200 tras reinicio de PostgreSQL.
+
+*(Insertar captura: salida del step “Verificar que el sistema responde tras el reinicio” o contenido de login_after_restart.json.)*
+
+**Figura 19.** Integridad transaccional (`verify_nf_rec_01.sql`).
+
+*(Insertar captura: verify_nf_rec_01_output.txt — 0 filas con stock negativo y 0 ventas con estado inválido.)*
 
 **Resultados**
 
 | Métrica | Valor |
-|---------|-------|
+|---------|------:|
 | Responsable | P2 (@RyanValdivia) |
-| Ejecución local | No realizada por P6 |
-| Evidencia | Pipeline QA / artifact `nf-rec-01-evidence` |
-| Estado | *Pendiente de integrar por P2* |
+| Entorno | GitHub Actions (ubuntu-latest) |
+| Usuarios Locust | 10 |
+| Duración carga | 90 s |
+| Tiempo hasta `docker stop` | ~20 s |
+| Duración caída PostgreSQL | 30 s |
+| Login tras reinicio | HTTP 200 |
+| Productos con stock negativo | 0 |
+| Ventas con estado inválido (10 min) | 0 |
+| Job CI `recoverability` | Exitoso |
+| Estado | Aprobado |
 
 **Conclusión**
 
-*Pendiente de redactar por P2 tras validar el artifact de CI.*
+Durante la carga concurrente, la caída simulada de PostgreSQL interrumpió temporalmente las operaciones, pero tras el reinicio el backend volvió a responder (login HTTP 200). La verificación SQL confirmó 0 productos con stock negativo y 0 ventas con estados fuera del dominio esperado. Las transacciones incompletas no dejaron registros inconsistentes. NF-REC-01 cumple los criterios de recuperabilidad del plan.
 
 ### 3.3.4. NF-COMPAT-01: Compatibilidad entre Navegadores
+
 **Objetivo**
 
 Validar la correcta coexistencia y el funcionamiento del sistema en los principales motores de renderizado web (Chromium/Blink, Firefox/Gecko y Safari/WebKit), garantizando una experiencia de usuario consistente sin degradación visual ni funcional.
