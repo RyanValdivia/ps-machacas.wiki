@@ -378,9 +378,12 @@ Evaluar el rendimiento del servicio de autenticación JWT cuando recibe un pico 
 
 **Evidencia**
 
-**Figura.** Ejecución de la prueba de estrés en Locust.
+**Figura 7.** Configuración de la prueba NF-STRESS-04 en Locust.
 
 <img alt="image" src="https://github.com/user-attachments/assets/28a2639c-1bb4-4660-b98c-b1b807e34961" />
+
+**Figura 8.** Resultados de la prueba NF-STRESS-04 al finalizar.
+
 <img alt="image" src="https://github.com/user-attachments/assets/3ec903ad-a6c0-4603-abd0-7de2252d8232" />
 
 
@@ -453,11 +456,11 @@ cd backend/tests/stress
 
 **Evidencia**
 
-**Figura 8.** Configuración de la prueba NF-STRESS-05 en Locust.
+**Figura 9.** Configuración de la prueba NF-STRESS-05 en Locust.
 
 <img width="1527" height="946" alt="image" src="https://github.com/user-attachments/assets/c8e4fbc8-ade2-48ab-8c61-2c7be9f26dbd" />
 
-**Figura 9.** Resultados de la prueba NF-STRESS-05 al finalizar.
+**Figura 10.** Resultados de la prueba NF-STRESS-05 al finalizar.
 
 <img width="1520" height="946" alt="image" src="https://github.com/user-attachments/assets/50c65833-2f57-4e0e-921e-9b2ab432f39a" />
 
@@ -536,7 +539,9 @@ cd backend/tests/stress
 
 **Evidencia**
 
-**Figura 16.** Resultados de NF-SPIKE-01 al finalizar.
+La prueba se ejecutó en modo headless (`.\run.ps1 -Test spike -Mode headless`). No se utilizó la interfaz web de Locust; la evidencia proviene del reporte HTML generado al finalizar.
+
+**Figura 11.** Resultados de NF-SPIKE-01 (`report_spike.html`).
 
 <img width="1066" height="842" alt="image" src="https://github.com/user-attachments/assets/0293e43c-5ebf-437d-81d4-0791de577ad7" />
 
@@ -578,7 +583,7 @@ Verificar que los endpoints protegidos rechacen solicitudes GET cuando no se pro
 
 **Evidencia**
 
-> *Figura. Ejecución de la prueba mediante pytest.*
+**Figura 12.** Ejecución de NFSEC-01 mediante pytest.
 
 <img alt="image" src="https://github.com/user-attachments/assets/760a5ef0-5252-408b-83a9-c008e4226f33" />
 
@@ -600,7 +605,7 @@ Verificar que las operaciones de creación, modificación y eliminación requier
 
 **Evidencia**
 
-> *Figura. Ejecución de la prueba mediante pytest.*
+**Figura 13.** Ejecución de NFSEC-02 mediante pytest.
 
 <img alt="image" src="https://github.com/user-attachments/assets/9c39a842-8a15-49b1-af8a-b28563678900" />
 
@@ -623,7 +628,7 @@ Verificar que un usuario con rol **Vendedor** no pueda acceder al listado de usu
 
 **Evidencia**
 
-> *Figura. Ejecución de la prueba mediante pytest.*
+**Figura 14.** Ejecución de NFSEC-03 mediante pytest.
 
 <img alt="image" src="https://github.com/user-attachments/assets/55960dc2-fb96-44eb-8157-5cf61d66b565" />
 
@@ -646,7 +651,7 @@ Verificar que un usuario con rol **Vendedor** no pueda consultar el listado de c
 
 **Evidencia**
 
-> *Figura. Ejecución de la prueba mediante pytest.*
+**Figura 15.** Ejecución de NFSEC-04 mediante pytest.
 
 <img alt="image" src="https://github.com/user-attachments/assets/16306e22-d007-4a83-80c4-e7cc0203ae70" />
 
@@ -669,7 +674,7 @@ Comprobar que el sistema rechace tokens JWT cuya fecha de expiración ya ha sido
 
 **Evidencia**
 
-> *Figura. Ejecución de la prueba mediante pytest.*
+**Figura 16.** Ejecución de NFSEC-05 mediante pytest.
 
 <img alt="image" src="https://github.com/user-attachments/assets/1a03044b-a0b8-427f-8e02-3360e26c1ceb" />
 
@@ -691,7 +696,7 @@ Evaluar la resistencia del sistema frente a intentos de inyección SQL en el par
 
 **Evidencia**
 
-> *Figura. Ejecución de la prueba mediante pytest.*
+**Figura 17.** Ejecución de NFSEC-06 mediante pytest.
 
 <img alt="image" src="https://github.com/user-attachments/assets/5f3a7f3c-71af-4bad-b568-c4ff80d0acc3" />
 
@@ -714,7 +719,7 @@ Verificar que el módulo de ventas sea resistente frente a intentos de inyecció
 
 **Evidencia**
 
-> *Figura. Ejecución de la prueba mediante pytest.*
+**Figura 18.** Ejecución de NFSEC-07 mediante pytest.
 
 <img alt="image" src="https://github.com/user-attachments/assets/4888bbba-94e9-4037-9d7d-1d8be84fb444" />
 
@@ -793,11 +798,13 @@ cd backend/tests/stress
 
 **Evidencia**
 
-**Figura 11.** Resultados de NF-VOL-01 al finalizar (catálogo masivo).
+Las corridas se ejecutaron en modo headless. La evidencia proviene de los reportes HTML generados al finalizar.
+
+**Figura 19.** Resultados de NF-VOL-01 (`report_volume.html`, catálogo masivo).
 
 <img width="1169" height="914" alt="image" src="https://github.com/user-attachments/assets/9a497409-a358-4b9a-956c-ea15de919ed9" />
 
-**Figura 11b.** Línea base NF-VOL-01 (búsqueda por marca).
+**Figura 20.** Línea base NF-VOL-01 (`report_volume_baseline.html`, búsqueda por marca).
 
 <img width="1154" height="914" alt="image" src="https://github.com/user-attachments/assets/ef60ff29-6344-4048-a24d-63fcd52d0907" />
 
@@ -878,27 +885,17 @@ El monitoreo de memoria se realiza externamente mediante `docker stats` en una t
 **Ejecución**
 
 ```bash
-# Terminal 1
-docker stats --format "table {{.Name}}\t{{.MemUsage}}\t{{.CPUPerc}}"
-
-# Terminal 2
 cd backend/tests/stress
 .\run.ps1 -Test soak -Mode headless
 ```
 
 **Evidencia**
 
-**Figura 12.** Configuración de la prueba NF-SOAK-01 en Locust.
+La prueba se ejecutó en modo headless (30 min). No se utilizó la interfaz web de Locust.
 
-*(Insertar captura: Locust UI, 5 users, duración 30 min.)*
+**Figura 21.** Resultados de NF-SOAK-01 (`report_soak.html`).
 
-**Figura 13.** Resultados de NF-SOAK-01 al finalizar.
-
-*(Insertar captura: Statistics/Charts o reporte report_soak.html.)*
-
-**Figura 14.** Monitoreo de memoria con docker stats.
-
-*(Insertar captura: docker stats durante la prueba.)*
+*(Insertar captura: Statistics/Charts de report_soak.html.)*
 
 **Resultados**
 
@@ -926,7 +923,7 @@ cd backend/tests/stress
 
 **Conclusión**
 
-Durante 30 minutos con 5 usuarios ejecutando búsqueda, venta y dashboard, el sistema procesó 2 313 solicitudes con 0 % de error rate. El P95 disminuyó entre la primera y la última ventana de 5 minutos (1 128 ms a 589 ms). El P95 global (1 s) cumple el criterio de estabilidad. No se adjuntó evidencia de memoria con docker stats (Figura 14).
+Durante 30 minutos con 5 usuarios ejecutando búsqueda, venta y dashboard, el sistema procesó 2 313 solicitudes con 0 % de error rate. El P95 disminuyó entre la primera y la última ventana de 5 minutos (1 128 ms a 589 ms). El P95 global (1 s) cumple el criterio de estabilidad. No se documentó monitoreo de memoria con `docker stats`.
 
 ### 3.3.3. NF-REC-01: Recuperabilidad
 
@@ -957,15 +954,15 @@ Responsable: P2 (@RyanValdivia). Ejecución local no requerida para P6.
 
 **Evidencia**
 
-**Figura 17.** Job `recoverability` en GitHub Actions (deploy-qa.yml).
+**Figura 22.** Job `recoverability` en GitHub Actions (deploy-qa.yml).
 
 *(Insertar captura: workflow exitoso, pasos docker stop/start y verificación SQL.)*
 
-**Figura 18.** Login HTTP 200 tras reinicio de PostgreSQL.
+**Figura 23.** Login HTTP 200 tras reinicio de PostgreSQL.
 
 *(Insertar captura: salida del step “Verificar que el sistema responde tras el reinicio” o contenido de login_after_restart.json.)*
 
-**Figura 19.** Integridad transaccional (`verify_nf_rec_01.sql`).
+**Figura 24.** Integridad transaccional (`verify_nf_rec_01.sql`).
 
 *(Insertar captura: verify_nf_rec_01_output.txt — 0 filas con stock negativo y 0 ventas con estado inválido.)*
 
@@ -997,7 +994,7 @@ Validar la correcta coexistencia y el funcionamiento del sistema en los principa
 
 **Evidencia**
 
-> *Figura. Ejecución de la prueba E2E en Playwright mostrando la falla de redirección.*
+**Figura 25.** Ejecución de la prueba E2E en Playwright (falla de redirección).
 
 <img width="1280" height="720" alt="Evidencia Playwright auth-roles" src="https://github.com/user-attachments/assets/996f73a9-c67a-488e-ac95-8ee52636213f" />
 
