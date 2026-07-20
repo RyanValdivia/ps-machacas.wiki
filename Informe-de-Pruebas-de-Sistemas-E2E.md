@@ -1,7 +1,7 @@
 
-# Contribución a sección IEEE §V.B: Ejecución de Pruebas y Criterios de Aceptación
+# Informe de Pruebas de Sistema E2E — RegistraMe
 
-En el marco del plan de pruebas, se han implementado exitosamente las pruebas E2E correspondientes al módulo de Punto de Venta (POS) utilizando la herramienta Playwright. Las pruebas siguen el enfoque destructivo de Myers y aplican Análisis de Valores Límite.
+En el marco del Plan de Pruebas de Sistema E2E (Sprint 4), se implementaron y ejecutaron **17 escenarios** automatizados con **Playwright** sobre los módulos POS, Inventario, Autenticación y Clientes. Las pruebas siguen el enfoque destructivo de Myers y aplican Análisis de Valores Límite (BVA).
 
 ## 1. Implementación de Escenarios
 

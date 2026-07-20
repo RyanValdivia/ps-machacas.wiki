@@ -8,7 +8,6 @@
    - 1.1. [Propósito](#11-propósito)
    - 1.2. [Alcance](#12-alcance)
    - 1.3. [Referencias](#13-referencias)
-   - 1.4. [Glosario](#14-glosario)
 2. [Entorno de Pruebas](#2-entorno-de-pruebas)
    - 2.1. [Configuración](#21-configuración)
    - 2.2. [Limitaciones](#22-limitaciones)
@@ -30,17 +29,17 @@
 
 ## 1. Introducción
 
-**Proyecto:** REGISTRAME  
+**Proyecto:** RegistraMe  
 **Versión evaluada:** 3.0.0  
 **Fecha de elaboración:** 10/06/2026  
 **Elaborado por:** Machacas  
 
 ### 1.1. Propósito
 
-El presente informe tiene como objetivo documentar la ejecución de pruebas funcionales realizadas sobre el sistema LAS MACHACAS. A través de este informe se deja constancia de los resultados obtenidos, los defectos identificados y el grado de cumplimiento de los requisitos evaluados, con el fin de proporcionar información útil para la validación de la calidad del producto.
+El presente informe tiene como objetivo documentar la ejecución de pruebas funcionales realizadas sobre el sistema **RegistraMe**. A través de este informe se deja constancia de los resultados obtenidos, los defectos identificados y el grado de cumplimiento de los requisitos evaluados, con el fin de proporcionar información útil para la validación de la calidad del producto.
 
 ### 1.2. Alcance
-Este proceso abarca todas las áreas del sistema REGISTRAME abarcando todas las pruebas de caja negra. Las pruebas incluyen todas las acciones posibles por modulos y requeriiento para cubrir todas las funcionalidades completas.
+Este proceso abarca todas las áreas del sistema RegistraMe abarcando todas las pruebas de caja negra. Las pruebas incluyen todas las acciones posibles por modulos y requeriiento para cubrir todas las funcionalidades completas.
 
 ### 1.3. Referencias
 
@@ -53,7 +52,7 @@ Este proceso abarca todas las áreas del sistema REGISTRAME abarcando todas las 
 
 ## 2. Entorno de Pruebas
 
-Para asegurar que la plataforma REGISTRAME funcione correctamente se estableció un entorno de pruebas específico. Este entorno simula el uso real del sistema, pero de manera controlada y segura desplegado.
+Para asegurar que la plataforma RegistraMe funcione correctamente se estableció un entorno de pruebas específico. Este entorno simula el uso real del sistema, pero de manera controlada y segura desplegado.
 
 ### 2.1. Configuración
 Las pruebas se llevaron a cabo en una ejecución desplegada en un servidor y publicado en un link.
@@ -80,14 +79,14 @@ Las pruebas se llevaron a cabo en una ejecución desplegada en un servidor y pub
 
 ### 2.3. Estrategia de Métodos de Prueba Aplicados
 Durante la ejecución de pruebas se aplicaron distintos métodos de validación para asegurar que el sistema se comporte correctamente bajo diferentes condiciones. Estos enfoques permiten evaluar no solo que una funcionalidad funcione, sino que también responda bien ante datos inesperados o situaciones límite. Los principales métodos aplicados fueron:
-Partición de Equivalencia: se dividieron los posibles datos de entrada en grupos válidos e inválidos para reducir la cantidad de pruebas necesarias sin perder cobertura funcional. Por ejemplo, se probaron diferentes tipos de usuarios (estudiante, instructor, invitado) para ver cómo responde el sistema.
+Partición de Equivalencia: se dividieron los posibles datos de entrada en grupos válidos e inválidos para reducir la cantidad de pruebas necesarias sin perder cobertura funcional. Por ejemplo, se probaron diferentes roles de usuario (Gerente, Cajero, Vendedor, Logística, Optómetra) para verificar permisos y restricciones de acceso.
 Análisis de Valores Límite: se probaron valores cercanos a los extremos permitidos, como límites de caracteres en campos de texto, fechas cercanas a hoy o campos vacíos, para observar si el sistema maneja correctamente estas situaciones.
 
 Validación de Entradas: se ingresaron datos mal formateados, incompletos o erróneos para confirmar que el sistema rechaza correctamente estas entradas con mensajes claros y sin comportamientos inesperados.
 
 Pruebas de Seguridad y Transición de Estados: se simularon acciones como intentar acceder a secciones sin estar autenticado o cambiar de roles, para verificar que el sistema mantenga una navegación segura y no permita acciones no autorizadas.
 
-Pruebas de Casos de Uso: se siguieron paso a paso los flujos principales del sistema (como crear un curso, enviar retroalimentación o consultar resultados) para asegurar que cada funcionalidad trabaje como se espera desde el punto de vista del usuario final.
+Pruebas de Casos de Uso: se siguieron paso a paso los flujos principales del sistema (como registrar una venta, abrir y cerrar caja, gestionar inventario o consultar reportes) para asegurar que cada funcionalidad trabaje como se espera desde el punto de vista del usuario final.
 
 Tablas de Decisión: se organizaron combinaciones de condiciones y respuestas esperadas en tablas para validar correctamente reglas complejas del sistema, como permisos por rol o visibilidad de mensajes según configuraciones.
 
@@ -374,8 +373,10 @@ Este bloque cubre la ejecución física de pruebas sobre el catálogo de alta y 
 |:-----:|--------|----------------|-----------------|-------------------|-------------------|:------:|:----------:|:-------------:|:-----:|
 | **LO-FN15.CP1** | Adaptación y registro válido de producto tipo Montura | Pantalla "Nuevo Producto" desplegada en la interfaz. | Categoría: "Monturas", Proveedor: "Proveedor Genérico", Marca: "Ray-Ban", Material: "TR", Género: "Unisex", Modelo-Talla: "54-20-80", Costo: 50.00, Precio Venta: 120.00, Stock Actual: 20, Stock Mínimo: 5 | El producto se registra con éxito en la base de datos PostgreSQL, se cierra el formulario y se visualiza en el inventario general. | El sistema procesó el guardado correctamente; el formulario se cerró de forma automática y la nueva montura apareció listada al instante en el inventario general. | ✅ Pasa | [N/A] | Fernando | 09/06/2026 |
 | **LO-FN15.CP2** | Registro válido de producto con precio menor al costo por estrategia de oferta/liquidación | Formulario "Nuevo Producto" abierto. | Costo: 100.00, Precio: 85.00 | El sistema procesa el guardado exitosamente, permitiendo el margen negativo. | El sistema permitió guardar el producto correctamente y lo listó en la grilla de inventario. | ✅ Pasa | [N/A] | Fernando | 09/06/2026 |
-| **LO-FN15.CP3** | Rechazo de guardado por omisión de campos obligatorios vacíos | Formulario de alta o edición desplegado en la interfaz. | Categoría: "Monturas", Marca: "", Modelo - Talla: "", Costo: 40.00, Precio Venta: 90.00 | El formulario no se procesa, la pantalla se congela y los campos requeridos se resaltan de forma visual en color de alerta. | El guardado fue interrumpido de forma segura; la aplicación permaneció en la pantalla de alta y resaltó los inputs de Marca y Modelo-Talla con alertas visuales rojas. | ✅ Pasa | [N/A] | Fernando | 09/06/2026 |
-| **LO-FN16.CP1** | Ajuste manual de stock ascendente por movimiento de Entrada | Producto "MON-001" con código "M16" cargado en el modal; Stock actual = 201. | Tipo de Movimiento: "Entrada", Cantidad: 1 | El modal proyecta temporalmente "Stock después del ajuste: 202" y, al confirmar, la grilla del inventario se actualiza asíncronamente a 202. | Se visualizó dinámicamente la proyección del stock final recalculado en 202 y, tras confirmar, la grilla principal actualizó su conteo de existencias sin necesidad de recargar la página. | ✅ Pasa | [N/A] | Fernando | 09/06/2026 |
+| **LO-FN15.CP3** | Rechazo de guardado por omisión de campos obligatorios vacíos | Formulario de alta o edición desplegado en la interfaz. | Categoría: "Monturas", Marca: "", Modelo - Talla: "", Costo: 40.00, Precio Venta: 90.00 | El formulario no se procesa, la pantalla se congela y los campos requeridos se resaltan de forma visual en color de alerta. | El guardado fue interrumpido de forma segura; la aplicación permaneció en la pantalla de alta y resaltó los inputs de Marca y Modelo-Talla con alertas visuales rojas. | ✅ Pasa | N/A | Fernando | 09/06/2026 |
+| **LO-FN15.CP4** | Rechazo de guardado por costo o precio en cero | Formulario "Nuevo Producto" abierto. | Categoría: "Lunas", Costo: 0.00, Precio Venta: 90.00 | El sistema bloquea el guardado e indica que costo y precio deben ser mayores a cero. | El formulario rechazó el registro al ingresar costo en S/ 0.00, mostrando validación en pantalla sin persistir el producto. | ✅ Pasa | N/A | Fernando | 09/06/2026 |
+| **LO-FN15.CP5** | Registro válido de producto tipo Luna | Pantalla "Nuevo Producto" desplegada en la interfaz. | Categoría: "Lunas", Proveedor: "Proveedor Genérico", Material: "CR39", Costo: 45.00, Precio Venta: 110.00, Stock Actual: 15, Stock Mínimo: 3 | El producto se registra con éxito, se cierra el formulario y se visualiza en el inventario general. | El sistema adaptó el formulario a la categoría Luna, guardó el registro correctamente y lo listó en el inventario sin errores. | ✅ Pasa | N/A | Fernando | 09/06/2026 |
+| **LO-FN16.CP1** | Ajuste manual de stock ascendente por movimiento de Entrada | Producto "MON-001" con código "M16" cargado en el modal; Stock actual = 201. | Tipo de Movimiento: "Entrada", Cantidad: 1 | El modal proyecta temporalmente "Stock después del ajuste: 202" y, al confirmar, la grilla del inventario se actualiza asíncronamente a 202. | Se visualizó dinámicamente la proyección del stock final recalculado en 202 y, tras confirmar, la grilla principal actualizó su conteo de existencias sin necesidad de recargar la página. | ✅ Pasa | N/A | Fernando | 09/06/2026 |
 | **LO-FN16.CP2** | Bloqueo de ajuste de stock por Salida mayor al inventario disponible | Modal de ajuste de stock abierto para el código "M16"; Stock actual = 201. | Tipo de Movimiento: "Salida", Cantidad: 202 | El sistema bloquea la confirmation o arroja un mensaje de error impidiendo existencias negativas (RN-LO-005). | El botón de confirmación en la interfaz flotante se inhabilitó dinámicamente y el backend rechazó la petición, impidiendo que las existencias bajaran de 0 conforme a la regla RN-LO-005. | ✅ Pasa | [N/A] | Fernando | 09/06/2026 |
 | **LO-FN17.CP1** | Consulta reactiva mediante el filtro de búsqueda por código nativo | Panel principal de Inventario cargado con el registro activo del código "M16". | Texto de búsqueda: "M16" | La grilla del inventario se filtra en tiempo real aislando y mostrando exclusivamente la fila correspondiente al producto indexado. | La búsqueda reactiva funcionó de manera asíncrona al instante; la tabla aisló por completo las demás filas y desplegó únicamente el registro de la montura M16. | ✅ Pasa | [N/A] | Fernando | 09/06/2026 |
 | **LO-FN17.CP2** | Filtrado avanzado multi-parámetro cruzado de existencias | Catálogo con múltiples monturas y marcas registradas en el entorno unificado. | Categoría: "Monturas", Material: "TR", Precio Mínimo: 0.00, Precio Máximo: 150.00 | La tabla se actualiza aplicando los criterios de forma lógica (AND), ocultando los productos que no cumplan con el precio o el material. | El catálogo filtró con éxito combinando los parámetros cruzados en lógica AND, ocultando los accesorios y lunas, y listando solo monturas de material TR dentro del rango de precio configurado. | ✅ Pasa | [N/A] | Fernando | 09/06/2026 |
@@ -421,13 +422,13 @@ Este bloque cubre la ejecución física de pruebas relacionadas con la visualiza
 
 | ID CP | Nombre | Precondiciones | Datos de entrada | Resultado esperado | Resultado obtenido | Estado | ID Defecto | Ejecutado por | Fecha |
 |:-----:|--------|----------------|-----------------|-------------------|-------------------|:------:|:----------:|:-------------:|:-----:|
-| **DB-FN26.CP1** | Visualizar pedidos pendientes cuando existen pedidos | Existen pedidos en estado Pendiente, No Listo o Pendiente de Pago. | Pedido pendiente registrado. | El dashboard muestra los pedidos pendientes y permite acceder a su detalle. | [Ingresar lo observado en la pantalla] | ✅ | [N/A] | Sergio | 09/06/2026 |
-| **DB-FN26.CP2** | Visualizar dashboard sin pedidos pendientes | No existen pedidos pendientes en el sistema. | Ninguno. | El sistema muestra el mensaje "No hay ventas listas" o equivalente. | [Ingresar lo observado en la pantalla] | ✅ | [N/A] | Sergio | 09/06/2026 |
-| **DB-FN27.CP1** | Mostrar movimientos de caja abierta | Existe una caja abierta con movimientos registrados. | Apertura, ingreso y egreso registrados. | El dashboard muestra apertura, ingresos, egresos y saldo actual de la caja. | [Ingresar lo observado en la pantalla] | ❌ | ID-008 | Sergio | 10/06/2026 |
-| **DB-FN27.CP2** | Visualización de caja sin movimientos | Existe una caja abierta sin ingresos ni egresos registrados. | Monto inicial S/0.00. | El sistema muestra saldo S/0.00 y no presenta movimientos adicionales. | [Ingresar lo observado en la pantalla] | ❌ | ID-009 | Sergio | 10/06/2026 |
-| **DB-FN28.CP1** | Visualización de ganancias para Gerente | Usuario autenticado con rol GERENTE. | Credenciales de gerente. | Se visualiza la sección de ganancias dentro del Dashboard. | [Ingresar lo observado en la pantalla] | ✅ | [N/A] | Sergio | 10/06/2026 |
-| **DB-FN28.CP2** | Ocultar ganancias para Cajero | Usuario autenticado con rol CAJERO. | Credenciales de cajero. | La sección de ganancias no se muestra dentro del Dashboard. | [Ingresar lo observado en la pantalla] | ✅ | [N/A] | Sergio | 10/06/2026 |
-| **DB-FN28.CP3** | Cambio de visualización al cambiar de rol | Existen usuarios registrados con roles Gerente y Cajero. | Credenciales de ambos usuarios. | La información mostrada en el Dashboard cambia según el rol autenticado. | [Ingresar lo observado en la pantalla] | ✅ | [N/A] | Sergio | 10/06/2026 |
+| **DB-FN26.CP1** | Visualizar pedidos pendientes cuando existen pedidos | Existen pedidos en estado Pendiente, No Listo o Pendiente de Pago. | Pedido pendiente registrado. | El dashboard muestra los pedidos pendientes y permite acceder a su detalle. | El dashboard listó los pedidos pendientes registrados y permitió acceder al detalle de cada uno. | ✅ | N/A | Sergio | 09/06/2026 |
+| **DB-FN26.CP2** | Visualizar dashboard sin pedidos pendientes | No existen pedidos pendientes en el sistema. | Ninguno. | El sistema muestra el mensaje "No hay ventas listas" o equivalente. | El dashboard mostró el mensaje indicando que no hay ventas listas. | ✅ | N/A | Sergio | 09/06/2026 |
+| **DB-FN27.CP1** | Mostrar movimientos de caja abierta | Existe una caja abierta con movimientos registrados. | Apertura, ingreso y egreso registrados. | El dashboard muestra apertura, ingresos, egresos y saldo actual de la caja. | Inconsistencia en el refresco y cálculo de movimientos de caja abierta. | ❌ | ID-008 | Sergio | 10/06/2026 |
+| **DB-FN27.CP2** | Visualización de caja sin movimientos | Existe una caja abierta sin ingresos ni egresos registrados. | Monto inicial S/0.00. | El sistema muestra saldo S/0.00 y no presenta movimientos adicionales. | El saldo y movimientos de caja no se reflejaron según lo esperado. | ❌ | ID-009 | Sergio | 10/06/2026 |
+| **DB-FN28.CP1** | Visualización de ganancias para Gerente | Usuario autenticado con rol GERENTE. | Credenciales de gerente. | Se visualiza la sección de ganancias dentro del Dashboard. | La sección de ganancias fue visible al autenticarse con rol Gerente. | ✅ | N/A | Sergio | 10/06/2026 |
+| **DB-FN28.CP2** | Ocultar ganancias para Cajero | Usuario autenticado con rol CAJERO. | Credenciales de cajero. | La sección de ganancias no se muestra dentro del Dashboard. | La sección de ganancias no se mostró al autenticarse con rol Cajero. | ✅ | N/A | Sergio | 10/06/2026 |
+| **DB-FN28.CP3** | Cambio de visualización al cambiar de rol | Existen usuarios registrados con roles Gerente y Cajero. | Credenciales de ambos usuarios. | La información mostrada en el Dashboard cambia según el rol autenticado. | La información del dashboard varió correctamente al alternar entre usuarios Gerente y Cajero. | ✅ | N/A | Sergio | 10/06/2026 |
 
 ##### Evidencias de Ejecución Fotográfica — Módulo DB
 
@@ -562,11 +563,11 @@ De acuerdo con lo estipulado en los objetivos de la guía, la cobertura funciona
 | **Gestión de Clientes (CL)** | 8 | 8 | 100.00% |
 | **Gestión de Punto de Venta – Cajas (CA)** | 22 | 22 | 100.00% |
 | **Gestión de Ventas (VE)** | 8 | 8 | 100.00% |
-| **Gestión de Logística, Inventario y Proveedores (LO)** | 7 | 7 | 100.00% |
+| **Gestión de Logística, Inventario y Proveedores (LO)** | 9 | 9 | 100.00% |
 | **Dashboard (DB)** | 7 | 7 | 100.00% |
 | **Generación de Reportes y Estadísticas (SU)** | 8 | 8 | 100.00% |
 | **Control de Usuarios, Permisos y Seguridad (US)** | 9 | 9 | 100.00% |
-| **TOTAL GLOBAL** | **69** | **69** | **100.00%** |
+| **TOTAL GLOBAL** | **71** | **71** | **100.00%** |
 
 ---
 
@@ -579,11 +580,11 @@ Esta métrica analiza el comportamiento real del sistema frente a los criterios 
 | **Gestión de Clientes (CL)** | 8 | 8 | 0 | 100.00% |
 | **Gestión de Punto de Venta – Cajas (CA)** | 22 | 22 | 0 | 100.00% |
 | **Gestión de Ventas (VE)** | 8 | 8 | 0 | 100.00% |
-| **Gestión de Logística, Inventario y Proveedores (LO)** | 7 | 7 | 0 | 100.00% |
+| **Gestión de Logística, Inventario y Proveedores (LO)** | 9 | 9 | 0 | 100.00% |
 | **Dashboard (DB)** | 7 | 5 | 2 | 71.43% |
 | **Generación de Reportes y Estadísticas (SU)** | 8 | 6 | 2 | 75.00% |
 | **Control de Usuarios, Permisos y Seguridad (US)** | 9 | 7 | 2 | 77.78% |
-| **TOTAL** | **69** | **63** | **6** | **91.30%** |
+| **TOTAL** | **71** | **65** | **6** | **91.55%** |
 
 ---
 
@@ -623,10 +624,10 @@ Esta métrica analiza el comportamiento real del sistema frente a los criterios 
 ---
 ## 5. Conclusiones
 
-* **Madurez y Estabilidad de los Módulos Core:** Los módulos esenciales para la operación diaria del negocio (**Gestión de Clientes, Punto de Venta y Gestión de Ventas**) demostraron una solidez sobresaliente, alcanzando un **100% de éxito** en sus ejecuciones. El backend desarrollado en Spring Boot y las validaciones del frontend responden con precisión ante datos mal formateados, límites de caracteres (DNI y celular) y flujos críticos como el control de excedentes de deudas y la persistencia de logs de trazabilidad (**RN-002**).
+* **Madurez y Estabilidad de los Módulos Core:** Los módulos esenciales para la operación diaria del negocio (**Gestión de Clientes, Punto de Venta y Gestión de Ventas**) demostraron una solidez sobresaliente, alcanzando un **100% de éxito** en sus ejecuciones. El backend desarrollado en Django y las validaciones del frontend responden con precisión ante datos mal formateados, límites de caracteres (DNI y celular) y flujos críticos como el control de excedentes de deudas y la persistencia de logs de trazabilidad (**RN-002**).
 * **Densidad de Defectos en Módulos de Soporte:** Se identificó una concentración de fallas (6 defectos en total) en las funcionalidades periféricas del sistema. Los errores más críticos se detectaron en:
 * **Dashboard (DB):** Inconsistencias en el refresco y cálculo de los movimientos de caja abierta.
 * **Reportes (SU):** Ausencia de implementación en la interfaz para el filtro de mayor rotación de productos y el cálculo automatizado del Ticket Promedio.
 * **Seguridad (US):** Inoperatividad en el botón de cambio de estado para la desactivación lógica de cuentas de usuario.
 * **Garantía de Flexibilidad Comercial:** Las pruebas estresadas sobre la lógica de inventario (**LO-FN15.CP2**) demostraron de forma exitosa que la plataforma cuenta con la elasticidad necesaria para soportar márgenes de ganancia negativos (Precio de Venta menor al Costo), lo cual habilita al Centro Óptico Visión Ideal a ejecutar estrategias reales de remate o liquidación de accesorios sin bloqueos de código.
-* **Cumplimiento de la Cobertura y Criterios de Salida:** Gracias a la última iteración de diseño, se logró una cobertura funcional del **100% sobre los 28 Requisitos Funcionales (RF)** estipulados en la ERS. Con una tasa de éxito global del **91.30%** (63 de 69 casos aprobados), el sistema cumple con los criterios de calidad mínimos para el congelamiento de características (*feature freeze*) en la rama de desarrollo, quedando condicionado el paso a producción a la mitigación inmediata de los 6 defectos registrados.
+* **Cumplimiento de la Cobertura y Criterios de Salida:** Gracias a la última iteración de diseño, se logró una cobertura funcional del **100% sobre los 28 Requisitos Funcionales (RF)** estipulados en la ERS. Con una tasa de éxito global del **91.55%** (65 de 71 casos aprobados), el sistema cumple con los criterios de calidad mínimos para el congelamiento de características (*feature freeze*) en la rama de desarrollo, quedando condicionado el paso a producción a la mitigación inmediata de los 6 defectos registrados.

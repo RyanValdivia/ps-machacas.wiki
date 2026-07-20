@@ -46,7 +46,7 @@ Se ejecutaron escenarios adicionales orientados a evaluar atributos de calidad d
 
 - **NF-REC-01: Recuperabilidad del Sistema.** Se verificó la capacidad del sistema para recuperarse tras una interrupción del servicio de base de datos, preservando la consistencia de la información.
 
-- **NF-COMPAT-01: Compatibilidad entre Navegadores.** Se validó el correcto funcionamiento del sistema en Chromium, Firefox y WebKit.
+- **NF-COMPAT-01: Compatibilidad entre Navegadores.** Se validó el correcto funcionamiento del sistema en Chromium y Firefox. WebKit (Safari) no pudo ejecutarse en el entorno local por limitaciones de dependencias nativas.
 
 # 2. Organización de las Pruebas
 
@@ -65,12 +65,13 @@ En esta sección se presentan las evidencias obtenidas durante la ejecución de 
 | NF-STRESS-01 | 50 | 2 min | 310 ms | 720 ms | 11 s | 0 % | 10.6 | Aprobado |
 | NF-STRESS-02 | 100 | 3 min | 15 s | 46 s | 49 s | 0 % | 4.7 | No aprobado |
 | NF-STRESS-03 | 10 | 7 s | 3.7 s | 3.8 s | N/A | 0 % | 2.7 | Aprobado |
+| NF-STRESS-04 | 100 | 1 min | N/A | 7.4 s | N/A | 16.7 % | 13.3 | No aprobado |
 | NF-STRESS-05 | 20 | 5 min | 5 s | 11 s | 18 s | 0 % | 0.95 | No aprobado |
 | NF-SPIKE-01 | 200 | 6 min | N/A | 91 s | 102 s | 0 % | 2.9 | No aprobado |
 | NF-VOL-01 | 50 | 3 min | 15 s | 33 s | 39 s | 0 % | 2.6 | No aprobado |
 | NF-SOAK-01 | 5 | 30 min | 270 ms | 1 s | 1.6 s | 0 % | 1.3 | Aprobado |
 
-El P95 de NF-STRESS-01 corresponde al endpoint `POST /api/sales/ventas/`. En NF-STRESS-03, los usuarios completan un intento y Locust finaliza en unos 7 s. El P95 de NF-STRESS-05 corresponde a `estadisticas_dashboard`. En NF-SPIKE-01, el P95 de 91 s corresponde a la fase de pico. NF-STRESS-04 (P7) se documenta en §3.1.4.
+El P95 de NF-STRESS-01 corresponde al endpoint `POST /api/sales/ventas/`. En NF-STRESS-03, los usuarios completan un intento y Locust finaliza en unos 7 s. El P95 de NF-STRESS-04 corresponde a `POST /api/user/token/`. El P95 de NF-STRESS-05 corresponde a `estadisticas_dashboard`. En NF-SPIKE-01, el P95 de 91 s corresponde a la fase de pico.
 
 Reportes HTML en `backend/tests/stress/report_*.html`.
 
@@ -389,14 +390,14 @@ Evaluar el rendimiento del servicio de autenticación JWT cuando recibe un pico 
 
 **Resultados**
 
-Métrica | Valor
--- | --
-Solicitudes ejecutadas | 2 528
-Solicitudes fallidas | 421
-P95 | 7 400 ms
-Error Rate | 16.7 %
-Throughput (RPS) | 13.3 req/s
-Estado | No aprobado
+| Métrica | Valor |
+|---------|------:|
+| Solicitudes ejecutadas | 2 528 |
+| Solicitudes fallidas | 421 |
+| P95 | 7 400 ms |
+| Error Rate | 16.7 % |
+| Throughput (RPS) | 13.3 req/s |
+| Estado | No aprobado |
 
 
 **Conclusión**
@@ -982,7 +983,7 @@ Durante la carga concurrente, la caída simulada de PostgreSQL interrumpió temp
 
 **Objetivo**
 
-Validar la correcta coexistencia y el funcionamiento del sistema en los principales motores de renderizado web (Chromium/Blink, Firefox/Gecko y Safari/WebKit), garantizando una experiencia de usuario consistente sin degradación visual ni funcional.
+Validar la correcta coexistencia y el funcionamiento del sistema en los motores de renderizado web definidos en el plan (Chromium/Blink, Firefox/Gecko y Safari/WebKit), garantizando una experiencia de usuario consistente sin degradación visual ni funcional.
 
 **Evidencia**
 
@@ -1003,10 +1004,38 @@ A continuación, se presentan los resultados obtenidos tras ejecutar la suite co
 |-----------|-------|---------------|----------------|---------------|
 | **Chromium** (Chrome/Edge) | Blink | 6 | 1 | Fallo de aserción en `auth-roles.spec.ts` (restricción de acceso para nivel 2). |
 | **Firefox** | Gecko | 6 | 1 | Reproduce exactamente el mismo fallo que Chromium. |
-| **WebKit** (Safari) | WebKit| — | — | Limitación del entorno local: El SO carece de dependencias nativas (`libicu74`). Ejecución delegada al CI/CD. |
+| **WebKit** (Safari) | WebKit | — | — | No ejecutado: el entorno local no dispone de las dependencias nativas requeridas por Playwright (`libicu74`). |
 
 **Conclusión**
 
-Se ejecutó la suite de pruebas en los entornos disponibles (Chromium y Firefox), logrando una alta tasa de aprobación. Ambos navegadores fallaron **únicamente en el mismo escenario** (bloqueo de rutas no autorizadas para usuarios de nivel 2). Debido a que el comportamiento es idéntico en ambos motores, se concluye que **no existen defectos de compatibilidad frontend**. El error detectado corresponde a un defecto funcional de la aplicación (o de la aserción de la prueba) y no a un problema de interpretación del navegador. 
+Se ejecutó la suite de pruebas en Chromium y Firefox, logrando una alta tasa de aprobación. Ambos navegadores fallaron **únicamente en el mismo escenario** (bloqueo de rutas no autorizadas para usuarios de nivel 2). Debido a que el comportamiento es idéntico en ambos motores, se concluye que **no existen defectos de compatibilidad frontend** entre los navegadores evaluados. El error detectado corresponde a un defecto funcional de la aplicación (o de la aserción de la prueba) y no a un problema de interpretación del navegador.
 
-Por otro lado, la ejecución local en WebKit se vio interrumpida por la ausencia de librerías nativas requeridas por Playwright en el sistema operativo anfitrión. Su validación definitiva se apoya en el pipeline de Integración Continua (QA), el cual aprovisiona dichas dependencias (`ubuntu-latest`).
+WebKit no pudo validarse en esta ejecución; queda fuera del alcance de las conclusiones de compatibilidad hasta contar con un entorno que soporte su ejecución (p. ej. pipeline CI con `ubuntu-latest`).
+
+# 4. Conclusiones Generales
+
+## 4.1. Resumen ejecutivo
+
+Se ejecutaron **17 escenarios** no funcionales agrupados en rendimiento (Locust), seguridad (pytest) y calidad extendida (volumen, soak, recuperabilidad y compatibilidad). Los resultados confirman que el sistema **protege correctamente los recursos** (todos los escenarios NFSEC-01 a NFSEC-07 aprobados) y **preserva la integridad de datos** bajo concurrencia crítica (NF-STRESS-03 aprobado). Sin embargo, **varios escenarios de rendimiento no cumplieron los criterios de aceptación** del plan, principalmente en búsqueda de inventario, dashboard, picos de carga y autenticación masiva.
+
+## 4.2. Resultados por categoría
+
+| Categoría | Escenarios | Aprobados | No aprobados | Observación principal |
+|-----------|:----------:|:---------:|:------------:|-----------------------|
+| Estrés y carga (Locust) | 6 | 2 | 4 | Cuellos de botella en búsqueda de productos, dashboard y login masivo |
+| Seguridad (pytest) | 7 | 7 | 0 | JWT, RBAC e inyección SQL respondieron conforme al plan |
+| Calidad extendida | 4 | 2 | 2 | Soak y recuperabilidad estables; volumen no cumple criterios; WebKit no ejecutado |
+| **Total** | **17** | **11** | **6** | — |
+
+## 4.3. Hallazgos principales
+
+1. **Rendimiento de inventario (NF-STRESS-02, NF-VOL-01):** P95 entre 26 s y 46 s bajo carga concurrente; requiere optimización de consultas e índices en `/api/products/`.
+2. **Dashboard bajo carga (NF-STRESS-05):** P95 de `estadisticas_dashboard` en 11 s con 20 usuarios; supera el criterio de 5 s.
+3. **Pico de autenticación (NF-STRESS-04):** 16.7 % de error rate y P95 de 7.4 s con 100 logins simultáneos.
+4. **Spike test (NF-SPIKE-01):** El sistema soportó el pico sin errores HTTP, pero la latencia P95 alcanzó 91 s durante la fase crítica.
+5. **Seguridad:** Sin vulnerabilidades detectadas en los 7 escenarios automatizados.
+6. **Estabilidad prolongada (NF-SOAK-01):** Sin degradación de latencia ni fugas evidentes en 30 minutos de carga sostenida.
+
+## 4.4. Veredicto
+
+El sistema **cumple los requisitos de seguridad e integridad** definidos para el Sprint 4, pero **no satisface de forma global los criterios de rendimiento** bajo condiciones de estrés. Se recomienda priorizar la optimización de endpoints de búsqueda, estadísticas del dashboard y autenticación JWT antes del despliegue a producción con alta concurrencia.
