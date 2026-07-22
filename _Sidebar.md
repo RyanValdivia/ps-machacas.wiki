@@ -20,6 +20,7 @@
 - [[Diseño de Pruebas Funcionales]]
 - [[Plan de Pruebas Unitarias]]
 - [[Plan de Pruebas de Integración]]
+- [[Informe de Pruebas de Integración]]
 - [[Informe de Pruebas Funcionales]]
 - [[Plan Maestro de Pruebas]]
 - [[Plan de Pruebas de Sistema E2E]]
